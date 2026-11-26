@@ -1,0 +1,21 @@
+Who benefits, and roughly how many:
+1. About 10 lakh ASHA workers, who get back hours of paperwork every week.
+2. The women they look after. India has about 2.5 crore births a year, and most rural pregnancies are tracked by an ASHA. Pre-eclampsia and severe anaemia are leading causes of maternal death, and both show warning signs an ASHA can catch at a home visit.
+3. ANMs and PHC doctors, who see high-risk cases the same day instead of in a monthly register.
+Start: one block, about 30 ASHAs and 1,500 pregnant women. Then district, then state, through the National Health Mission's existing ASHA network.
+
+What changes compared with today:
+Today, Sunita, an ASHA in a Bihar village, visits Rekha, who is seven months pregnant. Rekha's BP is 140/90 and her feet are swollen. Sunita writes it in a paper register that evening, copies it again later, and the ANM sees it at the monthly meeting, about three weeks later. No one adds up the two warning signs.
+With ASHA Saathi, Sunita speaks the visit in Hindi outside the house in about 30 seconds and hears it read back: "BP 140 by 90, yeh zyada hai. Sahi hai?" She says "haan". The app flags Rekha as high-risk and the ANM gets the alert that day. Rekha is referred for a check-up this week, not next month.
+For Sunita: about 15 minutes of writing and copying per visit becomes under a minute of speaking. For Rekha: her risk is noticed in days, not weeks.
+
+How you'd know it worked (8-week pilot in one block):
+- Recording time per visit: from about 15 minutes to under 2 minutes.
+- Accuracy: at least 90% of fields match an ANM's spot check of 100 visits.
+- Speed of escalation: high-risk cases reach the ANM within 24 hours, against about 3 weeks on paper.
+- Missed risks: at least 30% more high-risk pregnancies flagged than the paper registers show for the same women.
+- Real use: at least 80% of ASHAs still recording visits by voice in week 8.
+
+The main risk:
+A wrong value in a health record. If the app mishears "ek sau tees" (130) as "ek sau chalis" (140), a woman could be wrongly flagged, or a real risk missed. We handle this in three ways. Nothing is saved until the ASHA hears the readback and says "haan". Impossible values are always questioned. And the risk decision comes from fixed government criteria in plain code, not from AI. ASHA Saathi supports the ASHA and ANM; it never diagnoses.
+A second, honest limit: if the app's records are not accepted as official, ASHAs will be doing paperwork twice and will stop using it. So the pilot needs a block health officer's backing, and the app must export in the same format as the RCH portal from day one.

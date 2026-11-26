@@ -1,0 +1,111 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1200px;font-family:-apple-system,"SF Pro Text","Helvetica Neue",Arial,sans-serif;background:#f3f7f2;color:#13241a}
+.page{padding:48px 56px 40px}
+.kicker{font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:#2f7a4b;font-weight:700}
+h1{font-size:44px;line-height:1.1;margin:8px 0 6px;letter-spacing:-.02em}
+.sub{font-size:18px;color:#4b5d52}
+.dates{display:flex;gap:10px;margin:22px 0 26px}
+.d{flex:1;background:#fff;border:1px solid #d8e6dc;border-radius:12px;padding:12px 14px}
+.d b{display:block;font-size:20px;color:#1d5c37}
+.d span{font-size:14px;color:#4b5d52}
+.d.hot{background:#1d5c37;border-color:#1d5c37}
+.d.hot b,.d.hot span{color:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.card{background:#fff;border:1px solid #d8e6dc;border-radius:14px;padding:20px 22px}
+.card h2{font-size:15px;letter-spacing:.1em;text-transform:uppercase;color:#2f7a4b;margin-bottom:12px}
+ul{list-style:none}
+li{font-size:16px;line-height:1.42;padding:5px 0 5px 18px;position:relative}
+li:before{content:"";position:absolute;left:0;top:13px;width:7px;height:7px;border-radius:2px;background:#3a9a5e}
+li b{color:#13241a}
+.q4{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.q4 div{background:#eef5f0;border-radius:10px;padding:10px 12px;font-size:15px;line-height:1.35}
+.q4 div b{display:block;font-size:15px;color:#1d5c37}
+.pick{margin-top:18px;background:#13241a;color:#e9f3ec;border-radius:16px;padding:24px 26px;display:grid;grid-template-columns:1.05fr 1fr;gap:26px}
+.pick .tag{font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:#7fd39f;font-weight:700}
+.pick h3{font-size:34px;margin:6px 0 4px;color:#fff;letter-spacing:-.01em}
+.pick p{font-size:16px;line-height:1.45;color:#c9dccf}
+.pick li{color:#e9f3ec;font-size:15.5px}
+.pick li:before{background:#7fd39f}
+.pick li b{color:#7fd39f}
+.pick .alt{margin-top:12px;font-size:15px;color:#c9dccf}
+.pick .alt b{color:#fff}
+.foot{display:flex;justify-content:space-between;margin-top:18px;font-size:14px;color:#5d6f63}
+.warn{background:#fff4e0;border:1px solid #f0d29a;color:#6b4a0c;border-radius:10px;padding:10px 14px;font-size:15px;margin-top:18px}
+</style></head><body><div class="page">
+<div class="kicker">Scaler × Wispr Flow · India Runs on Voice</div>
+<h1>Masterclass notes → what we build</h1>
+<div class="sub">“Build Your Hackathon Prototype LIVE”, Rahul Mathur (VC, ex-founder), 25 Nov 2026</div>
+
+<div class="dates">
+  <div class="d hot"><b>26 Nov</b><span>R1 closes 11:59 PM</span></div>
+  <div class="d"><b>27 Nov</b><span>R2 opens, same problem for everyone</span></div>
+  <div class="d"><b>30 Nov</b><span>R2 closes, Monday end of day</span></div>
+  <div class="d"><b>3 Dec</b><span>Results</span></div>
+  <div class="d"><b>13 Dec</b><span>Finale, Bengaluru</span></div>
+</div>
+
+<div class="grid">
+  <div class="card">
+    <h2>How a VC judges an idea</h2>
+    <ul>
+      <li><b>One core insight</b> you earned from real users, not a “McKinsey says…” stat</li>
+      <li><b>Proven → Better → New:</b> start from the workaround (jugaad) people already use</li>
+      <li>AI made feasibility cheap. Prove <b>value + usability</b> by watching users in person</li>
+      <li><b>Distribution</b> from day one: first 10 users, “super spreaders”</li>
+      <li>A moat is dug daily. Early on, it’s the team’s obsession plus how fast you ship</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h2>Wispr Flow’s four questions</h2>
+    <div class="q4">
+      <div><b>Problem &amp; user</b>Who feels the pain?</div>
+      <div><b>Frequency &amp; scale</b>How often? How many?</div>
+      <div><b>Why now, why voice</b>Not just “AI got cheaper”</div>
+      <div><b>Alternatives</b>What’s the workaround today?</div>
+    </div>
+    <ul style="margin-top:10px">
+      <li>Voice as input captures more of what people mean. Voice as output builds trust</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h2>Live build: “Blindspot”</h2>
+    <ul>
+      <li>Voice coach for junior VCs: transcript in, spoken feedback out, with cited mental models</li>
+      <li>Spec dictated with Wispr Flow (about 8 min). Codex built and deployed it to Railway (about 8 min)</li>
+      <li>The preloaded demo worked. <b>The live demo failed:</b> earphones, mic permission, a hidden 2-minute limit</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h2>Practical tips</h2>
+    <ul>
+      <li>Indian STT/TTS: <b>Sarvam</b> (free credits, code-switching). Building for free: <b>Emergent</b></li>
+      <li>Trade-off: voice quality vs latency vs cost. Focus on the use case, not a polished voice</li>
+      <li>Don’t let the agent push to prod without asking. Cap API spend. Have another model look for bugs</li>
+      <li><b>Test the demo exactly as you’ll record it.</b> Keep a backup recording</li>
+    </ul>
+  </div>
+</div>
+
+<div class="pick">
+  <div>
+    <div class="tag">Our pick for Round 2</div>
+    <h3>ASHA Saathi</h3>
+    <p>Voice health records for about 10 lakh ASHA workers. Speak the home visit, get the register filled, hear it read back, and high-risk pregnancies are flagged automatically.</p>
+    <div class="alt"><b>Backup:</b> Padhai Meter, if the problem statement is about education or we can reach real teachers.<br><b>Engine:</b> speech recognition → Indian number parsing → structured fields → voice readback → rules.</div>
+  </div>
+  <ul>
+    <li><b>Proven workaround:</b> paper registers, then the same data typed into an app again</li>
+    <li><b>Very frequent:</b> several visits a day, every day</li>
+    <li><b>Why voice:</b> busy hands, local dialect, and the spoken readback builds trust</li>
+    <li><b>Demo holds up:</b> adult speech and checkable number parsing, unlike children’s reading</li>
+    <li><b>Distribution:</b> one PHC adopts it and every ASHA under it gets it</li>
+    <li><b>To do:</b> speak to 3–5 real ASHA or ANM workers before 30 Nov</li>
+  </ul>
+</div>
+
+<div class="warn">R2 scoring: voice-first 30% · India relevance 25% · working product 25% · originality 20%. The build is 90% of the final score. Submit a 3-min recording, the GitHub repo and a note on how you used Wispr Flow.</div>
+<div class="foot"><span>Archit &amp; Vedant · 26 Nov 2026</span><span>Source: masterclass recording, transcribed with Deepgram</span></div>
+</div></body></html>

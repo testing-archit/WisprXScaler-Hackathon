@@ -1,0 +1,36 @@
+Build "ASHA Saathi", a voice-first mobile web app (installable PWA) where an ASHA health worker records a pregnancy home visit by speaking, hears it read back, confirms it, and high-risk cases reach her supervisor the same day. Every screen works by voice; typing is never required.
+
+Your users and their languages:
+1. ASHA worker (main user): village woman, 25 to 45, cheap Android phone, limited schooling, uncomfortable typing. Speaks Hindi, Bhojpuri, Marathi or Odia, with regional accents, mixed with English words like "BP", "sugar", "injection". Build Hindi first; language is a setting.
+2. ANM or PHC doctor (supervisor): sees a desktop dashboard of high-risk cases in her area.
+
+The voice flow, step by step:
+1. ASHA opens the app. A big mic button fills the bottom third of the screen. App says: "Namaste Sunita ji. Kiske ghar se aa rahi hain?"
+2. She holds the mic and speaks the whole visit in one go: "Rekha Devi, saatvan mahina, BP ek sau chalis by nabbe, pairon mein soojan, iron ki goli nahi le rahi."
+3. Speech-to-text (Sarvam Saarika, Deepgram as fallback) shows a live transcript. An LLM with a strict JSON schema fills a visit card: patient name, month of pregnancy, BP (systolic/diastolic), haemoglobin, weight, symptoms (list), iron tablets taken (yes/no), next visit date. Fields not clearly said stay empty, never guessed.
+4. A parser converts spoken Indian numbers to digits before extraction: "ek sau chalis" = 140, "nabbe" = 90, "saade nau" = 9.5, "dedh" = 1.5, "140 by 90" = 140/90. Include unit tests for 30 such phrases.
+5. App reads the card back (step-by-step lines below). She says "haan" to save, or corrects by speaking: "nahi, BP ek sau tees by nabbe". Only that field changes and is read back again. Nothing saves without her confirmation.
+6. A rules engine in plain code, not the LLM, checks high-risk criteria from one editable config file: BP 140/90 or higher; haemoglobin below 7 (below 11 is a warning); swelling with high BP; bleeding, severe headache, blurred vision, fits or reduced baby movement; age under 18 or over 35; previous C-section or stillbirth. Any fired rule sends the case to the supervisor dashboard, showing which rule.
+7. Anytime she can ask: "Kal kiske ghar jaana hai?" (priority list, high-risk first) or "Rekha ki pichhli visit batao" (last visit summary, spoken).
+8. Voice commands on every screen: "haan", "nahi", "dobara bolo" (repeat), "ruko" (stop), "peeche jao" (back).
+
+What the product says or shows back:
+- Home screen: big mic button, today's visit count, "pending sync" badge, recent visits with a red dot for high-risk.
+- While recording: waveform animation, live transcript, status "Sun rahi hoon...".
+- Visit card: large labelled chips, each tappable to re-speak just that field; a "Sahi hai" button as backup.
+- Readback in her language, one short warm sentence per field, highlighting each chip as it speaks: "Rekha Devi. Saatvan mahina. BP 140 by 90, yeh zyada hai. Pairon mein soojan. Iron ki goli nahi. Sahi hai?" Use Sarvam Bulbul text-to-speech.
+- High-risk: card turns red and app says "Rekha ji high-risk hain. ANM didi ko bata diya hai."
+- Supervisor dashboard: table of high-risk cases with reason, ASHA name, village and time, filterable by reason.
+- Design: mobile-first, large text, high contrast, 5-inch screens.
+
+Noise, accents, mixed languages and misheard input:
+- Noise: enable browser noise suppression. If speech-to-text confidence is low, say "Awaaz saaf nahi aayi, ek baar phir boliye" instead of guessing.
+- Accents and mixed languages: use a speech model that supports code-mixed Indian speech; the number parser handles Hindi and English numbers in the same sentence.
+- Misheard or missing values: ask only for the missing field by voice ("BP kitna tha?"). Read back implausible values (BP 400/90, month 14) and ask to confirm; never save them silently.
+- No network: save audio and visits on the device (IndexedDB), say "Network nahi hai, baad mein bhejenge", and transcribe and sync automatically when online. Never lose a recording.
+- API failure: retry twice, then keep the audio as pending and tell her by voice.
+- Long recordings: allow over 2 minutes; split into chunks if the API has a limit.
+
+Build details: Next.js PWA with Tailwind; small backend for speech, LLM and storage (SQLite); API keys on the server only; no patient data sent to analytics. Seed demo data: 3 ASHAs, 15 pregnant women in 3 villages, 2 already high-risk.
+
+Done when: a visit spoken in Hindi with background noise becomes a correct, confirmed card in under 30 seconds; a spoken correction updates one field; a high-risk case appears on the dashboard; and an offline visit syncs once the network returns.
