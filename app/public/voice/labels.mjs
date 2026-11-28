@@ -5,12 +5,7 @@ export function attachReaders(root) {
   for (const label of root.querySelectorAll(
     'h1,h2,h3,label,.metric small,button[data-act],.status',
   )) {
-    if (
-      label.dataset.reader ||
-      label.classList.contains('read-label') ||
-      label.closest('.visitrow')
-    )
-      continue;
+    if (label.dataset.reader || label.classList.contains('read-label')) continue;
     const copy = label.cloneNode(true);
     copy.querySelectorAll('select,input,button,svg,small').forEach((el) => el.remove());
     const text = (label.getAttribute('aria-label') || copy.textContent).trim();

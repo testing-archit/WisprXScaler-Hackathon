@@ -12,6 +12,9 @@ function setup(sample = false) {
   state.draft = null;
   state.lastEngine = '';
   state.originAudio = null;
+  state.originalAudio = null;
+  state.skipFields = [];
+  state.awaitingField = null;
   state.message = '';
   state.voiceMode = false;
   sheet(

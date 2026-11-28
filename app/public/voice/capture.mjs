@@ -64,11 +64,12 @@ async function startListening(correction = false, preferOffline = false) {
       '</div>',
     'listen',
   );
-  function urgentSegment(text, engine) {
+  function urgentSegment(text, engine, getOriginal) {
     if (token !== state.session || state.stage !== 'listen') return;
     const fields = extract(text, correction ? state.draft?.symptoms : [], state.dictation);
     const { extra } = extractType(text, state.dictation, state.draft?.type);
     if (highestSeverity({ ...fields, extra }) === 'urgent') {
+      if (!correction && getOriginal) state.originalAudio = getOriginal();
       state.lastEngine = engine;
       void processWords(text, correction, false);
     }
@@ -85,7 +86,16 @@ async function startListening(correction = false, preferOffline = false) {
       }
       const stopRecognition = recognize(state.dictation, {
         track: capture?.track,
-        observed: (text) => urgentSegment(text, 'Browser'),
+        observed: (text) =>
+          urgentSegment(
+            text,
+            'Browser',
+            capture &&
+              (() => {
+                capture.finish();
+                return capture.blob;
+              }),
+          ),
         silenceMs: Number(localStorage.getItem('saathi-silence-ms')) || 2000,
         interim: (text) => {
           if (token === state.session && $('liveWords')) $('liveWords').textContent = text;
@@ -126,7 +136,7 @@ async function startListening(correction = false, preferOffline = false) {
     }
     let previewQueue = Promise.resolve(),
       provisional = '';
-    function preview(chunk) {
+    function preview(chunk, snapshot) {
       previewQueue = previewQueue
         .then(async () => {
           if (token !== state.session || state.stage !== 'listen') return;
@@ -135,7 +145,7 @@ async function startListening(correction = false, preferOffline = false) {
             body: chunk,
           });
           provisional += ' ' + part.text;
-          urgentSegment(provisional, part.engine);
+          urgentSegment(provisional, part.engine, snapshot);
           if (token === state.session && $('liveWords'))
             $('liveWords').textContent = provisional.trim();
         })

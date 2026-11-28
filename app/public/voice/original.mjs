@@ -4,13 +4,16 @@ export async function browserOriginal(onLevel) {
   let settle;
   const blob = new Promise((resolve) => (settle = resolve));
   const stop = await record(onLevel, (audio) => settle(audio), { stream });
+  let preserving = false;
   return {
     blob,
     track: stream.getAudioTracks()[0],
     finish() {
+      preserving = true;
       stop();
     },
     cancel() {
+      if (preserving) return;
       stop(true);
       settle(null);
     },

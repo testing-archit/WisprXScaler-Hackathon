@@ -92,7 +92,7 @@ export async function record(onLevel, onFinished, { stream: provided, preview } 
       const blob = encodeWav(parts.slice(previewStart));
       previewStart = parts.length;
       previewSamples = samples;
-      preview(blob);
+      preview(blob, () => encodeWav(parts));
     }
     if (
       (speech > 0.35 &&
