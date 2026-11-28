@@ -54,8 +54,13 @@ async function syncRegister(force) {
       for(const entry of registrations)await api('households',{method:'POST',body:JSON.stringify(entry)});
       await put(idkey('households'),await api('households'));
       for(const entry of registrations) await remove(idkey('registration',entry.id));
-      for (const v of state.confirmed)
-        await api('visits', { method: 'POST', body: JSON.stringify(v) });
+      for (const {originalAudio,...visit} of state.confirmed){
+        await api('visits', { method: 'POST', body: JSON.stringify(visit) });
+        if(originalAudio){
+          await api('audio?id='+encodeURIComponent(visit.id),{method:'POST',body:originalAudio});
+          await put(idkey('original',visit.id),originalAudio);
+        }
+      }
       for(const e of await items(idkey('referral'))){await api('referrals',{method:'POST',body:JSON.stringify(e)});await remove(idkey('referral',e.id));}
       const remote = await api('visits');
       await put(idkey('cache'), remote);

@@ -117,7 +117,7 @@ function closeSheet() {
   endMedia();
   state.stage = '';
   state.voiceMode = false;
-  state.originAudio = null;
+  state.originAudio = null;state.originalAudio=null;
   state.message = '';
   state.suggestions = {};
   $('sheet').close();

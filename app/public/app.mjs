@@ -258,7 +258,7 @@ document.addEventListener('input', (e) => {
   if (state.stage === 'review' && e.target.closest('#sheetBody')) {
     gather();
     $('flags').innerHTML = flagsHtml(reasons(state.draft));
-    emergencyCard(state.draft,()=>review());
+    if(emergencyCard(state.draft,()=>review()))return;
     state.message = '';
     $('problem').textContent = '';
     stopReading();
@@ -278,6 +278,7 @@ document.addEventListener('change', (e) => {
     case 'dateFilter':
       state.dateFilter = value;
       break;
+    case 'villageFilter':case 'workerFilter':case 'referralFilter':state[e.target.id]=value;break;
     case 'reviewFilter':
       state.reviewFilter = value;
       break;

@@ -223,7 +223,7 @@ async function saveVisit() {
     const { heard, ...values } = state.draft;
     await confirmLocal(
       idkey('outbox', state.draft.id),
-      { ...values, transcript: heard, language: state.dictation, confirmed: true },
+      { ...values, originalAudio:await state.originalAudio, transcript: heard, language: state.dictation, confirmed: true },
       state.originAudio ? idkey('audio', state.originAudio) : null,
     );
     const id = state.draft.id;

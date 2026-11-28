@@ -45,6 +45,8 @@ db.exec(
 db.exec('CREATE TABLE IF NOT EXISTS households(space TEXT,id TEXT,payload TEXT,PRIMARY KEY(space,id))');
 const householdRows=space=>db.prepare('SELECT payload FROM households WHERE space=?').all(space).map(r=>JSON.parse(r.payload));
 db.exec('CREATE TABLE IF NOT EXISTS referrals(space TEXT,visitId TEXT,stage INTEGER,PRIMARY KEY(space,visitId))');
+db.exec('CREATE TABLE IF NOT EXISTS audio(space TEXT,visitId TEXT,pcm BLOB,PRIMARY KEY(space,visitId))');
+const hasAudio=db.prepare('SELECT 1 FROM audio WHERE space=? AND visitId=?');
 const statusFor=db.prepare('SELECT stage FROM referrals WHERE space=? AND visitId=?');
 const insert = db.prepare('INSERT OR IGNORE INTO visits(space,id,payload) VALUES(?,?,?)');
 const select = db.prepare('SELECT payload,reviewed FROM visits WHERE space=?');
@@ -218,6 +220,21 @@ const server = http.createServer(async (req, res) => {
         if(!added.changes && db.prepare('SELECT payload FROM households WHERE space=? AND id=?').get(space,row.id)?.payload!==payload) throw fail(409,'Registration already exists.');
         return json(res,200,{saved:true});
       }
+      if(url.pathname==='/api/audio'){
+        const id=url.searchParams.get('id');
+        if(!db.prepare('SELECT 1 FROM visits WHERE space=? AND id=?').get(space,id))throw fail(404,'Confirmed visit required.');
+        if(req.method==='POST'){
+          const pcm=await body(req,185*32000+44);checkAudio(pcm);
+          const inserted=db.prepare('INSERT OR IGNORE INTO audio VALUES(?,?,?)').run(space,id,pcm);
+          if(!inserted.changes && !db.prepare('SELECT 1 FROM audio WHERE space=? AND visitId=? AND pcm=?').get(space,id,pcm))throw fail(409,'Different audio already stored.');
+          return json(res,200,{saved:true});
+        }
+        if(req.method==='GET'){
+          const row=db.prepare('SELECT pcm FROM audio WHERE space=? AND visitId=?').get(space,id);
+          if(!row)throw fail(404,'Recording unavailable.');
+          res.writeHead(200,{'Content-Type':'audio/wav','Cache-Control':'no-store'});res.end(row.pcm);return;
+        }
+      }
       if(url.pathname==='/api/referrals' && req.method==='POST'){
         let data;try{data=JSON.parse(await body(req,4096));}catch{throw fail(400,'Invalid referral');}
         const index=stages.indexOf(data?.status),visit=db.prepare('SELECT payload FROM visits WHERE space=? AND id=?').get(space,String(data?.visitId));
@@ -229,7 +246,7 @@ const server = http.createServer(async (req, res) => {
         return json(
           res,
           200,
-          select.all(space).map(r=>{const v=JSON.parse(r.payload);return {...v,reviewed:!!r.reviewed,referral:stages[statusFor.get(space,v.id)?.stage]};}),
+          select.all(space).map(r=>{const v=JSON.parse(r.payload);return {...v,reviewed:!!r.reviewed,hasAudio:!!hasAudio.get(space,v.id),referral:stages[statusFor.get(space,v.id)?.stage]};}),
         );
       }
       if (url.pathname === '/api/visits' && req.method === 'POST') {

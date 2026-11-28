@@ -1,3 +1,4 @@
+import {browserOriginal} from './original.mjs';
 import { recognize, recognitionConstructor } from './browser.mjs';
 import { sheet, endMedia, render } from '../screens/frame.mjs';
 import { icon } from '../icons.mjs';
@@ -54,7 +55,8 @@ async function startListening(correction = false, preferOffline = false) {
   try {
     const cloud = state.providers.sarvam && !localOnly() && navigator.onLine;
     if (!cloud && !preferOffline && recognitionConstructor() && navigator.onLine) {
-      state.stopMic = recognize(state.dictation, {
+      const capture=correction?null:browserOriginal();
+      const stopRecognition = recognize(state.dictation, {
         silenceMs: Number(localStorage.getItem('saathi-silence-ms')) || 2000,
         interim: (text) => {
           if (token === state.session && $('liveWords')) $('liveWords').textContent = text;
@@ -62,12 +64,14 @@ async function startListening(correction = false, preferOffline = false) {
         result: (text) => {
           if (token !== state.session) return;
           state.stopMic = null;
+          capture?.finish();if(capture)state.originalAudio=capture.blob;
           state.lastEngine = 'Browser';
           processWords(text, correction, true);
         },
         failed: (error) => {
           if (token !== state.session) return;
           state.stopMic = null;
+          capture?.cancel();
           if (error === 'no-speech') {
             retryUnclear(correction);
             return;
@@ -79,6 +83,7 @@ async function startListening(correction = false, preferOffline = false) {
           recover(ui('missingKey') + ' · ' + ui('keylessInput'), correction);
         },
       });
+      state.stopMic=cancel=>{if(cancel)capture?.cancel();else capture?.finish();stopRecognition(cancel);};
       return;
     }
     if (!cloud && !state.providers.offline && navigator.onLine) {
@@ -161,6 +166,7 @@ async function handleAudio(blob, correction, token, useLocal = localOnly()) {
       method: 'POST',
       body: blob,
     });
+    if(!correction)state.originalAudio=blob;
     state.lastEngine = engine;
     await put(idkey('audio', id), { ...clip, text, engine });
     if (token !== state.session) return;
@@ -256,6 +262,7 @@ async function resumeClip(id) {
   state.draft = clip.base ? structuredClone(clip.base) : null;
   state.voiceMode = false;
   state.dictation = clip.lang;
+  if(!clip.correction)state.originalAudio=clip.blob;
   if (clip.text) {
     state.lastEngine = clip.engine;
     // Delayed clips always return to a human review screen before writing.

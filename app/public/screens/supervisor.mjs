@@ -1,3 +1,7 @@
+import {severityRank,highestSeverity,rules} from '../rules.config.mjs';
+import {stages} from '../referrals.mjs';
+import {recordedBy} from './home.mjs';
+import {workers,households,offsetDate,dateKey} from '../register.mjs';
 import { ui, escape, state, action, person, translations, why } from '../state.mjs';
 import { heading, pendingPanel, panel, option, rows, workerVisits, due } from './home.mjs';
 import { reasons } from '../register.mjs';
@@ -62,16 +66,28 @@ function follow() {
 function supervisor() {
   const flags = state.visits.filter(
     (v) =>
-      !v.pending &&
+      (!state.villageFilter || person(v.person).village===state.villageFilter) &&
+      (!state.workerFilter || recordedBy(v)===state.workerFilter) &&
+      (!state.referralFilter || (v.referral||'noReferral')===state.referralFilter) &&
       reasons(v).length &&
       (state.reviewFilter === 'all' || (state.reviewFilter === 'done') === !!v.reviewed) &&
       (!state.reasonFilter || reasons(v).includes(state.reasonFilter)),
   );
+  flags.sort((a,b)=>severityRank[highestSeverity(a)]-severityRank[highestSeverity(b)] || a.at.localeCompare(b.at));
+  const select=(key,title,options)=>'<select id="'+key+'" aria-label="'+escape(ui(title))+'">'+option('',ui(title),state[key])+options.map(([val,text])=>option(val,text,state[key])).join('')+'</select>';
+  const village=select('villageFilter','allVillages',[...new Set(households.map(p=>p.village))].map(s=>[s,s]));
+  const asha=select('workerFilter','allWorkers',workers.map(s=>[s,s]));
+  const status=select('referralFilter','allStatuses',['noReferral',...stages].map(k=>[k,ui(k)]));
+  const week=offsetDate(-((new Date().getDay()+6)%7));
+  const summary=workers.map(worker=>{
+    const visits=state.visits.filter(v=>recordedBy(v)===worker);
+    return '<p><b>'+escape(worker)+'</b> · '+ui('visitsWeek')+' '+visits.filter(v=>dateKey(new Date(v.at))>=week).length+' · '+ui('flags')+' '+visits.filter(v=>reasons(v).length&&!v.reviewed).length+' · '+ui('pendingSync')+' '+visits.filter(v=>v.pending).length+'</p>';
+  }).join('');
   return (
-    heading(ui('supervisorReview'), ui('anmReviewQueueAcrossThreeVillagesOpenAnEntry')) +
+    heading(ui('supervisorReview')) +
     panel(
       ui('flaggedVisits'),
-      '<div class="filters"><select id="reviewFilter" aria-label="' +
+      '<div class="filters">'+village+asha+status+'<select id="reviewFilter" aria-label="' +
         escape(ui('reviewStatus')) +
         '">' +
         [
@@ -85,14 +101,13 @@ function supervisor() {
         escape(ui('reason')) +
         '">' +
         option('', ui('allReasons'), state.reasonFilter) +
-        Object.keys(translations)
-          .filter((k) => k !== 'swelling')
+        rules.map(r=>r.id)
           .map((k) => option(k, why(k), state.reasonFilter))
           .join('') +
         '</select></div>' +
         rows(flags, 'supervisor'),
-      action('share', ui('pairADevice'), 'copy', 'rowlink'),
-    )
+      action('share', ui('pairADevice'), 'copy', 'rowlink')+action('csv',ui('exportCsv'),'download','rowlink'),
+    )+panel(ui('workerSummary'),summary)
   );
 }
 
