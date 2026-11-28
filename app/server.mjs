@@ -171,7 +171,11 @@ const server = http.createServer(async (req, res) => {
         if (!available.gemini) throw fail(503, 'Gemini is unavailable.');
         const text = (await body(req, 6000)).toString('utf8');
         try {
-          return json(res, 200, await suggest(text));
+          return json(
+            res,
+            200,
+            await suggest(text, languagePack(url.searchParams.get('lang')).code),
+          );
         } catch {
           throw fail(503, 'Field suggestions unavailable. Continue with the editable fields.');
         }

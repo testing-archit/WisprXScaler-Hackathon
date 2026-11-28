@@ -1,3 +1,4 @@
+import { attachReaders } from '../voice/labels.mjs';
 import {
   state,
   $,
@@ -76,6 +77,7 @@ function render() {
         ? ui('synced')
         : ui('offline')) +
     '</span>' +
+    (state.page !== 'home' ? action('command', ui('voiceInput'), 'mic', 'tool') : '') +
     action('language', escape(languagePack(state.language).name), 'globe', 'tool') +
     action('help', '<span class="sr">' + ui('voiceGuide') + '</span>', 'help', 'tool guide') +
     '</div>';
@@ -84,6 +86,7 @@ function render() {
     '<p class="demo-label">' +
     ui('practiceRegisterUseFictionalVisitsOnly') +
     '</p>';
+  attachReaders($('main'));
 }
 function sheet(title, body, name) {
   state.stage = name;
@@ -94,6 +97,7 @@ function sheet(title, body, name) {
     action('close', '<span class="sr">' + ui('close') + '</span>', 'close', 'iconbtn') +
     '</div>' +
     body;
+  if (!['listen', 'busy'].includes(name)) attachReaders($('sheetBody'));
   if (!$('sheet').open) $('sheet').showModal();
 }
 function endMedia() {

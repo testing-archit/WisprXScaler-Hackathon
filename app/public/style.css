@@ -1020,3 +1020,10 @@ dialog::backdrop {
 .language-grid button{border:0}.language-grid button:first-child{flex:1;text-align:start}
 .language-grid small{display:block;font-size:.8em}
 .voice-readback {font-size:1.25rem;padding:1rem;background:#f4f0fa;color:#30264f;border-radius:.65rem}
+.read-label{background:transparent;color:#49396b;border:0;min-height:48px;min-width:48px;padding:12px;vertical-align:middle}
+.read-label svg{width:18px;height:18px}.fieldgrid>.read-label,.checks>.read-label{justify-self:start}
+.reading-field{outline:3px solid #745ca1;background:#f4edf9}
+@media(max-width:660px){
+.hero-actions [data-act="record"]{position:fixed;bottom:82px;left:50%;transform:translateX(-50%);z-index:3;min-width:64vw;min-height:60px;box-shadow:0 3px 16px #30264f44}
+.workspace{padding-bottom:155px}.metrics{margin:0 0 1rem}.hero-actions .read-label{display:none}
+}

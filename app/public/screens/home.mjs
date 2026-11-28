@@ -148,16 +148,6 @@ function home() {
   ];
   return (
     heading(ui('namasteSunita'), ui('yourHomeVisitsInRampurBihar'), true) +
-    '<section class="hero"><div class="hero-copy"><h2>' +
-    ui('recordAHomeVisit') +
-    '</h2><p>' +
-    ui('sayTheNameAndVisitDetailsListenBackCorrect') +
-    '</p><div class="hero-actions">' +
-    action('record', ui('startRecording'), 'mic', 'primary') +
-    action('example', ui('tryASample'), 'play', 'textbtn') +
-    '</div></div><div class="soundprint" aria-hidden="true">' +
-    wave +
-    '</div></section>' +
     '<div class="metrics">' +
     metrics
       .map(
@@ -172,6 +162,16 @@ function home() {
       )
       .join('') +
     '</div>' +
+    '<section class="hero"><div class="hero-copy"><h2>' +
+    ui('recordAHomeVisit') +
+    '</h2><p>' +
+    ui('sayTheNameAndVisitDetailsListenBackCorrect') +
+    '</p><div class="hero-actions">' +
+    action('record', ui('startRecording'), 'mic', 'primary') +
+    action('example', ui('tryASample'), 'play', 'textbtn') +
+    '</div></div><div class="soundprint" aria-hidden="true">' +
+    wave +
+    '</div></section>' +
     pendingPanel() +
     '<div class="columns">' +
     panel(

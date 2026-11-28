@@ -55,6 +55,7 @@ async function startListening(correction = false, preferOffline = false) {
     const cloud = state.providers.sarvam && !localOnly() && navigator.onLine;
     if (!cloud && !preferOffline && recognitionConstructor() && navigator.onLine) {
       state.stopMic = recognize(state.dictation, {
+        silenceMs: Number(localStorage.getItem('saathi-silence-ms')) || 2000,
         interim: (text) => {
           if (token === state.session && $('liveWords')) $('liveWords').textContent = text;
         },
@@ -191,7 +192,7 @@ async function handleAudio(blob, correction, token, useLocal = localOnly()) {
       !correction &&
       /(?:tomorrow|last visit|कल|पिछली|kal kiske)/iu.test(text) &&
       !/(?:next visit|अगली)/iu.test(text);
-    processWords(text, correction, true);
+    await processWords(text, correction, true);
     if (isLookup && !['review', 'listen'].includes(state.stage)) await remove(idkey('audio', id));
   } catch (err) {
     state.voiceMode = false;

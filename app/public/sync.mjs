@@ -29,8 +29,12 @@ async function loadRegister() {
   for (const v of state.confirmed) if (!map.has(v.id)) map.set(v.id, { ...v, pending: true });
   state.visits = [...map.values()].sort((a, b) => b.at.localeCompare(a.at));
 }
-async function sync(force = false) {
-  if (state.syncing) return;
+let pendingSync = Promise.resolve();
+function sync(force = false) {
+  pendingSync = pendingSync.catch(() => {}).then(() => syncRegister(force));
+  return pendingSync;
+}
+async function syncRegister(force) {
   state.syncing = true;
   try {
     await loadRegister();

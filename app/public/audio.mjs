@@ -76,7 +76,13 @@ export async function record(onLevel, onFinished) {
       quiet = 0;
     } else quiet += delta;
     onLevel(level, samples / 16000);
-    if ((speech > 0.35 && quiet > 2.1) || (!speech && quiet > 12) || samples / 16000 >= 180) stop();
+    if (
+      (speech > 0.35 &&
+        quiet > Math.max(500, Number(localStorage.getItem('saathi-silence-ms')) || 2000) / 1000) ||
+      (!speech && quiet > 12) ||
+      samples / 16000 >= 180
+    )
+      stop();
   };
   return stop;
 }

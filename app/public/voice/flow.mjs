@@ -1,5 +1,6 @@
+import { fieldSentences, correctionField, fillAnswer } from './readback.mjs';
 import { gather, review, guide, setup, newDraft, formIssue } from '../screens/visit.mjs';
-import { state, summary, ui, toast, $, idkey } from '../state.mjs';
+import { state, summary, ui, toast, $, idkey, label, person, why, localOnly } from '../state.mjs';
 import { translated } from '../i18n/catalog.mjs';
 import { speak } from '../audio.mjs';
 import { startListening } from './capture.mjs';
@@ -9,18 +10,75 @@ import { closeSheet, navigateTo, endMedia } from '../screens/frame.mjs';
 import { readPlan, detail } from '../screens/detail.mjs';
 import { validate } from '../register.mjs';
 import { confirmLocal } from '../storage.mjs';
-import { sync } from '../sync.mjs';
+import { sync, api } from '../sync.mjs';
 
-function readDraft(listenAfter = false) {
+function readDraft(listenAfter = false, selected = null) {
   gather();
   const token = state.session,
-    msg =
-      summary(state.draft, state.dictation) + ' ' + translated(state.dictation, 'confirmPrompt');
-  speak(msg, state.dictation, () => {
-    if (listenAfter && token === state.session && state.stage === 'review') startListening(true);
-  });
+    draft = state.draft,
+    code = state.dictation;
+  const fields = fieldSentences(
+    draft,
+    code,
+    {
+      person: draft.person ? label(person(draft.person)) : '',
+      symptoms: draft.symptoms.map(why).join(', '),
+    },
+    selected,
+  );
+  const missing =
+    state.awaitingField ||
+    (!draft.person
+      ? 'person'
+      : draft.systolic == null && !(state.skipFields || []).includes('bp')
+        ? 'bp'
+        : null);
+  const implausible = validate(draft) || (draft.hb >= 25 ? 'hb' : null);
+  let prompt = translated(code, 'confirmPrompt');
+  if (listenAfter && missing) {
+    state.awaitingField = missing;
+    prompt = fieldQuestion(missing);
+  } else if (implausible && !['empty', 'person'].includes(implausible))
+    prompt = translated(code, 'implausible');
+  function next(index) {
+    if (token !== state.session || state.stage !== 'review') return;
+    document
+      .querySelectorAll('.reading-field')
+      .forEach((el) => el.classList.remove('reading-field'));
+    const entry = fields[index];
+    if (entry) {
+      const id = entry.key === 'bp' ? 'systolic' : entry.key;
+      document
+        .getElementById('v-' + id)
+        ?.closest('label')
+        ?.classList.add('reading-field');
+      speak(entry.text, code, () => next(index + 1));
+    } else
+      speak(prompt, code, () => {
+        if (listenAfter && token === state.session && state.stage === 'review')
+          startListening(true);
+      });
+  }
+  next(0);
 }
-function processWords(words, correction = false, autoRead = true) {
+function fieldQuestion(key) {
+  return key === 'person'
+    ? ui('chooseTheRegisteredHousehold')
+    : ui('askField', {
+        field:
+          key === 'bp'
+            ? 'BP'
+            : ui(
+                {
+                  hb: 'haemoglobinGDl',
+                  weight: 'weightKg',
+                  month: 'pregnancyMonth',
+                  age: 'ageYears',
+                }[key],
+              ),
+      });
+}
+async function processWords(words, correction = false, autoRead = true) {
   const text = normalize(words),
     command = commandFor(words, state.dictation);
   if (command === 'stop') {
@@ -37,6 +95,15 @@ function processWords(words, correction = false, autoRead = true) {
   if (command === 'help') {
     guide();
     speak(ui('commandHelp'), state.dictation);
+    return;
+  }
+  if (correction && state.awaitingField && ['yes', 'skip'].includes(command)) {
+    if (command === 'skip' && state.awaitingField === 'bp') {
+      (state.skipFields ??= []).push('bp');
+      state.awaitingField = null;
+    }
+    review();
+    readDraft(state.voiceMode, []);
     return;
   }
   if (correction && command === 'yes') {
@@ -75,6 +142,30 @@ function processWords(words, correction = false, autoRead = true) {
     state.draft.engine = state.lastEngine;
   }
   const changes = extract(words, correction ? state.draft.symptoms : [], state.dictation);
+  if (correction && state.awaitingField && !Object.keys(changes).length)
+    Object.assign(changes, fillAnswer(state.awaitingField, words, state.dictation));
+  if (!correction && state.providers.gemini && !localOnly() && navigator.onLine) {
+    const token = state.session,
+      current = state.draft;
+    try {
+      const spans = await api('suggest?lang=' + state.dictation, { method: 'POST', body: words });
+      if (token !== state.session || current !== state.draft) return;
+      for (const [key, span] of Object.entries(spans))
+        if (changes[key] == null) changes[key] = span.value;
+    } catch {
+      /* The deterministic draft remains available. */
+    }
+    if (token !== state.session || current !== state.draft) return;
+  }
+  if (correction && !Object.keys(changes).length) {
+    state.awaitingField = correctionField(words, state.dictation) || state.awaitingField;
+    if (state.awaitingField) {
+      review();
+      readDraft(state.voiceMode, []);
+      return;
+    }
+  }
+  if (Object.keys(changes).length) state.awaitingField = null;
   if (correction && !Object.keys(changes).length) {
     state.message = ui('noFieldChangeRecognisedSpeakTheFieldAndValue');
     state.voiceMode = false;
@@ -84,7 +175,14 @@ function processWords(words, correction = false, autoRead = true) {
       : ui('checkTheTranscriptAndFillTheFieldsYouHeard');
   Object.assign(state.draft, changes);
   state.draft.heard = correction ? (state.draft.heard + ' / ' + words).slice(-3500) : words;
-  review(autoRead);
+  review();
+  if (autoRead)
+    readDraft(
+      state.voiceMode,
+      correction
+        ? Object.keys(changes).map((key) => (['systolic', 'diastolic'].includes(key) ? 'bp' : key))
+        : null,
+    );
 }
 async function saveVisit() {
   if (state.saving || !state.draft) return;
@@ -111,7 +209,7 @@ async function saveVisit() {
     state.draft = null;
     closeSheet();
     await sync();
-    const pending = state.confirmed.some((v) => v.id === id);
+    const pending = !state.cached.some((v) => v.id === id);
     const msg = pending
       ? ui('visitConfirmedOnDeviceItWillSyncWhenConnected')
       : ui('visitConfirmedAndSynced');

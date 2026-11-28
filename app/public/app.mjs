@@ -49,7 +49,15 @@ document.addEventListener('click', async (e) => {
         openLanguagePicker();
         break;
       case 'record':
-        setup();
+        state.draft = null;
+        state.originAudio = null;
+        state.lastEngine = '';
+        state.awaitingField = null;
+        state.skipFields = [];
+        await startListening();
+        break;
+      case 'command':
+        await startListening(!!state.draft && state.stage === 'review');
         break;
       case 'example':
         setup(true);

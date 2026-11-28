@@ -1,4 +1,5 @@
-import { spokenNumber, normalize } from './public/extract.mjs';
+import { languagePack } from './public/i18n/catalog.mjs';
+import { spokenNumber, normalize, extract } from './public/extract.mjs';
 const sarvamKey = process.env.SARVAM_API_KEY;
 const geminiKey = process.env.GEMINI_API_KEY;
 export const available = { sarvam: !!sarvamKey, gemini: !!geminiKey };
@@ -41,7 +42,7 @@ export async function sarvamReadback(text, lang) {
   return Buffer.from(audios[0], 'base64');
 }
 const measurements = ['age', 'month', 'weight', 'hb', 'systolic', 'diastolic'];
-export function verifySuggestions(transcript, entries) {
+export function verifySuggestions(transcript, entries, code = 'hi') {
   const suggestions = {};
   for (const entry of entries) {
     const { field, quote, number } = entry;
@@ -57,12 +58,32 @@ export function verifySuggestions(transcript, entries) {
     const context = ' ' + normalize(quote).replaceAll('/', ' ') + ' ',
       needle = ' ' + normalize(number) + ' ';
     if (!context.includes(needle)) continue;
-    const value = spokenNumber(number);
+    const labels = languagePack(code).fields;
+    const aliases = {
+      age: [labels.age, 'age|aged|years'],
+      month: [labels.month, 'month|months'],
+      weight: [labels.weight, labels.kg, 'weighed|weight|kilos|kg'],
+      hb: [labels.hb, 'hb|haemoglobin|hemoglobin'],
+      systolic: [labels.bp, 'systolic|bp|blood pressure'],
+      diastolic: [labels.bp, 'diastolic|bp|blood pressure'],
+    };
+    if (
+      !aliases[field]
+        .flatMap((s) => s.split('|'))
+        .some((w) => context.includes(' ' + normalize(w) + ' '))
+    )
+      continue;
+    if (
+      ['systolic', 'diastolic'].includes(field) &&
+      extract(quote, [], code)[field] !== spokenNumber(number, code)
+    )
+      continue;
+    const value = spokenNumber(number, code);
     if (value !== null) suggestions[field] = { value, quote };
   }
   return suggestions;
 }
-export async function suggest(text) {
+export async function suggest(text, code = 'hi') {
   const payload = {
     systemInstruction: {
       parts: [
@@ -108,6 +129,7 @@ export async function suggest(text) {
         .map((p) => p.text)
         .join(''),
     ),
+    code,
   );
 }
 
