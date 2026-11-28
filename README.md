@@ -1,68 +1,105 @@
 # ASHA Saathi
 
-A multilingual voice register for antenatal home visits. An ASHA speaks a visit, hears the extracted fields, makes corrections and confirms. The supervising ANM can then review flagged measurements and acknowledge them. The demo starts with 15 fictional households, three workers and two flagged visits.
+An ASHA can speak a maternal or newborn home visit, hear each extracted field, correct one measurement and confirm the record. An ANM can open the same visit in a different language, hear the original recording when available, review the rule that flagged it and track a referral. The practice register starts with five fictional ASHAs and 30 households across Bihar, Maharashtra, Tamil Nadu, West Bengal and Odisha. Three seeded visits are flagged, including one urgent case.
 
-## Run the prototype
+## Start the app
 
-With Docker Compose 2.24 or newer, run the following from the repository root.
+From the repository root, with Docker Compose 2.24 or newer installed, run
 
 ```sh
 docker compose up
 ```
 
-Open **http://localhost:3000**. Compose starts a Node 24 image with the static app and SQLite. The default image installs no speech packages. Microphone access requires localhost or HTTPS. Browser recognition may use the browser vendor's network service. If unavailable, enter a transcript or use the keyboard microphone. A named volume keeps confirmed visits through restarts.
+Open **http://localhost:3000**, choose your language and select **Try a sample** or **Start recording**. No account or API keys are required. The default image has no speech packages to install, source code to compile or model to download. Docker needs internet on the first pull of the Node base image. For a native start, use Node 24 and run `node app/server.mjs`.
 
-For optional local recognition, run `docker compose --profile offline-speech up`. This starts an internal whisper.cpp service using the supplied Linux ARM64/x86-64 executable. First use downloads and verifies the pinned 190 MB model into a separate named volume. Later local transcription uses the cached weights.
+## Try a complete visit
 
-## Try one visit
+1. Choose Hindi and tap the microphone. Allow microphone access on localhost or HTTPS. Say “Rekha Devi, saatvan mahina, BP ek sau atthais by chaurasi, Hb saade nau.” Check for month **7**, BP **128/84** and Hb **9.5**.
+2. After readback, say “Nahi, BP ek sau tees by nabbe.” Listen for **130/90**. Hb stays **9.5**. Say “haan” to confirm. A low Hb adds the case to the review queue.
+3. Open **Supervisor** and choose a different language. Open the new case to read its fields, see the reason for review, acknowledge it or create a bilingual referral. The original transcript stays available. **Demo tour** guides a sample through correction, confirmation and supervisor review.
+4. To try the emergency screen on a fictional visit, report bleeding. The red card offers a 108 call and can use an ANM phone number entered on the device. Return to the visit to review and confirm. Opening the card does not write to the shared register.
 
-1. Select **Start recording**, choose your spoken language, and allow microphone access. Speak a name from the practice register such as Rekha Devi. For example, “Rekha Devi, seven months, blood pressure one hundred forty over ninety, swelling in her feet, not taking iron tablets.”
-2. Pause for two seconds or finish the recording. Compare the transcript with the editable fields. After a microphone visit, the app reads back the draft and listens for a confirmation or a correction. Say “No, BP one hundred fifty over ninety” to change BP. Say “confirm” or “हाँ” to save. The form also supports manual corrections and a confirmation button.
-3. Open **Supervisor** and select the new Rekha visit to see the reason and values. Mark it reviewed. Use **Pair a device** to open the same fictional register on a second browser. Both browsers need access to the same server. A localhost link works across browsers on the same computer. Separate devices need a reachable deployment, with HTTPS for microphones.
-4. **Try a sample** plays a prerecorded fictional voice and sends the actual audio through the selected speech engine. **Enter transcript** accepts system dictation, Wispr Flow or typing.
+**Try a sample** pairs an authored transcript with a bundled recording where available. Choose **Start recording** to test actual speech recognition. If the microphone or service is unavailable, use **Enter transcript** with typing, phone dictation or Wispr Flow. Recognition can mishear short words and measurements. Unclear fields can be checked and corrected before confirmation.
 
-Ask “कल किसके घर जाना है?” or “Tomorrow’s visits” for the follow-up list, or “Last visit for Rekha” for her latest entry. Follow-ups come from recorded return dates. The register supports search and CSV export.
+## What the register covers
 
-## Languages and dialects
+- Voice registration includes pregnancy history, last menstrual period, estimated delivery date and pregnancy month. ANC, PNC/newborn and immunisation visits have separate forms. The child’s birth date anchors the vaccination schedule and recorded dose status. JE eligibility varies by district. [National Immunization Schedule](https://www.mohfw.gov.in/sites/default/files/Universal%20Immunization%20Programme.pdf)
+- The day planner speaks due visits, previous visits and weekly high-risk counts. The incentive tracker sums confirmed activities at editable **demo rates**. Check the applicable state NHM rates before using an estimate. [Incentive settings](app/public/incentives.config.mjs)
+- The supervisor can filter cases, see a worker summary, play a confirmed recording, acknowledge a flag, print/share a referral, record facility handoffs and export an ANC-style CSV. Calling a worker or ANM needs a number configured on the device. Seed data contains no contact numbers.
+- The service worker caches the app after its first load. IndexedDB queues registrations, visits, audio, referrals and acknowledgements. Reconnection retries stable record IDs. Offline microphone drafts remain on the device until they can be transcribed and reviewed. Each confirmed visit has one shared register entry.
 
-On first use, tap a language name or use the microphone to say its name. Each speaker button previews the name. The supervisor chooses a separate display language. Confirmed visits keep the original transcript. The supervisor can request a Sarvam translation when the server has a key.
+## Languages and speech
 
-| Language packs | Sarvam speech recognition | Sarvam readback |
-| --- | --- | --- |
-| Hindi, Bengali, Marathi, Telugu, Tamil, Gujarati, Kannada, Malayalam, Odia, Punjabi, Indian English | Native language | Native language |
-| Assamese, Urdu, Nepali, Konkani, Kashmiri, Sindhi, Sanskrit, Santali, Manipuri, Bodo, Maithili, Dogri | Native language | Device voice when installed |
-| Bhojpuri, Awadhi, Magahi, Chhattisgarhi, Rajasthani/Marwari, Haryanvi | Hindi with a dialect lexicon | Hindi |
-| Tulu | Kannada with a dialect lexicon | Kannada |
+The first screen lists language names in their own scripts and offers spoken previews. ASHA and supervisor choices are independent. Odia uses `od-IN` with Sarvam and `or-IN` with browsers. Browser voice and recognition availability depend on the platform.
 
-Each file in `app/public/lang/` supplies UI text, speech codes, number phrases, symptom and command aliases, and readback templates. The server discovers packs automatically. Odia uses `od-IN` with Sarvam and `or-IN` with browsers. Dialect coverage is limited to the listed aliases. Translations and Roman spellings are prototype data and await native-speaker review. Native number tables include licensed [AI4Bharat data](https://github.com/AI4Bharat/indic-numtowords). Provider capabilities follow the [Saaras](https://docs.sarvam.ai/api-reference/speech-to-text/transcribe) and [Bulbul](https://docs.sarvam.ai/api-reference/text-to-speech/convert) references.
+| Language or dialect | Sarvam speech recognition | Readback | Bundled demo |
+| --- | --- | --- | --- |
+| Hindi, Bengali, Marathi, Telugu, Tamil, Gujarati, Kannada, Malayalam, Odia, Punjabi, Indian English | Selected language | Bulbul with a key, otherwise device voice or text | Audio and transcript in each language |
+| Assamese, Urdu, Nepali, Konkani, Kashmiri, Sindhi, Sanskrit, Santali, Manipuri, Bodo, Maithili, Dogri | Selected language | Device voice or text | Transcript in each language |
+| Bhojpuri, Awadhi, Magahi, Chhattisgarhi, Rajasthani/Marwari, Haryanvi | Hindi speech with dialect aliases | Hindi | Hindi sample |
+| Tulu | Kannada speech with dialect aliases | Kannada | Kannada sample |
 
-## Offline behaviour
+Sarvam Saaras accepts code-mixed speech. The app splits up to three minutes of audio into short WAV requests at low-energy boundaries. With no key, it tries browser recognition, then the optional offline recogniser, then transcript entry. Browser recognition can require the browser vendor’s online service. Spoken readback uses Bulbul for supported languages, then a matching device voice, then large text. A new language pack supplies its own strings, speech codes, numbers, field words, commands and readback templates. The server discovers these files automatically. [Language packs](app/public/lang/) · [Saaras speech recognition](https://docs.sarvam.ai/api-reference/speech-to-text/transcribe) · [Bulbul speech synthesis](https://docs.sarvam.ai/api-reference/text-to-speech/convert) · [Number data attribution](https://github.com/AI4Bharat/indic-numtowords)
 
-Load the app online once to cache the shell, then go offline. Confirmed visits enter a persistent IndexedDB outbox. Raw recordings captured offline are retained and transcribed on reconnection. Open **Saved recordings** to check a recovered transcript. Confirmation is required before it enters the shared register. Delivery retries reuse visit IDs so a retry cannot add a duplicate entry. The SQLite database stores confirmed fields and review status. Raw audio used for local inference is removed from the server after transcription.
+### Optional services
 
-## Speech and field extraction
+```sh
+docker compose --profile offline-speech up
+```
 
-| Capability | With no keys | Optional cloud service |
-| --- | --- | --- |
-| Microphone transcription | Browser speech recognition, optional offline Whisper, or transcript entry | Sarvam Saaras v4. Up to three minutes of PCM audio is split at low-energy boundaries below 30 seconds. |
-| Spoken readback | Matching browser voice or large-text readback | Sarvam Bulbul v3, with device fallback |
-| Structured fields | Local parser for registered names, Hindi and English numbers, BP, month, Hb, age, weight, signs, history, iron intake and a next-visit instruction | **Check missed fields with Gemini** requests explicit measurement spans. Each suggested number is parsed from a matching transcript quote. The worker chooses whether to apply suggestions to empty fields. |
-| ANM handoff | SQLite and deterministic review rules | Uses the same local rules in either mode. |
+The optional service uses the supplied ARM64 or x86-64 whisper.cpp binary. First use downloads a checksum-verified model of approximately 190 MB. A named Docker volume retains it. Language coverage and recognition quality depend on the model.
 
-To enable either provider, copy `.env.example` to `.env`, set `SARVAM_API_KEY` or `GEMINI_API_KEY`, and run `docker compose up -d`. Compose passes the keys to the server at runtime. Selecting the bundled engine keeps speech processing on the app server. Gemini is a separate, user-triggered action. Keep credentials outside version control and images. No patient analytics are configured.
+Copy `.env.example` to the git-ignored `.env` to enable cloud features. Keys are read server-side. Selecting local speech on the visit setup disables cloud speech and optional Gemini extraction for that visit. Sarvam translation on the supervisor screen requires a connection the first time. Successful translations are cached on that device.
 
-## Scope and clinical review
+| Variable | Purpose |
+| --- | --- |
+| `SARVAM_API_KEY` | Optional speech recognition, supported readback voices and transcript translation |
+| `GEMINI_API_KEY` | Optional suggestions for missing measurements. Each accepted number must match a measurement-specific span in the transcript. |
+| `PUBLISHED_HOST`, `PUBLISHED_PORT` | Docker host interface and external port. Compose defaults to all interfaces on port 3000. The example binds to loopback. |
+| `PORT`, `DATA_DIR` | Native HTTP port and writable SQLite/audio directory. Docker uses port 3000 and a named volume at `/app/data`. |
+| `OFFLINE_SPEECH_URL` | Internal Whisper service address, default `http://offline-speech:3100` |
+| `WHISPER_MODEL` | Optional path to a model already available inside the Whisper container |
 
-This is a practice register for fictional visits. Both role views share the same demo workspace, and a pairing link grants access to it. The CSV is a prototype export. Clinical use requires authenticated roles, a retention policy, validation with ASHA and ANM users, and an approved reporting format.
+To regenerate the supported sample audio with your own Sarvam key, run `node --env-file=.env app/scripts/make-samples.mjs`.
 
-The rules request human review of reported observations, including an elevated BP component, low Hb, selected danger signs or relevant history. Rules and editable thresholds live in `app/public/register.mjs`. Recognition can miss words, names and numbers. Verify every field. The prototype makes no diagnosis or treatment recommendation. The field examples draw on [National Health Mission antenatal guidance](https://nhm.gov.in/images/pdf/programmes/maternal-health/guidelines/sba_guidelines_for_skilled_attendance_at_birth.pdf) and [PMSMA high-risk categories](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2040949).
+## Architecture
+
+```text
+Microphone / keyboard / authored sample
+  → browser ES modules and language-pack parser
+  → editable draft, deterministic flags, field readback and corrections
+  → ASHA confirms → IndexedDB outbox → Node 24 HTTP API → SQLite and confirmed audio
+                                                        → supervisor and referral updates
+
+Optional server adapters → Sarvam (speech/translation), Gemini (quoted measurements)
+Optional internal service → whisper.cpp with cached model
+Service worker → cached screens, language packs and sample assets
+```
+
+The editable rules evaluate reported observations for human review. AI never sets severity. The rules, registration estimates and translations need clinical and native-speaker validation before field use. Thresholds are drawn from maternal and newborn guidance. A qualified worker must verify observations and local escalation protocols. The demo has a shared register link, fictional people and no patient analytics. Production would require authenticated roles, consent and retention controls. The CSV has no official RCH portal integration. [Rules](app/public/rules.config.mjs) · [NHM antenatal guidance](https://nhm.gov.in/images/pdf/programmes/maternal-health/guidelines/sba_guidelines_for_skilled_attendance_at_birth.pdf) · [WHO young-infant guidance](https://www.who.int/publications/i/item/9789241516365)
 
 ## Verification
 
-Run the parser, threshold, validation, storage isolation, idempotence and restart tests with Node 24 or newer:
+Run the test suite with Node 24 from the repository root.
 
 ```sh
 node --test app/test/*.mjs
 ```
 
-The server uses Node's built-in HTTP and SQLite modules. The client is a service-worker-backed web app with IndexedDB and an AudioWorklet microphone recorder. The optional provider adapters are in `app/providers.mjs`. The [pitch deck](submissions/round2/ASHA-Saathi-pitch.pdf) and [recorded demo](submissions/round2/ASHA-Saathi-demo.mp4) are included.
+**2,482 tests passed.** Coverage includes native and Roman number variants, mixed-language visits, extraction for all sample languages, rule boundaries, corrections, registration, dose dates, storage validation, API isolation, retry idempotence and persistence.
+
+To reproduce the no-key build check from a local checkout, use a fresh target directory and unused port.
+
+```sh
+git clone --no-local . /tmp/asha-saathi-judge
+cd /tmp/asha-saathi-judge
+test ! -f .env
+export PUBLISHED_HOST=127.0.0.1 PUBLISHED_PORT=39752 COMPOSE_PROJECT_NAME=asha-saathi-judge
+docker compose build --no-cache
+docker compose up -d
+curl --fail --retry 10 --retry-all-errors --retry-delay 1 http://127.0.0.1:39752/health
+```
+
+Open **http://127.0.0.1:39752**, select Hindi and wait for the home microphone. On the development Mac with Docker Desktop and the Node base image already present, the clean build, startup and browser check took about six seconds. An uncached base-image pull adds network-dependent time.
+
+Chrome recognition was exercised with prerecorded Hindi, Tamil and Bengali audio delivered through the microphone input. Each produced BP 128/84, Hb 9.5 and pregnancy month 7. One alternate Tamil pronunciation was heard as “five” and BP correctly stayed empty. The repeatable correction test injected recognition events and verified that only BP changed. Checks at 360×640 and 412×915 found 18 px base text, 48 px or larger home button targets and no horizontal overflow. An offline reload and confirmed visit synced exactly once after reconnecting. A separate live Sarvam check transcribed a three-minute fictional WAV and translated a Hindi phrase to Bengali. These checks used recorded or simulated speech and have yet to be repeated with ASHAs in the field.
