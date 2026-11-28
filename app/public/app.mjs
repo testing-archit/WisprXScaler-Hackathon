@@ -1,3 +1,4 @@
+import { attachReaders } from './voice/labels.mjs';
 import { screenCommand } from './voice/screen-command.mjs';
 import { showTranslation } from './screens/translation.mjs';
 import { sampleVisit } from './demo-data.mjs';
@@ -275,6 +276,7 @@ document.addEventListener('input', (e) => {
   if (e.target.id === 'search') {
     state.search = e.target.value;
     $('rowlist').innerHTML = filteredRows();
+    attachReaders($('rowlist'));
   }
   if (state.stage === 'review' && e.target.closest('#sheetBody')) {
     gather();

@@ -3,7 +3,7 @@ import { state, ui } from '../state.mjs';
 import { icon } from '../icons.mjs';
 export function attachReaders(root) {
   for (const label of root.querySelectorAll(
-    'h1,h2,h3,label,.metric small,button[data-act],.status',
+    'h1,h2,h3,label,summary,.metric small,button[data-act],a[href^="tel:"],.status,.topname',
   )) {
     if (label.dataset.reader || label.classList.contains('read-label')) continue;
     const copy = label.cloneNode(true);
@@ -26,7 +26,12 @@ export function attachReaders(root) {
       wrapper.className = 'spoken-label' + (label.classList.contains('wide') ? ' wide' : '');
       label.before(wrapper);
       wrapper.append(label, button);
-    } else if (label.matches('button')) label.after(button);
+    } else if (label.closest('nav') || label.matches('.visitrow')) {
+      const group = document.createElement('div');
+      group.className = 'spoken-action';
+      label.before(group);
+      group.append(label, button);
+    } else if (label.matches('button,a,summary')) label.after(button);
     else label.append(button);
   }
 }

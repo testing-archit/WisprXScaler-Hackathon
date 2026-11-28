@@ -22,6 +22,7 @@ function render() {
   const focused = document.activeElement;
   if (focused?.id === 'search' && state.page === 'visits' && !$('sheet').open) {
     $('rowlist').innerHTML = filteredRows();
+    attachReaders($('rowlist'));
     return;
   }
   document.documentElement.lang = locale();
@@ -86,6 +87,8 @@ function render() {
     '<p class="demo-label">' +
     ui('practiceRegisterUseFictionalVisitsOnly') +
     '</p>';
+  attachReaders($('sidebar').querySelector('nav'));
+  attachReaders($('topbar'));
   attachReaders($('main'));
 }
 function sheet(title, body, name) {
@@ -101,7 +104,7 @@ function sheet(title, body, name) {
     action('close', '<span class="sr">' + ui('close') + '</span>', 'close', 'iconbtn') +
     '</div>' +
     body;
-  if (!['listen', 'busy'].includes(name)) attachReaders($('sheetBody'));
+  attachReaders($('sheetBody'));
   if (!$('sheet').open) $('sheet').showModal();
 }
 function endMedia() {

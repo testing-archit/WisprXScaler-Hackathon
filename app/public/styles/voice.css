@@ -219,3 +219,23 @@ button.iconbtn {
   min-height: 48px;
   min-width: 48px;
 }
+
+.spoken-action {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+.spoken-action > :first-child { flex: 1; min-width: 0; }
+.spoken-action > .read-label { flex: 0 0 48px; padding: 10px; }
+@media (max-width: 850px) {
+  .nav .spoken-action { flex-direction: column; }
+  .nav .spoken-action > .read-label { min-height: 48px; }
+}
+@media (max-width: 660px) {
+  .nav .spoken-action { flex: 1; }
+  #sidebar { height: 107px; }
+  .hero-actions [data-act='record'] { bottom: 119px; }
+  .workspace { padding-bottom: 195px; }
+  #topbar { height: auto; flex-wrap: wrap; gap: 0; padding: 4px 10px; }
+  .topright { flex-wrap: wrap; gap: 2px; }
+}
