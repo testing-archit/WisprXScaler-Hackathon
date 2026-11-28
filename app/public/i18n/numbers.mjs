@@ -9,7 +9,7 @@ export function normalize(input) {
     .replace(/\p{Nd}/gu, (ch) => digitMap.get(ch) ?? ch)
     .replace(/(?:^|\s)एक(?:सौ|सो)(?=\s|$)/gu, ' एक सौ ')
     .replace(/(?<=\d),(?=\d{3}\b)/g, '')
-    .replace(/(?<=\d)\s*(?:वीं|वां|वाँ|वें|वा|th|nd|rd|st)(?=\s|$)/gu, '')
+    .replace(/(?<=\d)\s*(?:-?ஆவது|ম|তম|वीं|वां|वाँ|वें|वा|th|nd|rd|st)(?=\s|$)/gu, '')
     .replace(/(?:मे|में)(?=हीमोग्लोबिन)/gu, ' में ')
     .replace(/b\s*\.\s*p\.?|बी\s*[॰.]?\s*पी[.॰]?/gu, ' bp ')
     .replace(/[।,;:!?()[\]]/g, ' ')

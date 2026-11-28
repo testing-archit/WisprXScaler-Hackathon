@@ -121,10 +121,10 @@ export default {
   twoHalf: "இரண்டரை|irandarai",
   ordinals: ["முதல்|mudhal", "இரண்டாம்|irandaam", "மூன்றாம்|moondraam", "நான்காம்|naankaam", "ஐந்தாம்|aindhaam", "ஆறாம்|aaraam", "ஏழாம்|ezhaam|ஏழாவது", "எட்டாம்|ettaam", "ஒன்பதாம்|onbadhaam", "பத்தாம்|patthaam"],
   bpJoiners: "மேல்|mel|கீழ்|keezh|பை",
-  fields: {"bp": "இரத்த அழுத்தம்|raththa azhuththam|பிபி", "hb": "இரத்த சோகை அளவு|raththa sogai alavu", "age": "வயது|vayadhu", "month": "மாதம்|maadham", "weight": "எடை|edai", "kg": "கிலோ|kilo", "iron": "இரும்புச்சத்து மாத்திரை|irumbuchchaththu maaththirai", "negative": "இல்லை|illai", "ironTaking": "எடுத்துக்கொள்கிறேன்|eduththukkolgiren", "ironMissed": "எடுத்துக்கொள்ளவில்லை|eduththukkollaavillai"},
+  fields: {"bp": "இரத்த அழுத்தம்|raththa azhuththam|பிபி", "hb": "ஹீமோகுளோபின்|இரத்த சோகை அளவு|raththa sogai alavu", "age": "வயது|vayadhu", "month": "மாதம்|maadham", "weight": "எடை|edai", "kg": "கிலோ|kilo", "iron": "இரும்புச்சத்து மாத்திரை|irumbuchchaththu maaththirai", "negative": "இல்லை|illai", "ironTaking": "எடுத்துக்கொள்கிறேன்|eduththukkolgiren", "ironMissed": "எடுத்துக்கொள்ளவில்லை|eduththukkollaavillai"},
   symptoms: {"swelling": "வீக்கம்|veekkam", "bleeding": "இரத்தப்போக்கு|raththapookku", "headache": "கடுமையான தலைவலி|kadumaiyaana thalaivali", "vision": "மங்கலான பார்வை|mangalaana paarvai", "movement": "குறைந்த கரு அசைவு|kuraindha karu asaivu", "seizures": "வலிப்பு|valippu", "fever": "காய்ச்சல்|kaaychchal", "breathless": "மூச்சுத்திணறல்|moochchuththinaral", "abdominalPain": "வயிற்று வலி|vayitru vali", "leakingWater": "பனிக்குட நீர் கசிவு|panikkuda neer kasivu", "caesarean": "முந்தைய அறுவை சிகிச்சை|munthaiya aruvai sigichai", "stillbirth": "முந்தைய கருச்சிதைவு|munthaiya karuchchithaivu"},
   commands: {"yes": "ஆம்|aam|சரி|sari|ஆமா", "no": "இல்லை|illai|வேண்டாம்|vendaam", "repeat": "மீண்டும் சொல்லுங்கள்|meendum sollungal", "stop": "நிறுத்துங்கள்|niruththungal", "back": "பின்னால்|pinnaal", "next": "அடுத்து|aduththu", "help": "உதவி|udhavi", "skip": "தவிர்க்கவும்|thavirkkavum"},
-  readback: {"age": "வயது {age}", "month": "மாதம் {month}", "bp": "இரத்த அழுத்தம் {systolic} மேல் {diastolic}", "hb": "ஹீமோகுளோபின் {hb}", "weight": "எடை {weight} கிலோ", "next": "தொடர் வருகை {next}"},
+  readback: {"age": "வயது {age}", "month": "மாதம் {month}", "bp": "இரத்த அழுத்தம் {systolic} மேல் {diastolic}", "hb": "ஹீமோகுளோபின்|ஹீமோகுளோபின் {hb}", "weight": "எடை {weight} கிலோ", "next": "தொடர் வருகை {next}"},
   ui: {
     onDevice: "சாதனத்தில்",
     reviewed: "சரிபார்க்கப்பட்டது",

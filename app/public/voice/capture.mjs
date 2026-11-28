@@ -1,3 +1,4 @@
+import { recognize, recognitionConstructor } from './browser.mjs';
 import { sheet, endMedia, render } from '../screens/frame.mjs';
 import { icon } from '../icons.mjs';
 import {
@@ -30,7 +31,7 @@ function busy(title, copy) {
     'busy',
   );
 }
-async function startListening(correction = false) {
+async function startListening(correction = false, preferOffline = false) {
   if (state.stage === 'review') gather();
   trackVoice();
   endMedia();
@@ -44,13 +45,45 @@ async function startListening(correction = false) {
       ui('speakWhenReady') +
       '</h3><p class="sub">' +
       (correction ? ui('sayConfirmOrSayTheFieldAndItsNew') : ui('pauseForTwoSecondsToFinish')) +
-      '</p><div class="meter"><i id="volume"></i></div><span id="seconds">0:00</span></div><div class="actions">' +
+      '</p><p id="liveWords" aria-live="polite"></p><div class="meter"><i id="volume"></i></div><span id="seconds">0:00</span></div><div class="actions">' +
       action('finish', ui('finishRecording'), 'stop', 'primary') +
       action(correction ? 'editCorrection' : 'type', ui('useTranscript'), 'book') +
       '</div>',
     'listen',
   );
   try {
+    const cloud = state.providers.sarvam && !localOnly() && navigator.onLine;
+    if (!cloud && !preferOffline && recognitionConstructor() && navigator.onLine) {
+      state.stopMic = recognize(state.dictation, {
+        interim: (text) => {
+          if (token === state.session && $('liveWords')) $('liveWords').textContent = text;
+        },
+        result: (text) => {
+          if (token !== state.session) return;
+          state.stopMic = null;
+          state.lastEngine = 'Browser';
+          processWords(text, correction, true);
+        },
+        failed: (error) => {
+          if (token !== state.session) return;
+          state.stopMic = null;
+          if (error === 'no-speech') {
+            retryUnclear(correction);
+            return;
+          }
+          if (state.providers.offline) {
+            startListening(correction, true);
+            return;
+          }
+          recover(ui('missingKey') + ' · ' + ui('keylessInput'), correction);
+        },
+      });
+      return;
+    }
+    if (!cloud && !state.providers.offline && navigator.onLine) {
+      recover(ui('missingKey') + ' · ' + ui('keylessInput'), correction);
+      return;
+    }
     const stop = await record(
       (rms, seconds) => {
         if (token !== state.session) return;
@@ -76,6 +109,13 @@ async function startListening(correction = false) {
     if (token === state.session)
       recover(ui('microphoneUnavailableAllowMicrophoneAccessOnLocalhostOrHttps'), correction);
   }
+}
+function retryUnclear(correction) {
+  const token = state.session;
+  recover(ui('retryClear'), correction);
+  speak(ui('retryClear'), state.dictation, () => {
+    if (token === state.session) startListening(correction);
+  });
 }
 function recover(msg, correction) {
   state.voiceMode = false;
@@ -120,7 +160,8 @@ async function handleAudio(blob, correction, token, useLocal = localOnly()) {
       method: 'POST',
       body: blob,
     });
-    await put(idkey('audio', id), { ...clip, text });
+    state.lastEngine = engine;
+    await put(idkey('audio', id), { ...clip, text, engine });
     if (token !== state.session) return;
     if (
       detected &&
@@ -157,6 +198,8 @@ async function handleAudio(blob, correction, token, useLocal = localOnly()) {
     if (token !== state.session) return;
     if (err.status === 422) {
       await put(idkey('audio', id), { ...clip, needsRetry: true });
+      retryUnclear(correction);
+      return;
     }
     if (await get(idkey('audio', id))) {
       sheet(
@@ -182,8 +225,12 @@ async function playSample() {
   const token = state.session;
   state.voiceMode = false;
   busy(ui('sampleHomeVisit'), ui('playingTheFictionalVisitBeforeTranscription'));
-  if (!['hi', 'en'].includes(state.dictation)) {
-    processWords('Rekha Devi, ' + ui('sampleText'));
+  if (
+    (!state.providers.sarvam && !state.providers.offline) ||
+    !['hi', 'en'].includes(state.dictation)
+  ) {
+    state.lastEngine = '';
+    processWords('Rekha Devi, ' + languagePack(state.dictation).ui.sampleText);
     return;
   }
   const url = '/example-' + state.dictation + '.wav';
@@ -209,6 +256,7 @@ async function resumeClip(id) {
   state.voiceMode = false;
   state.dictation = clip.lang;
   if (clip.text) {
+    state.lastEngine = clip.engine;
     // Delayed clips always return to a human review screen before writing.
     if (clip.correction && state.draft) {
       Object.assign(state.draft, extract(clip.text, state.draft.symptoms, clip.lang));
@@ -216,6 +264,7 @@ async function resumeClip(id) {
       review();
     } else {
       state.draft = newDraft();
+      state.draft.engine = clip.engine;
       Object.assign(state.draft, extract(clip.text, [], clip.lang));
       state.draft.heard = clip.text;
       review();

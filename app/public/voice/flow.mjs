@@ -70,7 +70,10 @@ function processWords(words, correction = false, autoRead = true) {
     }
     return;
   }
-  if (!correction) state.draft = newDraft();
+  if (!correction) {
+    state.draft = newDraft();
+    state.draft.engine = state.lastEngine;
+  }
   const changes = extract(words, correction ? state.draft.symptoms : [], state.dictation);
   if (correction && !Object.keys(changes).length) {
     state.message = ui('noFieldChangeRecognisedSpeakTheFieldAndValue');

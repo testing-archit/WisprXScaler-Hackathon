@@ -10,7 +10,9 @@ export function findPeople(s) {
       p.hi,
       p.name.split(' ')[0],
       p.hi.split(' ')[0],
-      ...(p.id === 'home-1' ? ['रेखा', 'rekha', 'reka'] : []),
+      ...(p.id === 'home-1'
+        ? ['रेखा', 'rekha', 'reka', 'ரேகா', 'রেখা', 'రేఖ', 'રેખા', 'ರೇಖಾ', 'രേഖ', 'ରେଖା', 'ਰੇਖਾ']
+        : []),
     ].some((k) => text.includes(' ' + k.toLowerCase() + ' ')),
   );
 }

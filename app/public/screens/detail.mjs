@@ -36,6 +36,7 @@ function detail(id) {
       escape(p.village) +
       ' · ' +
       when(v.at) +
+      (v.engine ? ' · ' + escape(v.engine) : '') +
       '</p>' +
       (v.transcript
         ? '<h3>' +

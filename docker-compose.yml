@@ -1,6 +1,8 @@
 services:
   saathi:
-    build: .
+    build:
+      context: .
+      target: app
     env_file:
       - path: .env
         required: false
@@ -14,5 +16,17 @@ services:
       interval: 15s
       timeout: 5s
       retries: 3
+  offline-speech:
+    profiles: [offline-speech]
+    build:
+      context: .
+      target: offline
+    environment:
+      WHISPER_MODEL: ${WHISPER_MODEL:-}
+    volumes:
+      - speech-model:/app/data
+    init: true
+
 volumes:
   register:
+  speech-model:

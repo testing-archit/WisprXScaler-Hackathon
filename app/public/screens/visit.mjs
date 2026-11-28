@@ -9,6 +9,7 @@ import { icon } from '../icons.mjs';
 function setup(sample = false) {
   endMedia();
   state.draft = null;
+  state.lastEngine = '';
   state.originAudio = null;
   state.message = '';
   state.voiceMode = false;
@@ -44,6 +45,9 @@ function setup(sample = false) {
         sample ? 'play' : 'mic',
         'primary',
       ) +
+      (!state.providers.sarvam
+        ? '<p class="sub">' + ui('missingKey') + ' · ' + ui('keylessInput') + '</p>'
+        : '') +
       (!sample ? action('type', ui('enterTranscript'), 'book') : '') +
       '</div>',
     'setup',
@@ -144,9 +148,10 @@ function review(autoplay = false) {
     .join('');
   sheet(
     ui('checkTheVisit'),
-    (state.draft.heard
-      ? '<blockquote class="transcript">' + escape(state.draft.heard) + '</blockquote>'
-      : '') +
+    (state.draft.engine ? '<small>' + escape(state.draft.engine) + '</small>' : '') +
+      (state.draft.heard
+        ? '<blockquote class="transcript">' + escape(state.draft.heard) + '</blockquote>'
+        : '') +
       '<div class="fieldgrid"><label class="wide">' +
       ui('registeredHousehold') +
       '<select id="v-person">' +

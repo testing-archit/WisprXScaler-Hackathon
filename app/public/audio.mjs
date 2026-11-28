@@ -1,4 +1,4 @@
-import { languagePack } from './i18n/catalog.mjs';
+import { languagePack, translated } from './i18n/catalog.mjs';
 // Record directly to the speech engine's 16 kHz PCM format, including offline.
 export async function record(onLevel, onFinished) {
   if (!navigator.mediaDevices?.getUserMedia || !window.AudioWorkletNode) throw Error('microphone');
@@ -94,6 +94,10 @@ export function stopReading() {
   if (audioUrl) URL.revokeObjectURL(audioUrl);
   audioUrl = null;
 }
+let cloudReadback = false;
+export function configureReadback(enabled) {
+  cloudReadback = enabled;
+}
 export async function speak(text, lang, done) {
   stopReading();
   const token = speechRun;
@@ -103,7 +107,13 @@ export async function speak(text, lang, done) {
       done?.();
     }
   };
-  if (navigator.onLine) {
+  document.getElementById('readbackText')?.remove();
+  if (
+    cloudReadback &&
+    navigator.onLine &&
+    languagePack(lang).sarvamVoice &&
+    localStorage.getItem('saathi-local') !== '1'
+  ) {
     try {
       request = new AbortController();
       const res = await fetch(
@@ -130,15 +140,32 @@ export async function speak(text, lang, done) {
       if (token !== speechRun) return;
     }
   }
-  if (!window.speechSynthesis) {
+  function showText() {
+    if (token !== speechRun) return;
+    const box = document.createElement('p');
+    box.id = 'readbackText';
+    box.className = 'voice-readback';
+    box.setAttribute('role', 'status');
+    box.textContent = text + ' · ' + translated(lang, 'largeReadback');
+    (
+      document.querySelector('dialog[open] #sheetBody') ||
+      document.querySelector('dialog[open]') ||
+      document.getElementById('main')
+    ).prepend(box);
+  }
+  const voice = window.speechSynthesis
+    ?.getVoices()
+    .find(
+      (v) => v.lang.toLowerCase().split(/[-_]/)[0] === languagePack(lang).browserCode.split('-')[0],
+    );
+  if (!voice) {
+    showText();
     return;
   }
   const utterance = new SpeechSynthesisUtterance(text);
   utterance.lang = languagePack(lang).browserCode;
-  const voice = speechSynthesis
-    .getVoices()
-    .find((v) => v.lang.toLowerCase().split('-')[0] === utterance.lang.split('-')[0]);
-  if (voice) utterance.voice = voice;
+  utterance.voice = voice;
+  utterance.onerror = showText;
   utterance.rate = 0.94;
   utterance.onend = finish;
   speechSynthesis.speak(utterance);

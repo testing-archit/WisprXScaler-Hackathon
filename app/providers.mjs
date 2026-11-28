@@ -22,7 +22,7 @@ export async function sarvamTranscript(audio, lang) {
   form.set('mode', 'transcribe');
   form.set('language_code', 'unknown');
   const { transcript, language_code } = await sarvam('speech-to-text', form);
-  if (!transcript?.trim()) throw Error('Empty transcript');
+  if (!transcript?.trim()) throw Object.assign(Error('Unclear speech'), { status: 422 });
   return { text: transcript.trim(), engine: 'Sarvam', detected: language_code?.split('-')[0] };
 }
 export async function sarvamReadback(text, lang) {

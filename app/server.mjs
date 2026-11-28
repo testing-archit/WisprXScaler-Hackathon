@@ -2,13 +2,10 @@ import { languagePack, choices } from './public/i18n/catalog.mjs';
 import http from 'node:http';
 import { DatabaseSync } from 'node:sqlite';
 import { createHash } from 'node:crypto';
-import { readdir, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { readdir, mkdir, readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
-import os from 'node:os';
-import { execFile } from 'node:child_process';
-import { promisify } from 'node:util';
-import { ensureModel } from './whisper-model.mjs';
+import { splitRecording } from './speech-chunks.mjs';
 import {
   available,
   sarvamTranscript,
@@ -18,7 +15,14 @@ import {
 } from './providers.mjs';
 import { fields, seedVisits, validate, reasons } from './public/register.mjs';
 
-const execute = promisify(execFile);
+const offlineUrl = process.env.OFFLINE_SPEECH_URL || 'http://offline-speech:3100';
+async function offlineAvailable() {
+  try {
+    return (await fetch(offlineUrl + '/health', { signal: AbortSignal.timeout(500) })).ok;
+  } catch {
+    return false;
+  }
+}
 const publicDir = fileURLToPath(new URL('./public/', import.meta.url));
 const shellDigest = createHash('sha256');
 const assets = new Set();
@@ -91,68 +95,30 @@ async function transcribe(req, url) {
   if (active >= 2) throw fail(429, 'Speech engine is busy. Your recording can be retried.');
   const lang = languagePack(url.searchParams.get('lang')).code;
   active++;
-  let folder;
   try {
-    const audio = await body(req, 16000 * 2 * 185 + 44);
+    const audio = await body(req, 180 * 32000 + 44);
     checkAudio(audio);
-    if (
-      available.sarvam &&
-      url.searchParams.get('local') !== '1' &&
-      audio.length <= 30 * 32000 + 44
-    ) {
+    if (available.sarvam && url.searchParams.get('local') !== '1') {
       try {
-        return await sarvamTranscript(audio, lang);
-      } catch {
-        /* Continue with bundled recognition. */
+        const parts = [];
+        for (const chunk of splitRecording(audio)) parts.push(await sarvamTranscript(chunk, lang));
+        return { ...parts[0], text: parts.map((part) => part.text).join(' ') };
+      } catch (err) {
+        if (err.status === 422) throw err;
       }
     }
-    folder = await mkdtemp(path.join(os.tmpdir(), 'saathi-'));
-    const wav = path.join(folder, 'visit.wav'),
-      output = path.join(folder, 'result');
-    await writeFile(wav, audio);
-    await execute(
-      'whisper-cli',
-      [
-        '-m',
-        await ensureModel(dataDir),
-        '-l',
-        lang,
-        '-t',
-        '4',
-        '-bs',
-        '5',
-        '-bo',
-        '5',
-        ...(lang === 'hi'
-          ? ['--prompt', 'गर्भावस्था रजिस्टर। नाम, महीना, बीपी, रक्तचाप, हीमोग्लोबिन, आयरन, सूजन।']
-          : []),
-        '-ojf',
-        '-of',
-        output,
-        '-f',
-        wav,
-      ],
-      { timeout: 150000, maxBuffer: 4 * 1024 * 1024 },
-    );
-    const result = JSON.parse(await readFile(output + '.json', 'utf8'));
-    const segments = result.transcription || [];
-    const tokens = segments
-      .flatMap((s) => s.tokens || [])
-      .filter((t) => t.p != null && !t.text.startsWith('[_'));
-    const confidence = tokens.length ? tokens.reduce((sum, t) => sum + t.p, 0) / tokens.length : 0;
-    const text = segments
-      .map((s) => s.text.trim())
-      .join(' ')
-      .trim();
-    if (!text || confidence < 0.39 || /^\s*[[（(].*?[\])）]\s*$/u.test(text))
-      throw fail(422, 'Speech was unclear. Record this part again.');
-    return { text, confidence, engine: 'Whisper' };
+    const response = await fetch(offlineUrl + '/speech?lang=' + lang, {
+      method: 'POST',
+      body: audio,
+      signal: AbortSignal.timeout(345000),
+    });
+    if (!response.ok) throw fail(response.status, 'Speech unavailable.');
+    return await response.json();
   } catch (err) {
     if (err.status) throw err;
     throw fail(503, 'Speech engine unavailable. Your recording can be retried.');
   } finally {
     active--;
-    if (folder) await rm(folder, { recursive: true, force: true });
   }
 }
 const mime = {
@@ -186,7 +152,7 @@ const server = http.createServer(async (req, res) => {
       if (typeof space !== 'string' || !uuid.test(space))
         throw fail(400, 'Open a valid demo register.');
       if (url.pathname === '/api/providers' && req.method === 'GET')
-        return json(res, 200, available);
+        return json(res, 200, { ...available, offline: await offlineAvailable() });
       if (url.pathname === '/api/translate' && req.method === 'POST') {
         if (!available.sarvam) throw fail(503, 'Translation key not set.');
         const from = url.searchParams.get('from'),
@@ -214,32 +180,14 @@ const server = http.createServer(async (req, res) => {
         const text = (await body(req, 6000)).toString('utf8').slice(0, 1800);
         if (!text.trim()) throw fail(422, 'A readback needs text.');
         const lang = languagePack(url.searchParams.get('lang')).code;
-        let wav, engine;
-        if (available.sarvam && url.searchParams.get('local') !== '1') {
-          try {
-            wav = await sarvamReadback(text, lang);
-            engine = 'Sarvam';
-          } catch {
-            /* Use the bundled voice. */
-          }
-        }
-        if (!wav) {
-          try {
-            const result = await execute(
-              'espeak-ng',
-              ['-v', lang, '-s', '145', '--stdout', '--', text],
-              { encoding: 'buffer', timeout: 10000, maxBuffer: 16 * 1024 * 1024 },
-            );
-            wav = result.stdout;
-            engine = 'eSpeak NG';
-            if (wav.length > 44) {
-              wav.writeUInt32LE(wav.length - 8, 4);
-              wav.writeUInt32LE(wav.length - 44, 40);
-            }
-          } catch {
-            throw fail(503, 'Device readback available.');
-          }
-        }
+        if (
+          !available.sarvam ||
+          !languagePack(lang).sarvamVoice ||
+          url.searchParams.get('local') === '1'
+        )
+          throw fail(503, 'Device readback available.');
+        const wav = await sarvamReadback(text, lang);
+        const engine = 'Sarvam';
         res.writeHead(200, {
           'Content-Type': 'audio/wav',
           'Cache-Control': 'no-store',
@@ -288,6 +236,8 @@ const server = http.createServer(async (req, res) => {
           visit.transcript = data.transcript;
           visit.language = data.language;
         }
+        if (['Browser', 'Sarvam', 'Offline Whisper'].includes(data.engine))
+          visit.engine = data.engine;
         const payload = JSON.stringify(visit);
         if (
           !insert.run(space, visit.id, payload).changes &&

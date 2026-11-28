@@ -1,3 +1,4 @@
+import { configureReadback } from './audio.mjs';
 import { space, state, idkey, toast, ui, speechPath } from './state.mjs';
 import { get, items, put, remove } from './storage.mjs';
 import { render } from './screens/frame.mjs';
@@ -34,7 +35,10 @@ async function sync(force = false) {
   try {
     await loadRegister();
     if (navigator.onLine) {
-      if (!state.connected) state.providers = await api('providers');
+      if (!state.connected) {
+        state.providers = await api('providers');
+        configureReadback(state.providers.sarvam);
+      }
       for (const v of state.confirmed)
         await api('visits', { method: 'POST', body: JSON.stringify(v) });
       const remote = await api('visits');
@@ -60,11 +64,11 @@ async function retryAudio() {
     for (const clip of state.recordings) {
       if (clip.text || clip.needsRetry || clip.id === state.originAudio) continue;
       try {
-        const { text } = await api(speechPath(clip.lang, clip.local), {
+        const { text, engine } = await api(speechPath(clip.lang, clip.local), {
           method: 'POST',
           body: clip.blob,
         });
-        await put(idkey('audio', clip.id), { ...clip, text });
+        await put(idkey('audio', clip.id), { ...clip, text, engine });
       } catch (err) {
         await put(idkey('audio', clip.id), { ...clip, needsRetry: true });
       }

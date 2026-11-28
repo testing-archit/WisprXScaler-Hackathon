@@ -10,7 +10,9 @@ With Docker Compose 2.24 or newer, run the following from the repository root.
 docker compose up
 ```
 
-Open **http://localhost:3000**. The first build fetches the Node base image and Debian runtime packages. The repository supplies precompiled Linux x86-64 and ARM64 speech executables. The main screen starts independently of the speech model. The first use of local transcription downloads the pinned, checksum-verified 190 MB multilingual model into the persistent register volume. Later visits reuse it. Sarvam can transcribe short visits without this download. Port 3000 shows the worker's register. No account, API key or environment file is required. Browser microphone capture requires localhost or HTTPS. A named Docker volume holds the SQLite register through restarts.
+Open **http://localhost:3000**. Compose starts a Node 24 image with the static app and SQLite. The default image installs no speech packages. Microphone access requires localhost or HTTPS. Browser recognition may use the browser vendor's network service. If unavailable, enter a transcript or use the keyboard microphone. A named volume keeps confirmed visits through restarts.
+
+For optional local recognition, run `docker compose --profile offline-speech up`. This starts an internal whisper.cpp service using the supplied Linux ARM64/x86-64 executable. First use downloads and verifies the pinned 190 MB model into a separate named volume. Later local transcription uses the cached weights.
 
 ## Try one visit
 
@@ -42,8 +44,8 @@ Load the app online once to cache the shell, then go offline. Confirmed visits e
 
 | Capability | With no keys | Optional cloud service |
 | --- | --- | --- |
-| Microphone transcription | Precompiled whisper.cpp with on-demand multilingual Small Q5_1 weights, up to three minutes per recording | Sarvam Saaras v4 for clips under 30 seconds. Longer clips and failed cloud calls use Whisper. |
-| Spoken readback | Bundled eSpeak NG on the server, device speech synthesis when disconnected and supported | Sarvam Bulbul v3, with a bundled voice on failure |
+| Microphone transcription | Browser speech recognition, optional offline Whisper, or transcript entry | Sarvam Saaras v4. Up to three minutes of PCM audio is split at low-energy boundaries below 30 seconds. |
+| Spoken readback | Matching browser voice or large-text readback | Sarvam Bulbul v3, with device fallback |
 | Structured fields | Local parser for registered names, Hindi and English numbers, BP, month, Hb, age, weight, signs, history, iron intake and a next-visit instruction | **Check missed fields with Gemini** requests explicit measurement spans. Each suggested number is parsed from a matching transcript quote. The worker chooses whether to apply suggestions to empty fields. |
 | ANM handoff | SQLite and deterministic review rules | Uses the same local rules in either mode. |
 
