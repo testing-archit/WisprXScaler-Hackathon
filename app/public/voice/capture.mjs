@@ -1,3 +1,5 @@
+import { highestSeverity } from '../rules.config.mjs';
+import { extractType } from '../visit-types.mjs';
 import { listenOnce } from './one-shot.mjs';
 import { commandFor } from './commands.mjs';
 import { sampleVisit } from '../demo-data.mjs';
@@ -62,6 +64,15 @@ async function startListening(correction = false, preferOffline = false) {
       '</div>',
     'listen',
   );
+  function urgentSegment(text, engine) {
+    if (token !== state.session || state.stage !== 'listen') return;
+    const fields = extract(text, correction ? state.draft?.symptoms : [], state.dictation);
+    const { extra } = extractType(text, state.dictation, state.draft?.type);
+    if (highestSeverity({ ...fields, extra }) === 'urgent') {
+      state.lastEngine = engine;
+      void processWords(text, correction, false);
+    }
+  }
   try {
     const cloud = state.providers.sarvam && !localOnly() && navigator.onLine;
     if (!cloud && !preferOffline && recognitionConstructor() && navigator.onLine) {
@@ -74,6 +85,7 @@ async function startListening(correction = false, preferOffline = false) {
       }
       const stopRecognition = recognize(state.dictation, {
         track: capture?.track,
+        observed: (text) => urgentSegment(text, 'Browser'),
         silenceMs: Number(localStorage.getItem('saathi-silence-ms')) || 2000,
         interim: (text) => {
           if (token === state.session && $('liveWords')) $('liveWords').textContent = text;
@@ -123,6 +135,7 @@ async function startListening(correction = false, preferOffline = false) {
             body: chunk,
           });
           provisional += ' ' + part.text;
+          urgentSegment(provisional, part.engine);
           if (token === state.session && $('liveWords'))
             $('liveWords').textContent = provisional.trim();
         })
@@ -182,6 +195,7 @@ async function handleAudio(blob, correction, token, useLocal = localOnly()) {
     correction,
     local: useLocal,
     base: correction ? structuredClone(state.draft) : null,
+    original: correction ? await state.originalAudio : null,
   };
   state.activeRequest = true;
   state.originAudio = id;
@@ -300,7 +314,7 @@ async function resumeClip(id) {
   state.draft = clip.base ? structuredClone(clip.base) : null;
   state.voiceMode = false;
   state.dictation = clip.lang;
-  if (!clip.correction) state.originalAudio = clip.blob;
+  state.originalAudio = clip.correction ? clip.original : clip.blob;
   if (clip.text) {
     state.lastEngine = clip.engine;
     // Delayed clips always return to a human review screen before writing.

@@ -56,7 +56,7 @@ export const rules = [
     'fastBreathing',
     'fastBreathing',
     'urgent',
-    (v) => v.extra?.fastBreathing === true || v.extra?.breaths > 60,
+    (v) => v.extra?.fastBreathing === true || v.extra?.breaths >= 60,
   ),
   rule('jaundice', 'jaundice', 'review', (v) => v.extra?.jaundice === true),
   rule('cord', 'cord', 'watch', (v) => v.extra?.cord === true),

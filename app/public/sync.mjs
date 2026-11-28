@@ -69,7 +69,7 @@ async function syncRegister(force) {
       for (const entry of registrations) await remove(idkey('registration', entry.id));
       for (const { originalAudio, ...visit } of state.confirmed) {
         await api('visits', { method: 'POST', body: JSON.stringify(visit) });
-        if (originalAudio) {
+        if (originalAudio?.size >= 3244) {
           await api('audio?id=' + encodeURIComponent(visit.id), {
             method: 'POST',
             body: originalAudio,

@@ -1,5 +1,6 @@
+import { schedule, dueDate } from '../immunisation.mjs';
 import { typeFields, numericExtra, doses } from '../visit-types.mjs';
-import { ui, escape } from '../state.mjs';
+import { ui, escape, state } from '../state.mjs';
 import { option } from './home.mjs';
 export function extraLabel(key) {
   return key === 'doseStatus' ? ui('immunisation') : ui(key);
@@ -24,7 +25,9 @@ export function typeControls(draft) {
       .map((k) => {
         const value = draft.extra?.[k] ?? '';
         let control;
-        if (k in numericExtra)
+        if (k === 'birthDate')
+          control = '<input type="date" data-extra="birthDate" value="' + escape(value) + '">';
+        else if (k in numericExtra)
           control =
             '<input type="number" step="any" data-extra="' + k + '" value="' + escape(value) + '">';
         else {
@@ -59,6 +62,35 @@ export function typeControls(draft) {
       .join('')
   );
 }
+export function scheduleHtml(visit) {
+  if (visit.type !== 'immunisation') return '';
+  const birth = visit.extra?.birthDate;
+  const history = birth
+    ? state.visits.filter((v) => v.person === visit.person && v.extra?.birthDate === birth)
+    : [];
+  const html = schedule
+    .map(([unit, from, to, doses]) => {
+      const label = from + (from === to ? '' : '–' + to) + ' ' + ui(unit);
+      const date = birth ? dueDate(birth, unit, from) : '';
+      const status = doses.map((dose) => {
+        const record = history.find((v) => v.extra.doseName === dose);
+        return dose + (record ? ' · ' + ui(record.extra.doseStatus) : '');
+      });
+      return (
+        '<li>' + escape(label) + ' ' + escape(date) + ' · ' + escape(status.join(', ')) + '</li>'
+      );
+    })
+    .join('');
+  return (
+    '<details><summary>' +
+    ui('schedule') +
+    '</summary><ul>' +
+    html +
+    '</ul><p>' +
+    ui('districtDose') +
+    '</p></details>'
+  );
+}
 export function readTypeControls(draft) {
   const select = document.getElementById('visitType');
   if (!select) return;
@@ -70,7 +102,7 @@ export function readTypeControls(draft) {
     extra[key] =
       key in numericExtra
         ? Number(input.value)
-        : key.startsWith('dose')
+        : key.startsWith('dose') || key === 'birthDate'
           ? input.value
           : input.value === 'true';
   });

@@ -1,4 +1,6 @@
-import { demoWorkers, sampleVisit } from './demo-data.mjs';
+import { screenCommand } from './voice/screen-command.mjs';
+import { showTranslation } from './screens/translation.mjs';
+import { sampleVisit } from './demo-data.mjs';
 import { languagePack } from './i18n/catalog.mjs';
 import { earnings } from './screens/earnings.mjs';
 import { referral } from './screens/referral.mjs';
@@ -87,7 +89,7 @@ document.addEventListener('click', async (e) => {
         await startListening();
         break;
       case 'command':
-        await startListening(!!state.draft && state.stage === 'review');
+        await screenCommand();
         break;
       case 'example':
         setup(true);
@@ -201,19 +203,9 @@ document.addEventListener('click', async (e) => {
           state.dictation,
         );
         break;
-      case 'translate': {
-        const visit = state.visits.find((v) => v.id === state.activeVisit),
-          target = $('translatedText');
-        const result = await api(
-          'translate?from=' +
-            encodeURIComponent(visit.language) +
-            '&to=' +
-            encodeURIComponent(state.language),
-          { method: 'POST', body: visit.transcript },
-        );
-        target.textContent = result.text;
+      case 'translate':
+        await showTranslation(state.visits.find((v) => v.id === state.activeVisit));
         break;
-      }
       case 'readPlan':
         readPlan();
         break;
@@ -338,7 +330,7 @@ window.addEventListener('online', () => sync());
 window.addEventListener('offline', () => {
   state.connected = false;
   render();
-  speak(ui('offline') + '. ' + ui('toSync'), state.language);
+  speak(ui('networkLater'), state.language);
 });
 document.addEventListener('visibilitychange', () => {
   if (!document.hidden) sync();

@@ -1,6 +1,7 @@
+import { showTranslation } from './translation.mjs';
 import { caseAudio } from './case-audio.mjs';
 import { ruleLabel } from '../rules.config.mjs';
-import { extraLabel, extraDisplay } from './visit-type.mjs';
+import { extraLabel, extraDisplay, scheduleHtml } from './visit-type.mjs';
 import {
   state,
   person,
@@ -58,6 +59,7 @@ function detail(id) {
           ui('callWorker') +
           '<input type="tel" id="workerPhone"></label><a id="callWorker"></a>'
         : '') +
+      scheduleHtml(v) +
       flagsHtml(reasons(v)) +
       '<div class="snapshot fieldgrid">' +
       data
@@ -77,6 +79,7 @@ function detail(id) {
   );
   if (state.page === 'supervisor') {
     caseAudio(v);
+    void showTranslation(v);
     const key = 'saathi-contact-' + recordedBy(v),
       input = document.getElementById('workerPhone'),
       link = document.getElementById('callWorker');

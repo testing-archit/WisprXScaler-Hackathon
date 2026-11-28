@@ -1,4 +1,4 @@
-import { typeControls, readTypeControls } from './visit-type.mjs';
+import { typeControls, readTypeControls, scheduleHtml } from './visit-type.mjs';
 import { endMedia, sheet } from './frame.mjs';
 import { state, ui, localOnly, action, $, escape, label, why } from '../state.mjs';
 import { choices } from '../i18n/catalog.mjs';
@@ -17,7 +17,7 @@ function setup(sample = false) {
   sheet(
     sample ? ui('tryARecordedVisit') : ui('recordAHomeVisit'),
     '<p class="sub">' +
-      (sample ? ui('sampleTranscript') : ui('speakARegisteredNamePregnancyMonthBpAndAny')) +
+      (sample ? ui('sampleNote') : ui('speakARegisteredNamePregnancyMonthBpAndAny')) +
       '</p><p class="notice">' +
       ui('practiceHousehold') +
       ' · Rekha Devi / रेखा देवी</p><label class="field">' +
@@ -34,13 +34,13 @@ function setup(sample = false) {
             ui('sarvamSendsDemoAudioAndReadbackText'),
             localOnly() ? 'local' : 'cloud',
           ) +
-          option('local', ui('bundledAppServerOnly'), localOnly() ? 'local' : 'cloud') +
+          option('local', ui('localSpeech'), localOnly() ? 'local' : 'cloud') +
           '</select></label>'
         : '') +
       '<div class="actions">' +
       action(
         sample ? 'playSample' : 'listen',
-        sample ? ui('playAndTranscribe') : ui('turnOnMicrophone'),
+        sample ? ui('samplePlayback') : ui('turnOnMicrophone'),
         sample ? 'play' : 'mic',
         'primary',
       ) +
@@ -107,7 +107,7 @@ function guide() {
       '</blockquote><p class="notice">' +
       ui('afterReadbackSayConfirmOrHaanToSaveSay') +
       '</p><p class="sub">' +
-      ui('theBundledEngineRunsOnTheAppServerSelecting') +
+      ui('keylessInput') +
       '</p>',
     'help',
   );
@@ -171,6 +171,7 @@ function review(autoplay = false) {
       '</select></label>' +
       values +
       typeControls(state.draft) +
+      scheduleHtml(state.draft) +
       '<label>' +
       ui('ironTablets') +
       '<select id="v-iron">' +

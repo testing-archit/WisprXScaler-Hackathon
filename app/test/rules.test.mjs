@@ -21,7 +21,7 @@ for (const [id, field, yes, no] of [
   ['highFever', 'motherTemperature', [38], [37.9]],
   ['lowBirthWeight', 'babyWeight', [2.499], [2.5]],
   ['babyHeat', 'babyTemperature', [35.4, 37.5], [35.5, 37.4]],
-  ['fastBreathing', 'breaths', [61], [60]],
+  ['fastBreathing', 'breaths', [60, 61], [59]],
 ])
   pairs[id] = [
     yes.map((v) => ({ extra: { [field]: v } })),

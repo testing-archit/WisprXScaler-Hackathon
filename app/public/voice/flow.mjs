@@ -60,10 +60,14 @@ function readDraft(listenAfter = false, selected = null) {
     const entry = fields[index];
     if (entry) {
       const id = entry.key === 'bp' ? 'systolic' : entry.key;
-      document
-        .getElementById('v-' + id)
-        ?.closest('label')
-        ?.classList.add('reading-field');
+      const controls =
+        id === 'symptoms'
+          ? document.querySelectorAll('[data-sign]:checked')
+          : [
+              document.getElementById('v-' + id) ||
+                document.querySelector('[data-extra="' + CSS.escape(id) + '"]'),
+            ];
+      controls.forEach((control) => control?.closest('label')?.classList.add('reading-field'));
       speak(entry.text, code, () => next(index + 1));
     } else
       speak(prompt, code, () => {

@@ -1,3 +1,4 @@
+import { schedule } from './immunisation.mjs';
 import { languagePack } from './i18n/catalog.mjs';
 import { normalize, alternatives, numberProfile, spokenNumber } from './i18n/numbers.mjs';
 export const typeFields = {
@@ -14,7 +15,7 @@ export const typeFields = {
     'motherTemperature',
     'deliveryEscort',
   ],
-  immunisation: ['doseName', 'doseStatus'],
+  immunisation: ['birthDate', 'doseName', 'doseStatus'],
 };
 export const numericExtra = {
   babyWeight: [0.1, 12],
@@ -22,34 +23,7 @@ export const numericExtra = {
   motherTemperature: [25, 45],
   breaths: [1, 150],
 };
-export const doses = [
-  'BCG',
-  'OPV 0',
-  'Hep B birth',
-  'OPV 1',
-  'Pentavalent 1',
-  'RVV 1',
-  'fIPV 1',
-  'PCV 1',
-  'OPV 2',
-  'Pentavalent 2',
-  'RVV 2',
-  'OPV 3',
-  'Pentavalent 3',
-  'RVV 3',
-  'fIPV 2',
-  'PCV 2',
-  'MR 1',
-  'PCV booster',
-  'fIPV 3',
-  'JE 1',
-  'MR 2',
-  'JE 2',
-  'DPT booster 1',
-  'OPV booster',
-  'DPT booster 2',
-  'Td',
-];
+export const doses = schedule.flatMap((row) => row[3]);
 export function validateExtra(v) {
   if (v.type == null && v.extra == null) return '';
   if (
@@ -64,8 +38,17 @@ export function validateExtra(v) {
     if (key in numericExtra) {
       const [lo, hi] = numericExtra[key];
       if (!Number.isFinite(val) || val < lo || val > hi) return key;
+    } else if (key === 'birthDate') {
+      if (
+        typeof val !== 'string' ||
+        !/^\d{4}-\d\d-\d\d$/.test(val) ||
+        !Number.isFinite(Date.parse(val)) ||
+        new Date(val).toISOString().slice(0, 10) !== val ||
+        val > new Date().toISOString().slice(0, 10)
+      )
+        return key;
     } else if (key === 'doseName') {
-      if (!doses.includes(val)) return key;
+      if (val !== 'Td' && !doses.includes(val)) return key;
     } else if (key === 'doseStatus') {
       if (!['given', 'pendingDose'].includes(val)) return key;
     } else if (typeof val !== 'boolean') return key;
@@ -118,7 +101,9 @@ export function extractType(input, code, currentType = 'anc') {
     const m = values('(?:' + alternatives(words, pack.ui[key]) + ') ' + num);
     if (m?.[0] != null) extra[key] = m[0];
   }
-  for (const key of typeFields[type].filter((k) => !(k in numericExtra) && !k.startsWith('dose'))) {
+  for (const key of typeFields[type].filter(
+    (k) => !(k in numericExtra) && !k.startsWith('dose') && k !== 'birthDate',
+  )) {
     const plain = {
       td: 'td injection|tt injection',
       ultrasound: 'ultrasound',
@@ -154,6 +139,9 @@ export function extractType(input, code, currentType = 'anc') {
     } else extra[key] = true;
   }
   if (type === 'immunisation') {
+    const date = String(input).match(/\b(\d{4}-\d\d-\d\d)\b/u);
+    if (date && matches(pack.ui.birthDate, 'birth date|date of birth|dob'))
+      extra.birthDate = date[1];
     const dose = doses.find((d) => matches(d));
     if (dose) extra.doseName = dose;
     if (matches('pending|due', pack.ui.pendingDose)) extra.doseStatus = 'pendingDose';

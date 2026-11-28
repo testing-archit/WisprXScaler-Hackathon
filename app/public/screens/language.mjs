@@ -74,7 +74,7 @@ export function chooseLanguage(current, select) {
   dialog.oncancel = (e) => e.preventDefault();
   const silence = document.createElement('label'),
     time = document.createElement('input');
-  silence.textContent = translated(current, 'pauseForTwoSecondsToFinish') + ' (s)';
+  silence.textContent = translated(current, 'silenceSeconds');
   time.type = 'number';
   time.min = '0.5';
   time.max = '10';

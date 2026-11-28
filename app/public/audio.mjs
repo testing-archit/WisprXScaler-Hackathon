@@ -178,11 +178,11 @@ export async function speak(text, lang, done) {
     ).prepend(box);
     if (done) setTimeout(finish, Math.max(1400, Math.min(4500, text.length * 70)));
   }
-  const voice = window.speechSynthesis
-    ?.getVoices()
-    .find(
-      (v) => v.lang.toLowerCase().split(/[-_]/)[0] === languagePack(lang).browserCode.split('-')[0],
-    );
+  const locale = languagePack(lang).browserCode.toLowerCase();
+  const voices = window.speechSynthesis?.getVoices() || [];
+  const voice =
+    voices.find((v) => v.lang.toLowerCase().replace('_', '-') === locale) ||
+    voices.find((v) => v.lang.toLowerCase().split(/[-_]/)[0] === locale.split('-')[0]);
   if (!voice) {
     showText();
     return;

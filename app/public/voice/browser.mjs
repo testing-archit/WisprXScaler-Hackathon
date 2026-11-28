@@ -1,7 +1,7 @@
 import { languagePack } from '../i18n/catalog.mjs';
 export const recognitionConstructor = () =>
   window.SpeechRecognition || window.webkitSpeechRecognition;
-export function recognize(code, { interim, result, failed, track, silenceMs = 2000 }) {
+export function recognize(code, { interim, result, observed, failed, track, silenceMs = 2000 }) {
   const Recognition = recognitionConstructor();
   const recognition = new Recognition();
   recognition.lang = languagePack(code).browserCode;
@@ -27,6 +27,7 @@ export function recognize(code, { interim, result, failed, track, silenceMs = 20
     unclear = results.some(
       (r) => r.isFinal && Number.isFinite(r[0].confidence) && r[0].confidence < 0.45,
     );
+    if (text && !unclear) observed?.(text);
     interim(results.map((r) => r[0].transcript).join(' '));
     clearTimeout(silence);
     silence = setTimeout(() => recognition.stop(), silenceMs);
