@@ -239,3 +239,8 @@ button.iconbtn {
   #topbar { height: auto; flex-wrap: wrap; gap: 0; padding: 4px 10px; }
   .topright { flex-wrap: wrap; gap: 2px; }
 }
+.nav .spoken-action > button[data-act] {
+  width: 100%;
+  min-width: 48px;
+  min-height: 50px;
+}
