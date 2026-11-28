@@ -134,7 +134,7 @@ async function api(path, options = {}) {
     ...options,
     headers: { 'X-Register': space, ...options.headers },
     signal: AbortSignal.timeout(
-      path.startsWith('speech') ? 170000 : path === 'suggest' ? 14000 : 7500,
+      path.startsWith('speech') ? 350000 : path === 'suggest' ? 14000 : 7500,
     ),
   });
   if (!res.ok) {
@@ -1099,7 +1099,12 @@ async function handleAudio(blob, correction, token, useLocal = localOnly()) {
     if (token !== session) return;
     busy(
       t('Transcribing visit', 'प्रतिलिपि बन रही है'),
-      t('Reading the recording on the app server…', 'ऐप सर्वर पर रिकॉर्डिंग पढ़ी जा रही है…'),
+      clip.local || !providers.sarvam
+        ? t(
+            'Processing locally. On first use, the server downloads the speech model once.',
+            'पहली बार सर्वर वाणी मॉडल डाउनलोड करेगा। इसके बाद रिकॉर्डिंग यहीं पढ़ी जाएगी।',
+          )
+        : t('Reading the recording on the app server…', 'ऐप सर्वर पर रिकॉर्डिंग पढ़ी जा रही है…'),
     );
     if (!navigator.onLine) throw Error('offline');
     const { text } = await api(speechPath(dictation, clip.local), { method: 'POST', body: blob });

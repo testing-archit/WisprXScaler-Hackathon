@@ -10,7 +10,7 @@ With Docker Compose 2.24 or newer, run the following from the repository root.
 docker compose up
 ```
 
-Open **http://localhost:3000**. The first build needs internet access to download the pinned whisper.cpp source, a checksum-verified 190 MB multilingual model and system packages. Subsequent launches reuse the image. Port 3000 shows the worker's register. No account, API key or environment file is required. Browser microphone capture requires localhost or HTTPS. A named Docker volume holds the SQLite register through restarts.
+Open **http://localhost:3000**. The first build fetches the Node base image and Debian runtime packages. The repository supplies precompiled Linux x86-64 and ARM64 speech executables. The main screen starts independently of the speech model. The first use of local transcription downloads the pinned, checksum-verified 190 MB multilingual model into the persistent register volume. Later visits reuse it. Sarvam can transcribe short visits without this download. Port 3000 shows the worker's register. No account, API key or environment file is required. Browser microphone capture requires localhost or HTTPS. A named Docker volume holds the SQLite register through restarts.
 
 ## Try one visit
 
@@ -29,7 +29,7 @@ Load the app online once to cache the shell, then go offline. Confirmed visits e
 
 | Capability | With no keys | Optional cloud service |
 | --- | --- | --- |
-| Microphone transcription | Bundled whisper.cpp, multilingual Small Q5_1, up to three minutes per recording | Sarvam Saaras v4 for clips under 30 seconds. Longer clips and failed cloud calls use Whisper. |
+| Microphone transcription | Precompiled whisper.cpp with on-demand multilingual Small Q5_1 weights, up to three minutes per recording | Sarvam Saaras v4 for clips under 30 seconds. Longer clips and failed cloud calls use Whisper. |
 | Spoken readback | Bundled eSpeak NG on the server, device speech synthesis when disconnected and supported | Sarvam Bulbul v3, with a bundled voice on failure |
 | Structured fields | Local parser for registered names, Hindi and English numbers, BP, month, Hb, age, weight, signs, history, iron intake and a next-visit instruction | **Check missed fields with Gemini** requests explicit measurement spans. Each suggested number is parsed from a matching transcript quote. The worker chooses whether to apply suggestions to empty fields. |
 | ANM handoff | SQLite and deterministic review rules | Uses the same local rules in either mode. |
@@ -50,4 +50,4 @@ Run the parser, threshold, validation, storage isolation, idempotence and restar
 node --test app/test/*.mjs
 ```
 
-The server uses Node's built-in HTTP and SQLite modules. The client is a service-worker-backed web app with IndexedDB and an AudioWorklet microphone recorder. The optional provider adapters are in `app/providers.mjs`. The [Round 2 requirements](submissions/round2/requirements.md) describe the current submission rules.
+The server uses Node's built-in HTTP and SQLite modules. The client is a service-worker-backed web app with IndexedDB and an AudioWorklet microphone recorder. The optional provider adapters are in `app/providers.mjs`. The [pitch deck](submissions/round2/ASHA-Saathi-pitch.pdf) and [recorded demo](submissions/round2/ASHA-Saathi-demo.mp4) are included.

@@ -117,3 +117,26 @@ test('Hindi blood tests are not bleeding observations', () => {
   assert.deepEqual(reasons(visit), ['severeHb']);
   assert.deepEqual(extract('खून आ रहा है').symptoms, ['bleeding']);
 });
+
+test('Hindi BP pairs survive dictation, correction and a following observation', () => {
+  for (const sentence of [
+    'बीपी एक सौ अट्ठाईस बटा चौरासी',
+    'रेखा देवी, सात्वा महीना, बीपी एकसो अत्टाइस बटे चाूरासी',
+    'BP ek sau atthais by chaurasi',
+    'नहीं, एक सौ अट्ठाईस बटे चौरासी',
+    'ek sau atthais bata chaurasi',
+    'BP one hundred and twenty-eight over eighty-four',
+    '128/84',
+    'नहीं, १२८/८४',
+    'Rekha Devi, BP 128/84 and seven months',
+  ]) {
+    const visit = extract(sentence);
+    assert.deepEqual([visit.systolic, visit.diastolic], [128, 84], sentence);
+  }
+  assert.equal(spokenNumber('ek sau bayalis'), 142);
+  assert.equal(spokenNumber('एक सौ बत्तीस'), 132);
+  assert.equal(spokenNumber('बहत्तर'), 72);
+  assert.deepEqual(extract('बीपी एक सौ अट्ठाईस बटे अट्ठासी'), { systolic: 128, diastolic: 88 });
+  assert.equal(extract('next visit 12/08/2026').systolic, undefined);
+  assert.equal(extract('BP 128 over unclear').diastolic, undefined);
+});

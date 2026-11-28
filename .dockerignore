@@ -4,3 +4,8 @@
 app/test/
 !Dockerfile
 app/data/
+
+!speech/
+!speech/LICENSE
+!speech/linux-*/
+!speech/linux-*/whisper-cli.gz

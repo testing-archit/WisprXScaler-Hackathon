@@ -7,6 +7,7 @@ import path from 'node:path';
 import os from 'node:os';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
+import { ensureModel } from './whisper-model.mjs';
 import { available, sarvamTranscript, sarvamReadback, suggest } from './providers.mjs';
 import { fields, seedVisits, validate, reasons } from './public/register.mjs';
 
@@ -100,7 +101,7 @@ async function transcribe(req, url) {
       'whisper-cli',
       [
         '-m',
-        process.env.WHISPER_MODEL || '/opt/asha-model.bin',
+        await ensureModel(dataDir),
         '-l',
         lang,
         '-t',

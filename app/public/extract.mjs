@@ -2,7 +2,7 @@ import { households, offsetDate } from './register.mjs';
 
 const values = new Map();
 function words(value, variants) {
-  for (const word of variants.split('|')) values.set(word, value);
+  for (const word of variants.split('|')) values.set(word.normalize('NFC'), value);
 }
 [
   'zero|शून्य',
@@ -28,21 +28,88 @@ function words(value, variants) {
 ].forEach((variants, i) => words(i, variants));
 for (const [n, list] of [
   [20, 'twenty|bees|bis|बीस'],
+  [21, 'ikkis|ikkees|इक्कीस'],
+  [22, 'bais|baais|बाईस'],
+  [23, 'teis|teyis|तेईस'],
+  [24, 'chaubis|chaubees|चौबीस'],
   [25, 'pachis|pachchees|पच्चीस'],
+  [26, 'chhabbis|chhabbees|छब्बीस'],
+  [27, 'sattais|सत्ताईस'],
+  [
+    28,
+    'atthais|atthayis|athais|atthaiis|atthaees|aththais|atthaaees|अट्ठाईस|अट्ठाइस|अठाईस|अत्टाइस',
+  ],
+  [29, 'untis|untees|उनतीस'],
   [30, 'thirty|tees|tis|तीस'],
-  [35, 'paintis|पैंतीस'],
+  [31, 'iktis|iktees|इकतीस'],
+  [32, 'battis|battees|बत्तीस'],
+  [33, 'taintis|taintees|तैंतीस'],
+  [34, 'chauntis|chauntees|चौंतीस'],
+  [35, 'paintis|paintees|पैंतीस'],
+  [36, 'chhattis|chhattees|छत्तीस'],
+  [37, 'saintis|saintees|सैंतीस'],
+  [38, 'adtis|adtees|अड़तीस'],
+  [39, 'untalis|untaalis|उनतालीस'],
   [40, 'forty|chalis|chaalis|चालीस|चालिस'],
-  [45, 'paintalis|पैंतालीस'],
+  [41, 'iktalis|iktaalis|इकतालीस'],
+  [42, 'bayalis|bayaalis|बयालीस'],
+  [43, 'taintalis|taintaalis|तैंतालीस'],
+  [44, 'chavalis|chawalis|चवालीस|चौवालीस'],
+  [45, 'paintalis|paintaalis|पैंतालीस'],
+  [46, 'chhiyalis|छियालीस'],
+  [47, 'saintalis|saintaalis|सैंतालीस'],
+  [48, 'adtalis|adtaalis|अड़तालीस'],
+  [49, 'unchas|unchaas|उनचास'],
   [50, 'fifty|pachas|pachaas|पचास'],
+  [51, 'ikyavan|ikyawan|इक्यावन'],
+  [52, 'bavan|bawan|बावन'],
+  [53, 'tirepan|tirpan|तिरेपन|तिरपन'],
+  [54, 'chauvan|chauwan|चौवन'],
   [55, 'pachpan|पचपन'],
+  [56, 'chhappan|छप्पन'],
+  [57, 'sattavan|sattawan|सत्तावन'],
+  [58, 'atthavan|atthawan|अट्ठावन'],
+  [59, 'unsath|unsaath|उनसठ'],
   [60, 'sixty|saath|साठ'],
+  [61, 'iksath|इकसठ'],
+  [62, 'basath|baasath|बासठ'],
+  [63, 'tirsath|tiresath|तिरेसठ|तिरसठ'],
+  [64, 'chaunsath|चौंसठ'],
   [65, 'painsath|पैंसठ'],
+  [66, 'chhiyasath|छियासठ'],
+  [67, 'sadsath|सड़सठ'],
+  [68, 'adsath|अड़सठ'],
+  [69, 'unhattar|उनहत्तर'],
   [70, 'seventy|sattar|सत्तर'],
-  [75, 'pachhattar|पचहत्तर'],
+  [71, 'ikhattar|इकहत्तर'],
+  [72, 'bahattar|बहत्तर'],
+  [73, 'tihattar|तिहत्तर'],
+  [74, 'chauhattar|चौहत्तर'],
+  [75, 'pachhattar|pachattar|पचहत्तर'],
+  [76, 'chhihattar|छिहत्तर'],
+  [77, 'satahattar|सतहत्तर'],
+  [78, 'athahattar|अठहत्तर'],
+  [79, 'unasi|unaasi|उनासी|उन्यासी'],
   [80, 'eighty|assi|अस्सी'],
+  [81, 'ikyasi|ikyaasi|इक्यासी'],
+  [82, 'bayasi|bayaasi|बयासी'],
+  [83, 'tirasi|tiraasi|तिरासी'],
+  [84, 'chaurasi|chauraasi|chourasi|चौरासी|चाूरासी'],
   [85, 'pachasi|पचासी'],
+  [86, 'chhiyasi|छियासी'],
+  [87, 'sattasi|सत्तासी'],
+  [88, 'atthasi|अट्ठासी'],
+  [89, 'navasi|navaasi|नवासी'],
   [90, 'ninety|nabbe|नब्बे'],
-  [95, 'pachanve|पचानवे'],
+  [91, 'ikyanve|ikyanbe|इक्यानवे|इक्यानबे'],
+  [92, 'banve|baanve|बानवे|बानबे'],
+  [93, 'tiranve|tiranbe|तिरानवे|तिरानबे'],
+  [94, 'chauranve|chauranbe|चौरानवे|चौरानबे'],
+  [95, 'pachanve|pachanbe|पचानवे|पंचानबे'],
+  [96, 'chhiyanve|chhiyanbe|छियानवे|छियानबे'],
+  [97, 'sattanve|sattanbe|सत्तानवे|सत्तानबे'],
+  [98, 'atthanve|atthanbe|अट्ठानवे|अट्ठानबे'],
+  [99, 'ninyanve|ninyanbe|निन्यानवे|निन्यानबे'],
   [100, 'hundred|sau|सो|सौ'],
   [1.5, 'dedh|डेढ़|डेढ'],
   [2.5, 'dhai|ढाई'],
@@ -53,6 +120,7 @@ export function normalize(s) {
   return s
     .toLowerCase()
     .normalize('NFC')
+    .replace(/(?:^|\s)एक(?:सौ|सो)(?=\s|$)/gu, ' एक सौ ')
     .replace(/[०-९]/g, (c) => String('०१२३४५६७८९'.indexOf(c)))
     .replace(/(?<=\d),(?=\d{3}\b)/g, '')
     .replace(/(?<=\d)\s*(?:वीं|वां|वाँ|वें|वा|th|nd|rd|st)(?=\s|$)/gu, '')
@@ -60,6 +128,7 @@ export function normalize(s) {
     .replace(/b\s*\.\s*p\.?|बी\s*[॰.]?\s*पी[.॰]?/gu, ' bp ')
     .replace(/[।,;:!?()[\]]/g, ' ')
     .replace(/(?<!\d)\.|\.(?!\d)/g, ' ')
+    .replace(/\bhundred\s+and\s+/g, 'hundred ')
     .replace(/[-–]/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
@@ -106,7 +175,18 @@ export function spokenNumber(input) {
 }
 const numericWord =
   '(?:[0-9]+(?:\\.[0-9]+)?|' +
-  [...values.keys(), 'saade', 'sadhe', 'साढ़े', 'साढे', 'point', 'दशमलव', 'and']
+  [
+    ...values.keys(),
+    'saade',
+    'sadhe',
+    'साढ़े',
+    'साढे',
+    'point',
+    'दशमलव',
+    'decimal',
+    'पॉइंट',
+    'प्वाइंट',
+  ]
     .sort((a, b) => b.length - a.length)
     .join('|') +
   ')';
@@ -145,12 +225,17 @@ export function extract(input, previousSymptoms = []) {
     result = {};
   const people = findPeople(input);
   if (people.length === 1) result.person = people[0].id;
-  const bp = readMatch(text, [
-    '(?:bp|blood pressure|ब्लड प्रेशर|रक्तचाप|बिपी) *(?:is |था |है |was )?' +
-      number +
-      ' *(?:/|by|over|बाय|बाई|बटा|बटे|पर) *' +
-      number,
-  ]);
+  // A bare pair is also a common reply to a BP correction prompt. Require the
+  // whole utterance so dates and unrelated fractions cannot become BP readings.
+  const pair = number + ' *(?:/|by|over|bata|bate|बाय|बाई|बटा|बटे में|बटे|ओवर|पर) *' + number;
+  const standalone = text.match(
+    new RegExp('^(?:(?:नहीं|नही|nahi|no) )?' + pair + '(?: mmhg)?$', 'u'),
+  );
+  const bp = standalone
+    ? standalone.slice(1).map(spokenNumber)
+    : readMatch(text, [
+        '(?:bp|blood pressure|ब्लड प्रेशर|रक्तचाप|बिपी) *(?:is |था |है |was )?' + pair,
+      ]);
   if (bp && bp.every((n) => n !== null)) [result.systolic, result.diastolic] = bp;
   const age = readMatch(text, [
     '(?:age|aged|umar|उम्र|उमर) ' + number,

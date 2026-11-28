@@ -1,6 +1,0 @@
-
-India runs on voice. So why do apps make us type? Enter the Scalar and Whisper hackathon. Build voice first tools for India. Speaking is about four times faster than typing.
-
-One analyst calls India voice AI's ultimate stress test. Your first task, submit one voice first app idea written as text. Tip, speak your idea into Whisper Flow and it types it for you. Name the problem, who has it, and why voice solves it. For example, on a bus, you tell the conductor your stop.
-
-He keys it in. With voice, say your stop into a device and the ticket prints. Think civic services, health care, education, small business, or everyday access. Write it down, keep it sharp, and submit your idea today.
