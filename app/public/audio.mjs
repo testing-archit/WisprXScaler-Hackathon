@@ -1,3 +1,4 @@
+import { languagePack } from './i18n/catalog.mjs';
 // Record directly to the speech engine's 16 kHz PCM format, including offline.
 export async function record(onLevel, onFinished) {
   if (!navigator.mediaDevices?.getUserMedia || !window.AudioWorkletNode) throw Error('microphone');
@@ -133,8 +134,10 @@ export async function speak(text, lang, done) {
     return;
   }
   const utterance = new SpeechSynthesisUtterance(text);
-  utterance.lang = lang === 'hi' ? 'hi-IN' : 'en-IN';
-  const voice = speechSynthesis.getVoices().find((v) => v.lang.toLowerCase().startsWith(lang));
+  utterance.lang = languagePack(lang).browserCode;
+  const voice = speechSynthesis
+    .getVoices()
+    .find((v) => v.lang.toLowerCase().split('-')[0] === utterance.lang.split('-')[0]);
   if (voice) utterance.voice = voice;
   utterance.rate = 0.94;
   utterance.onend = finish;

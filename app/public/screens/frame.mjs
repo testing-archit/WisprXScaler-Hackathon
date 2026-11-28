@@ -1,0 +1,133 @@
+import {
+  state,
+  $,
+  locale,
+  ui,
+  mark,
+  escape,
+  navPages,
+  action,
+  preference,
+  openLanguagePicker,
+} from '../state.mjs';
+import { filteredRows, register, follow, supervisor } from './supervisor.mjs';
+import { icon } from '../icons.mjs';
+import { languagePack } from '../i18n/catalog.mjs';
+import { home } from './home.mjs';
+import { stopReading } from '../audio.mjs';
+import { loadRegister } from '../sync.mjs';
+
+function render() {
+  const focused = document.activeElement;
+  if (focused?.id === 'search' && state.page === 'visits' && !$('sheet').open) {
+    $('rowlist').innerHTML = filteredRows();
+    return;
+  }
+  document.documentElement.lang = locale();
+  document.querySelector('.skip').textContent = ui('backToRegister');
+  document.title = 'ASHA Saathi · ' + ui('fieldRegister');
+  $('sidebar').innerHTML =
+    '<button class="brand" data-act="home">' +
+    mark +
+    '<span>ASHA Saathi<small>' +
+    ui('fieldRegister') +
+    '</small></span></button><nav class="nav" aria-label="' +
+    escape(ui('mainNavigation')) +
+    '">' +
+    navPages
+      .map(
+        ([key, ic, title], i) =>
+          (i === 3 ? '<div class="division">' : '') +
+          '<button aria-label="' +
+          ui(title) +
+          '" data-act="' +
+          key +
+          '" class="' +
+          (key === state.page ? 'active' : '') +
+          '" ' +
+          (key === state.page ? 'aria-current="page"' : '') +
+          '>' +
+          icon(ic) +
+          '<span>' +
+          ui(title) +
+          '</span></button>' +
+          (i === 3 ? '</div>' : ''),
+      )
+      .join('') +
+    '</nav><div class="sidefoot">' +
+    action('help', ui('voiceGuide'), 'help', 'help') +
+    '<div class="profile"><span class="avatar a1">SK</span><div><b>' +
+    ui('sunitaKumari') +
+    '</b><small>' +
+    ui('demoAshaWorker') +
+    '</small></div></div></div>';
+  $('topbar').innerHTML =
+    '<span class="mobilebrand">' +
+    mark +
+    'ASHA Saathi</span><span class="topname">' +
+    icon('book') +
+    ui('fieldWorkspace') +
+    '</span><div class="topright"><span class="status ' +
+    (!state.connected || state.confirmed.length ? 'pending' : '') +
+    '"><i></i>' +
+    (state.confirmed.length
+      ? state.confirmed.length + ' ' + ui('toSync')
+      : state.connected
+        ? ui('synced')
+        : ui('offline')) +
+    '</span>' +
+    action('language', escape(languagePack(state.language).name), 'globe', 'tool') +
+    action('help', '<span class="sr">' + ui('voiceGuide') + '</span>', 'help', 'tool guide') +
+    '</div>';
+  $('main').innerHTML =
+    { home, visits: register, follow, supervisor }[state.page]() +
+    '<p class="demo-label">' +
+    ui('practiceRegisterUseFictionalVisitsOnly') +
+    '</p>';
+}
+function sheet(title, body, name) {
+  state.stage = name;
+  $('sheetBody').innerHTML =
+    '<div class="sheethead"><h2 id="sheetTitle">' +
+    title +
+    '</h2>' +
+    action('close', '<span class="sr">' + ui('close') + '</span>', 'close', 'iconbtn') +
+    '</div>' +
+    body;
+  if (!$('sheet').open) $('sheet').showModal();
+}
+function endMedia() {
+  state.session++;
+  state.stopMic?.(true);
+  state.stopMic = null;
+  stopReading();
+  state.exampleAudio?.pause();
+  state.exampleAudio = null;
+}
+function closeSheet() {
+  if (state.recordingUrl) {
+    URL.revokeObjectURL(state.recordingUrl);
+    state.recordingUrl = '';
+  }
+  endMedia();
+  state.stage = '';
+  state.voiceMode = false;
+  state.originAudio = null;
+  state.message = '';
+  state.suggestions = {};
+  $('sheet').close();
+  void loadRegister().then(render);
+}
+function navigateTo(newPage) {
+  closeSheet();
+  state.page = newPage;
+  state.language =
+    localStorage.getItem(preference()) || localStorage.getItem('saathi-language') || state.language;
+  state.dictation = state.language;
+  if (!localStorage.getItem(preference())) openLanguagePicker();
+  render();
+  window.scrollTo(0, 0);
+  $('main').focus({ preventScroll: true });
+}
+
+export { render, endMedia, sheet, closeSheet, navigateTo };

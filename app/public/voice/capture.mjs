@@ -1,0 +1,240 @@
+import { sheet, endMedia, render } from '../screens/frame.mjs';
+import { icon } from '../icons.mjs';
+import {
+  state,
+  ui,
+  action,
+  $,
+  escape,
+  localOnly,
+  idkey,
+  speechPath,
+  setLanguage,
+} from '../state.mjs';
+import { gather, trackVoice, review, newDraft } from '../screens/visit.mjs';
+import { record, speak } from '../audio.mjs';
+import { put, remove, get } from '../storage.mjs';
+import { api, loadRegister } from '../sync.mjs';
+import { choices, languagePack } from '../i18n/catalog.mjs';
+import { processWords } from './flow.mjs';
+import { extract } from '../extract.mjs';
+
+function busy(title, copy) {
+  sheet(
+    title,
+    '<div class="listen"><span class="micdisc">' +
+      icon('mic') +
+      '</span><p class="sub">' +
+      copy +
+      '</p></div>',
+    'busy',
+  );
+}
+async function startListening(correction = false) {
+  if (state.stage === 'review') gather();
+  trackVoice();
+  endMedia();
+  const token = state.session;
+  state.voiceMode = true;
+  sheet(
+    correction ? ui('confirmOrCorrect') : ui('listeningToYourVisit'),
+    '<div class="listen"><span class="micdisc">' +
+      icon('mic') +
+      '</span><h3>' +
+      ui('speakWhenReady') +
+      '</h3><p class="sub">' +
+      (correction ? ui('sayConfirmOrSayTheFieldAndItsNew') : ui('pauseForTwoSecondsToFinish')) +
+      '</p><div class="meter"><i id="volume"></i></div><span id="seconds">0:00</span></div><div class="actions">' +
+      action('finish', ui('finishRecording'), 'stop', 'primary') +
+      action(correction ? 'editCorrection' : 'type', ui('useTranscript'), 'book') +
+      '</div>',
+    'listen',
+  );
+  try {
+    const stop = await record(
+      (rms, seconds) => {
+        if (token !== state.session) return;
+        if ($('volume')) $('volume').style.width = Math.min(100, rms * 800) + '%';
+        if ($('seconds'))
+          $('seconds').textContent =
+            Math.floor(seconds / 60) + ':' + String(Math.floor(seconds % 60)).padStart(2, '0');
+      },
+      (blob, hasSpeech) => {
+        if (token !== state.session) return;
+        state.stopMic = null;
+        if (!hasSpeech) {
+          state.voiceMode = false;
+          recover(ui('noClearSpeechDetectedMoveCloserAndTryAgain'), correction);
+          return;
+        }
+        handleAudio(blob, correction, token);
+      },
+    );
+    if (token === state.session) state.stopMic = stop;
+    else stop(true);
+  } catch {
+    if (token === state.session)
+      recover(ui('microphoneUnavailableAllowMicrophoneAccessOnLocalhostOrHttps'), correction);
+  }
+}
+function recover(msg, correction) {
+  state.voiceMode = false;
+  sheet(
+    ui('voiceInput'),
+    '<p class="notice">' +
+      escape(msg) +
+      '</p><div class="actions">' +
+      action(correction ? 'correct' : 'listen', ui('tryMicrophoneAgain'), 'mic', 'primary') +
+      action(correction ? 'editCorrection' : 'type', ui('useTranscript'), 'book') +
+      (correction
+        ? action('backReview', ui('reviewFields'))
+        : action('example', ui('trySample'), 'play')) +
+      '</div>',
+    'recover',
+  );
+}
+async function handleAudio(blob, correction, token, useLocal = localOnly()) {
+  const id = state.originAudio || crypto.randomUUID();
+  const clip = {
+    id,
+    at: new Date().toISOString(),
+    blob,
+    lang: state.dictation,
+    correction,
+    local: useLocal,
+    base: correction ? structuredClone(state.draft) : null,
+  };
+  state.activeRequest = true;
+  state.originAudio = id;
+  try {
+    await put(idkey('audio', id), clip);
+    if (token !== state.session) return;
+    busy(
+      ui('transcribingVisit'),
+      clip.local || !state.providers.sarvam
+        ? ui('processingLocallyOnFirstUseTheServerDownloadsThe')
+        : ui('readingTheRecordingOnTheAppServer'),
+    );
+    if (!navigator.onLine) throw Error('offline');
+    const { text, detected, engine } = await api(speechPath(state.dictation, clip.local), {
+      method: 'POST',
+      body: blob,
+    });
+    await put(idkey('audio', id), { ...clip, text });
+    if (token !== state.session) return;
+    if (
+      detected &&
+      choices.has(detected) &&
+      languagePack(state.dictation).code !== detected &&
+      !sessionStorage.getItem('saathi-asked-' + detected)
+    ) {
+      sessionStorage.setItem('saathi-asked-' + detected, '1');
+      const prompt = ui('askSwitch', { language: languagePack(detected).name });
+      speak(prompt, state.dictation);
+      sheet(
+        escape(prompt),
+        action('switchDetected', ui('confirm')) + action('keepDetected', ui('keepLanguage')),
+        'languageSwitch',
+      );
+      const currentSession = state.session;
+      const finish = (accept) => {
+        if (currentSession !== state.session) return;
+        if (accept) setLanguage(detected);
+        processWords(text, correction, true);
+      };
+      document.querySelector('[data-act="switchDetected"]').onclick = () => finish(true);
+      document.querySelector('[data-act="keepDetected"]').onclick = () => finish(false);
+      return;
+    }
+    const isLookup =
+      !correction &&
+      /(?:tomorrow|last visit|कल|पिछली|kal kiske)/iu.test(text) &&
+      !/(?:next visit|अगली)/iu.test(text);
+    processWords(text, correction, true);
+    if (isLookup && !['review', 'listen'].includes(state.stage)) await remove(idkey('audio', id));
+  } catch (err) {
+    state.voiceMode = false;
+    if (token !== state.session) return;
+    if (err.status === 422) {
+      await put(idkey('audio', id), { ...clip, needsRetry: true });
+    }
+    if (await get(idkey('audio', id))) {
+      sheet(
+        ui('recordingKeptOnThisDevice'),
+        '<p class="notice">' +
+          (err.status === 422
+            ? ui('speechWasUnclearListenToTheRecordingAndEnter')
+            : ui('openSavedRecordingsToReviewItTranscriptionWillRetry')) +
+          '</p>' +
+          action('close', ui('backToRegister'), 'book', 'primary'),
+        'queued',
+      );
+    } else recover(ui('deviceStorageIsUnavailableTryAgainOrUseTranscript'), correction);
+  } finally {
+    state.activeRequest = false;
+    await loadRegister();
+    render();
+  }
+}
+async function playSample() {
+  trackVoice();
+  endMedia();
+  const token = state.session;
+  state.voiceMode = false;
+  busy(ui('sampleHomeVisit'), ui('playingTheFictionalVisitBeforeTranscription'));
+  if (!['hi', 'en'].includes(state.dictation)) {
+    processWords('Rekha Devi, ' + ui('sampleText'));
+    return;
+  }
+  const url = '/example-' + state.dictation + '.wav';
+  try {
+    const response = await fetch(url);
+    if (!response.ok) throw Error();
+    const blob = await response.blob();
+    if (token !== state.session) return;
+    state.exampleAudio = new Audio(url);
+    state.exampleAudio.onended = () => {
+      if (token === state.session) handleAudio(blob, false, token);
+    };
+    await state.exampleAudio.play();
+  } catch {
+    if (token === state.session) recover(ui('theSampleCouldNotPlayTryAMicrophoneOr'), false);
+  }
+}
+async function resumeClip(id) {
+  const clip = await get(idkey('audio', id));
+  if (!clip) return;
+  state.originAudio = id;
+  state.draft = clip.base ? structuredClone(clip.base) : null;
+  state.voiceMode = false;
+  state.dictation = clip.lang;
+  if (clip.text) {
+    // Delayed clips always return to a human review screen before writing.
+    if (clip.correction && state.draft) {
+      Object.assign(state.draft, extract(clip.text, state.draft.symptoms, clip.lang));
+      state.draft.heard += ' / ' + clip.text;
+      review();
+    } else {
+      state.draft = newDraft();
+      Object.assign(state.draft, extract(clip.text, [], clip.lang));
+      state.draft.heard = clip.text;
+      review();
+    }
+    return;
+  }
+  if (state.recordingUrl) URL.revokeObjectURL(state.recordingUrl);
+  state.recordingUrl = URL.createObjectURL(clip.blob);
+  sheet(
+    ui('savedVoiceNote'),
+    '<audio controls src="' +
+      state.recordingUrl +
+      '"></audio><div class="actions">' +
+      action('retryAudio', ui('retryTranscription'), 'sync', 'primary') +
+      action(clip.correction ? 'editCorrection' : 'type', ui('enterTranscript'), 'book') +
+      action('discardClip', ui('discardRecording'), 'close', 'textbtn') +
+      '</div>',
+    'resume',
+  );
+}
+
+export { startListening, playSample, resumeClip, handleAudio };

@@ -35,16 +35,20 @@ export const fields = [
   'symptoms',
   'next',
 ];
-export const signs = {
-  swelling: ['Swelling', 'सूजन'],
-  bleeding: ['Bleeding', 'रक्तस्राव'],
-  headache: ['Severe headache', 'तेज़ सिरदर्द'],
-  vision: ['Blurred vision', 'धुंधला दिखना'],
-  movement: ['Reduced fetal movement', 'बच्चे की हलचल कम'],
-  seizures: ['Convulsions', 'दौरे'],
-  caesarean: ['Previous C-section', 'पिछला सीज़ेरियन'],
-  stillbirth: ['Previous stillbirth', 'पिछला मृत जन्म'],
-};
+export const signs = Object.freeze({
+  swelling: 'swelling',
+  bleeding: 'bleeding',
+  headache: 'severeHeadache',
+  vision: 'blurredVision',
+  movement: 'reducedFetalMovement',
+  seizures: 'convulsions',
+  caesarean: 'previousCSection',
+  stillbirth: 'previousStillbirth',
+  fever: 'fever',
+  breathless: 'breathless',
+  abdominalPain: 'abdominalPain',
+  leakingWater: 'leakingWater',
+});
 export const limits = {
   systolic: 140,
   diastolic: 90,

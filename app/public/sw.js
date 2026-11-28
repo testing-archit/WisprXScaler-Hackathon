@@ -1,22 +1,5 @@
 const cacheName = 'asha-saathi-shell-__ASSET_VERSION__';
-const assets = [
-  '/',
-  '/index.html',
-  '/style.css',
-  '/app.mjs',
-  '/storage.mjs',
-  '/audio.mjs',
-  '/pcm.js',
-  '/register.mjs',
-  '/extract.mjs',
-  '/icons.mjs',
-  '/app.webmanifest',
-  '/icon-192.png',
-  '/icon-512.png',
-  '/dm-sans.woff2',
-  '/example-en.wav',
-  '/example-hi.wav',
-];
+const assets = /* SHELL_ASSETS */ [];
 self.addEventListener('install', (e) =>
   e.waitUntil(
     caches

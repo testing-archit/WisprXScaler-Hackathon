@@ -20,10 +20,10 @@ export async function sarvamTranscript(audio, lang) {
   form.set('file', new Blob([audio], { type: 'audio/wav' }), 'visit.wav');
   form.set('model', 'saaras:v4');
   form.set('mode', 'transcribe');
-  form.set('language_code', lang + '-IN');
-  const { transcript } = await sarvam('speech-to-text', form);
+  form.set('language_code', 'unknown');
+  const { transcript, language_code } = await sarvam('speech-to-text', form);
   if (!transcript?.trim()) throw Error('Empty transcript');
-  return { text: transcript.trim(), engine: 'Sarvam' };
+  return { text: transcript.trim(), engine: 'Sarvam', detected: language_code?.split('-')[0] };
 }
 export async function sarvamReadback(text, lang) {
   const { audios } = await sarvam(
@@ -109,4 +109,14 @@ export async function suggest(text) {
         .join(''),
     ),
   );
+}
+
+export async function translateTranscript(input, source_language_code, target_language_code) {
+  const { translated_text } = await sarvam(
+    'translate',
+    { input, source_language_code, target_language_code, model: 'sarvam-translate:v1' },
+    true,
+  );
+  if (!translated_text) throw Error('Translation unavailable');
+  return translated_text;
 }

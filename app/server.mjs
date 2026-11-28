@@ -1,3 +1,4 @@
+import { languagePack, choices } from './public/i18n/catalog.mjs';
 import http from 'node:http';
 import { DatabaseSync } from 'node:sqlite';
 import { createHash } from 'node:crypto';
@@ -8,14 +9,26 @@ import os from 'node:os';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { ensureModel } from './whisper-model.mjs';
-import { available, sarvamTranscript, sarvamReadback, suggest } from './providers.mjs';
+import {
+  available,
+  sarvamTranscript,
+  sarvamReadback,
+  translateTranscript,
+  suggest,
+} from './providers.mjs';
 import { fields, seedVisits, validate, reasons } from './public/register.mjs';
 
 const execute = promisify(execFile);
 const publicDir = fileURLToPath(new URL('./public/', import.meta.url));
 const shellDigest = createHash('sha256');
-for (const name of (await readdir(publicDir)).sort())
-  shellDigest.update(await readFile(path.join(publicDir, name)));
+const assets = new Set();
+for (const entry of await readdir(publicDir, { withFileTypes: true, recursive: true })) {
+  if (!entry.isFile()) continue;
+  const name = path.relative(publicDir, path.join(entry.parentPath, entry.name));
+  assets.add(name);
+}
+for (const name of [...assets].sort())
+  shellDigest.update(name).update(await readFile(path.join(publicDir, name)));
 const shellVersion = shellDigest.digest('hex').slice(0, 16);
 const dataDir = process.env.DATA_DIR || fileURLToPath(new URL('./data/', import.meta.url));
 await mkdir(dataDir, { recursive: true });
@@ -76,7 +89,7 @@ function checkAudio(wav) {
 let active = 0;
 async function transcribe(req, url) {
   if (active >= 2) throw fail(429, 'Speech engine is busy. Your recording can be retried.');
-  const lang = url.searchParams.get('lang') === 'en' ? 'en' : 'hi';
+  const lang = languagePack(url.searchParams.get('lang')).code;
   active++;
   let folder;
   try {
@@ -158,6 +171,15 @@ const server = http.createServer(async (req, res) => {
     const url = new URL(req.url, 'http://localhost');
     res.setHeader('X-Content-Type-Options', 'nosniff');
     res.setHeader('Referrer-Policy', 'no-referrer');
+    if (url.pathname === '/languages.json')
+      return json(
+        res,
+        200,
+        [...assets]
+          .filter((name) => /^lang\/[a-z]{2,3}\.mjs$/.test(name))
+          .map((name) => path.basename(name))
+          .sort(),
+      );
     if (url.pathname === '/health') return json(res, 200, { status: 'ok' });
     if (url.pathname.startsWith('/api/')) {
       const space = req.headers['x-register'];
@@ -165,6 +187,20 @@ const server = http.createServer(async (req, res) => {
         throw fail(400, 'Open a valid demo register.');
       if (url.pathname === '/api/providers' && req.method === 'GET')
         return json(res, 200, available);
+      if (url.pathname === '/api/translate' && req.method === 'POST') {
+        if (!available.sarvam) throw fail(503, 'Translation key not set.');
+        const from = url.searchParams.get('from'),
+          to = url.searchParams.get('to');
+        if (!choices.has(from) || !choices.has(to)) throw fail(422, 'Unknown language.');
+        const input = (await body(req, 16000)).toString('utf8');
+        return json(res, 200, {
+          text: await translateTranscript(
+            input,
+            languagePack(from).speechCode,
+            languagePack(to).speechCode,
+          ),
+        });
+      }
       if (url.pathname === '/api/suggest' && req.method === 'POST') {
         if (!available.gemini) throw fail(503, 'Gemini is unavailable.');
         const text = (await body(req, 6000)).toString('utf8');
@@ -177,7 +213,7 @@ const server = http.createServer(async (req, res) => {
       if (url.pathname === '/api/readback' && req.method === 'POST') {
         const text = (await body(req, 6000)).toString('utf8').slice(0, 1800);
         if (!text.trim()) throw fail(422, 'A readback needs text.');
-        const lang = url.searchParams.get('lang') === 'hi' ? 'hi' : 'en';
+        const lang = languagePack(url.searchParams.get('lang')).code;
         let wav, engine;
         if (available.sarvam && url.searchParams.get('local') !== '1') {
           try {
@@ -225,7 +261,7 @@ const server = http.createServer(async (req, res) => {
       if (url.pathname === '/api/visits' && req.method === 'POST') {
         let data;
         try {
-          data = JSON.parse(await body(req, 12288));
+          data = JSON.parse(await body(req, 24000));
         } catch (err) {
           throw err.status ? err : fail(400, 'Invalid visit.');
         }
@@ -242,6 +278,16 @@ const server = http.createServer(async (req, res) => {
         if (issue) throw fail(422, 'Check the visit field: ' + issue);
         visit.id = data.id;
         visit.at = new Date(data.at).toISOString();
+        if (data.transcript != null) {
+          if (
+            typeof data.transcript !== 'string' ||
+            data.transcript.length > 3500 ||
+            !choices.has(data.language)
+          )
+            throw fail(422, 'Invalid transcript.');
+          visit.transcript = data.transcript;
+          visit.language = data.language;
+        }
         const payload = JSON.stringify(visit);
         if (
           !insert.run(space, visit.id, payload).changes &&
@@ -263,7 +309,7 @@ const server = http.createServer(async (req, res) => {
     }
     if (req.method !== 'GET' && req.method !== 'HEAD') throw fail(405, 'Unsupported method.');
     const name = url.pathname === '/' ? 'index.html' : decodeURIComponent(url.pathname.slice(1));
-    if (!/^[\w.-]+$/.test(name) || !Object.hasOwn(mime, path.extname(name)))
+    if (!assets.has(name) || !Object.hasOwn(mime, path.extname(name)))
       throw fail(404, 'Page unavailable.');
     let content;
     try {
@@ -271,7 +317,18 @@ const server = http.createServer(async (req, res) => {
     } catch {
       throw fail(404, 'Page unavailable.');
     }
-    if (name === 'sw.js') content = content.toString().replace('__ASSET_VERSION__', shellVersion);
+    if (name === 'sw.js')
+      content = content
+        .toString()
+        .replace('__ASSET_VERSION__', shellVersion)
+        .replace(
+          '/* SHELL_ASSETS */ []',
+          JSON.stringify([
+            '/',
+            '/languages.json',
+            ...[...assets].filter((s) => s !== 'sw.js').map((s) => '/' + s),
+          ]),
+        );
     res.writeHead(200, { 'Content-Type': mime[path.extname(name)], 'Cache-Control': 'no-cache' });
     res.end(req.method === 'HEAD' ? undefined : content);
   } catch (err) {

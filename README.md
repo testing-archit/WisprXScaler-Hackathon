@@ -1,6 +1,6 @@
 # ASHA Saathi
 
-A Hindi and English voice register for antenatal home visits. An ASHA speaks a visit, hears the extracted fields, makes corrections and confirms. The supervising ANM can then review flagged measurements and acknowledge them. The demo starts with 15 fictional households, three workers and two flagged visits.
+A multilingual voice register for antenatal home visits. An ASHA speaks a visit, hears the extracted fields, makes corrections and confirms. The supervising ANM can then review flagged measurements and acknowledge them. The demo starts with 15 fictional households, three workers and two flagged visits.
 
 ## Run the prototype
 
@@ -14,12 +14,25 @@ Open **http://localhost:3000**. The first build fetches the Node base image and 
 
 ## Try one visit
 
-1. Select **Start recording**, choose Hindi or English, and allow microphone access. Speak a name from the practice register such as Rekha Devi. For example, “Rekha Devi, seven months, blood pressure one hundred forty over ninety, swelling in her feet, not taking iron tablets.”
+1. Select **Start recording**, choose your spoken language, and allow microphone access. Speak a name from the practice register such as Rekha Devi. For example, “Rekha Devi, seven months, blood pressure one hundred forty over ninety, swelling in her feet, not taking iron tablets.”
 2. Pause for two seconds or finish the recording. Compare the transcript with the editable fields. After a microphone visit, the app reads back the draft and listens for a confirmation or a correction. Say “No, BP one hundred fifty over ninety” to change BP. Say “confirm” or “हाँ” to save. The form also supports manual corrections and a confirmation button.
 3. Open **Supervisor** and select the new Rekha visit to see the reason and values. Mark it reviewed. Use **Pair a device** to open the same fictional register on a second browser. Both browsers need access to the same server. A localhost link works across browsers on the same computer. Separate devices need a reachable deployment, with HTTPS for microphones.
 4. **Try a sample** plays a prerecorded fictional voice and sends the actual audio through the selected speech engine. **Enter transcript** accepts system dictation, Wispr Flow or typing.
 
 Ask “कल किसके घर जाना है?” or “Tomorrow’s visits” for the follow-up list, or “Last visit for Rekha” for her latest entry. Follow-ups come from recorded return dates. The register supports search and CSV export.
+
+## Languages and dialects
+
+On first use, tap a language name or use the microphone to say its name. Each speaker button previews the name. The supervisor chooses a separate display language. Confirmed visits keep the original transcript. The supervisor can request a Sarvam translation when the server has a key.
+
+| Language packs | Sarvam speech recognition | Sarvam readback |
+| --- | --- | --- |
+| Hindi, Bengali, Marathi, Telugu, Tamil, Gujarati, Kannada, Malayalam, Odia, Punjabi, Indian English | Native language | Native language |
+| Assamese, Urdu, Nepali, Konkani, Kashmiri, Sindhi, Sanskrit, Santali, Manipuri, Bodo, Maithili, Dogri | Native language | Device voice when installed |
+| Bhojpuri, Awadhi, Magahi, Chhattisgarhi, Rajasthani/Marwari, Haryanvi | Hindi with a dialect lexicon | Hindi |
+| Tulu | Kannada with a dialect lexicon | Kannada |
+
+Each file in `app/public/lang/` supplies UI text, speech codes, number phrases, symptom and command aliases, and readback templates. The server discovers packs automatically. Odia uses `od-IN` with Sarvam and `or-IN` with browsers. Dialect coverage is limited to the listed aliases. Translations and Roman spellings are prototype data and await native-speaker review. Native number tables include licensed [AI4Bharat data](https://github.com/AI4Bharat/indic-numtowords). Provider capabilities follow the [Saaras](https://docs.sarvam.ai/api-reference/speech-to-text/transcribe) and [Bulbul](https://docs.sarvam.ai/api-reference/text-to-speech/convert) references.
 
 ## Offline behaviour
 

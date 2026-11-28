@@ -1,0 +1,79 @@
+import { space, state, idkey, toast, ui, speechPath } from './state.mjs';
+import { get, items, put, remove } from './storage.mjs';
+import { render } from './screens/frame.mjs';
+
+async function api(path, options = {}) {
+  const res = await fetch('/api/' + path, {
+    ...options,
+    headers: { 'X-Register': space, ...options.headers },
+    signal: AbortSignal.timeout(
+      path.startsWith('speech') ? 350000 : path === 'suggest' ? 14000 : 7500,
+    ),
+  });
+  if (!res.ok) {
+    const err = new Error((await res.json()).error);
+    err.status = res.status;
+    throw err;
+  }
+  return res.json();
+}
+async function loadRegister() {
+  [state.cached, state.confirmed, state.recordings] = await Promise.all([
+    get(idkey('cache')),
+    items(idkey('outbox')),
+    items(idkey('audio')),
+  ]);
+  state.cached = state.cached || [];
+  const map = new Map(state.cached.map((v) => [v.id, v]));
+  for (const v of state.confirmed) if (!map.has(v.id)) map.set(v.id, { ...v, pending: true });
+  state.visits = [...map.values()].sort((a, b) => b.at.localeCompare(a.at));
+}
+async function sync(force = false) {
+  if (state.syncing) return;
+  state.syncing = true;
+  try {
+    await loadRegister();
+    if (navigator.onLine) {
+      if (!state.connected) state.providers = await api('providers');
+      for (const v of state.confirmed)
+        await api('visits', { method: 'POST', body: JSON.stringify(v) });
+      const remote = await api('visits');
+      await put(idkey('cache'), remote);
+      for (const v of state.confirmed)
+        if (remote.some((r) => r.id === v.id)) await remove(idkey('outbox', v.id));
+      state.connected = true;
+    } else state.connected = false;
+  } catch {
+    state.connected = false;
+  } finally {
+    await loadRegister();
+    state.syncing = false;
+    render();
+    if (force && state.connected) toast(ui('registerIsUpToDate'));
+  }
+  if (state.connected) void retryAudio();
+}
+async function retryAudio() {
+  if (state.retrying || state.activeRequest) return;
+  state.retrying = true;
+  try {
+    for (const clip of state.recordings) {
+      if (clip.text || clip.needsRetry || clip.id === state.originAudio) continue;
+      try {
+        const { text } = await api(speechPath(clip.lang, clip.local), {
+          method: 'POST',
+          body: clip.blob,
+        });
+        await put(idkey('audio', clip.id), { ...clip, text });
+      } catch (err) {
+        await put(idkey('audio', clip.id), { ...clip, needsRetry: true });
+      }
+    }
+  } finally {
+    state.retrying = false;
+    await loadRegister();
+    render();
+  }
+}
+
+export { loadRegister, sync, api };
