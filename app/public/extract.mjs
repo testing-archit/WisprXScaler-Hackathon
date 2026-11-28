@@ -37,7 +37,7 @@ for (const [n, list] of [
   [27, 'sattais|सत्ताईस'],
   [
     28,
-    'atthais|atthayis|athais|atthaiis|atthaees|aththais|atthaaees|अट्ठाईस|अट्ठाइस|अठाईस|अत्टाइस',
+    'atthais|atthayis|athais|atthaiis|atthaees|aththais|atthaaees|अट्ठाईस|अट्ठाइस|अठाईस|अत्टाइस|अट्टाइस|अट्टाईस',
   ],
   [29, 'untis|untees|उनतीस'],
   [30, 'thirty|tees|tis|तीस'],

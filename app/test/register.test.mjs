@@ -122,6 +122,7 @@ test('Hindi BP pairs survive dictation, correction and a following observation',
   for (const sentence of [
     'बीपी एक सौ अट्ठाईस बटा चौरासी',
     'रेखा देवी, सात्वा महीना, बीपी एकसो अत्टाइस बटे चाूरासी',
+    'रेखा देवी, सात्वा महीना, बीपी एकसो अट्टाइस बटे चाूरासी',
     'BP ek sau atthais by chaurasi',
     'नहीं, एक सौ अट्ठाईस बटे चौरासी',
     'ek sau atthais bata chaurasi',
