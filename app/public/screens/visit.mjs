@@ -1,4 +1,4 @@
-import {typeControls,readTypeControls} from './visit-type.mjs';
+import { typeControls, readTypeControls } from './visit-type.mjs';
 import { endMedia, sheet } from './frame.mjs';
 import { state, ui, localOnly, action, $, escape, label, why } from '../state.mjs';
 import { choices } from '../i18n/catalog.mjs';
@@ -17,9 +17,7 @@ function setup(sample = false) {
   sheet(
     sample ? ui('tryARecordedVisit') : ui('recordAHomeVisit'),
     '<p class="sub">' +
-      (sample
-        ? ui('sampleTranscript')
-        : ui('speakARegisteredNamePregnancyMonthBpAndAny')) +
+      (sample ? ui('sampleTranscript') : ui('speakARegisteredNamePregnancyMonthBpAndAny')) +
       '</p><p class="notice">' +
       ui('practiceHousehold') +
       ' · Rekha Devi / रेखा देवी</p><label class="field">' +
@@ -77,7 +75,8 @@ function typed(correction = false) {
 }
 function newDraft() {
   return {
-    id: crypto.randomUUID(),worker:state.worker,
+    id: crypto.randomUUID(),
+    worker: state.worker,
     at: new Date().toISOString(),
     person: '',
     month: null,
@@ -97,7 +96,14 @@ function guide() {
     '<p class="sub">' +
       ui('helpExample') +
       '</p><blockquote>' +
-      escape([ui('sampleText'),ui('tomorrowQuery'),ui('lastQuery',{name:'Rekha'}),ui('weekQuery')].join(' · ')) +
+      escape(
+        [
+          ui('sampleText'),
+          ui('tomorrowQuery'),
+          ui('lastQuery', { name: 'Rekha' }),
+          ui('weekQuery'),
+        ].join(' · '),
+      ) +
       '</blockquote><p class="notice">' +
       ui('afterReadbackSayConfirmOrHaanToSaveSay') +
       '</p><p class="sub">' +
@@ -149,8 +155,8 @@ function review(autoplay = false) {
     .join('');
   sheet(
     ui('checkTheVisit'),
-    (state.touring?'<p class="notice">'+ui('tourCorrection')+'</p>':'')+
-    (state.draft.engine ? '<small>' + escape(state.draft.engine) + '</small>' : '') +
+    (state.touring ? '<p class="notice">' + ui('tourCorrection') + '</p>' : '') +
+      (state.draft.engine ? '<small>' + escape(state.draft.engine) + '</small>' : '') +
       (state.draft.heard
         ? '<blockquote class="transcript">' + escape(state.draft.heard) + '</blockquote>'
         : '') +
@@ -158,11 +164,13 @@ function review(autoplay = false) {
       ui('registeredHousehold') +
       '<select id="v-person">' +
       option('', ui('chooseAHousehold'), state.draft.person) +
-      households.filter(p=>!p.legacy||p.id===state.draft.person)
+      households
+        .filter((p) => !p.legacy || p.id === state.draft.person)
         .map((p) => option(p.id, label(p) + ' · ' + p.village, state.draft.person))
         .join('') +
       '</select></label>' +
-      values +typeControls(state.draft)+
+      values +
+      typeControls(state.draft) +
       '<label>' +
       ui('ironTablets') +
       '<select id="v-iron">' +

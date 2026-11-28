@@ -1,6 +1,6 @@
-import {caseAudio} from './case-audio.mjs';
-import {ruleLabel} from '../rules.config.mjs';
-import {extraLabel,extraDisplay} from './visit-type.mjs';
+import { caseAudio } from './case-audio.mjs';
+import { ruleLabel } from '../rules.config.mjs';
+import { extraLabel, extraDisplay } from './visit-type.mjs';
 import {
   state,
   person,
@@ -27,7 +27,8 @@ function detail(id) {
   const p = person(v.person),
     labels = uiField();
   const data = [
-    [ui('visitType'),ui(v.type||'anc')],...Object.entries(v.extra||{}).map(([k,val])=>[extraLabel(k),extraDisplay(k,val)]),
+    [ui('visitType'), ui(v.type || 'anc')],
+    ...Object.entries(v.extra || {}).map(([k, val]) => [extraLabel(k), extraDisplay(k, val)]),
     ...Object.entries(labels).map(([k, l]) => [l, v[k] ?? '—']),
     [ui('ironTablets'), v.iron == null ? '—' : v.iron ? ui('taking') : ui('notTaking')],
     [ui('reportedSignsAndHistory'), v.symptoms.map((s) => why(s)).join(', ') || '—'],
@@ -52,7 +53,11 @@ function detail(id) {
             ? action('translate', ui('translation'))
             : '')
         : '') +
-      (state.page==='supervisor'?'<div id="caseAudio"></div><label>'+ui('callWorker')+'<input type="tel" id="workerPhone"></label><a id="callWorker"></a>':'') +
+      (state.page === 'supervisor'
+        ? '<div id="caseAudio"></div><label>' +
+          ui('callWorker') +
+          '<input type="tel" id="workerPhone"></label><a id="callWorker"></a>'
+        : '') +
       flagsHtml(reasons(v)) +
       '<div class="snapshot fieldgrid">' +
       data
@@ -62,7 +67,7 @@ function detail(id) {
         )
         .join('') +
       '</div><div class="actions">' +
-      (reasons(v).length?action('referral',ui('referralSlip'),'book'):'') +
+      (reasons(v).length ? action('referral', ui('referralSlip'), 'book') : '') +
       action('readDetail', ui('readBack'), 'sound') +
       (state.page === 'supervisor' && reasons(v).length && !v.reviewed
         ? action('markReviewed', ui('acknowledge'), 'check', 'primary')
@@ -70,14 +75,27 @@ function detail(id) {
       '</div>',
     'detail',
   );
-  if(state.page==='supervisor'){
+  if (state.page === 'supervisor') {
     caseAudio(v);
-    const key='saathi-contact-'+recordedBy(v),input=document.getElementById('workerPhone'),link=document.getElementById('callWorker');
-    input.value=localStorage.getItem(key)||'';
-    function update(){const phone=input.value.replace(/[ -]/g,'');link.textContent='';link.removeAttribute('href');if(/^\+?[0-9]{3,15}$/.test(phone)){link.href='tel:'+phone;link.textContent=ui('callWorker');}}
-    input.oninput=()=>{localStorage.setItem(key,input.value);update();};update();
+    const key = 'saathi-contact-' + recordedBy(v),
+      input = document.getElementById('workerPhone'),
+      link = document.getElementById('callWorker');
+    input.value = localStorage.getItem(key) || '';
+    function update() {
+      const phone = input.value.replace(/[ -]/g, '');
+      link.textContent = '';
+      link.removeAttribute('href');
+      if (/^\+?[0-9]{3,15}$/.test(phone)) {
+        link.href = 'tel:' + phone;
+        link.textContent = ui('callWorker');
+      }
+    }
+    input.oninput = () => {
+      localStorage.setItem(key, input.value);
+      update();
+    };
+    update();
   }
-
 }
 function readPlan() {
   const list = due(state.dateFilter),
@@ -104,9 +122,16 @@ function downloadCSV() {
     'Iron tablets',
     'Symptoms',
     'Next visit',
-    'Review reasons','LMP','EDD','ANC age','Td injection','Ultrasound','Visit type','Referral status',
+    'Review reasons',
+    'LMP',
+    'EDD',
+    'ANC age',
+    'Td injection',
+    'Ultrasound',
+    'Visit type',
+    'Referral status',
   ];
-  const data = (state.page==='supervisor'?state.visits:workerVisits()).map((v) => {
+  const data = (state.page === 'supervisor' ? state.visits : workerVisits()).map((v) => {
     const p = person(v.person);
     return [
       p.name,
@@ -122,12 +147,30 @@ function downloadCSV() {
       v.symptoms.map(why).join(', '),
       v.next,
       reasons(v)
-        .map((k) => ruleLabel(k,'en'))
-        .join(', '),p.lmp,p.edd,v.age,v.extra?.td,v.extra?.ultrasound,v.type||'anc',v.referral,
+        .map((k) => ruleLabel(k, 'en'))
+        .join(', '),
+      p.lmp,
+      p.edd,
+      v.age,
+      v.extra?.td,
+      v.extra?.ultrasound,
+      v.type || 'anc',
+      v.referral,
     ];
   });
   const csv = [headers, ...data]
-    .map((r) => r.map((x) => '"' + String(x ?? '').replace(/^[=+@-]/,c=>"'"+c).replaceAll('"', '""') + '"').join(','))
+    .map((r) =>
+      r
+        .map(
+          (x) =>
+            '"' +
+            String(x ?? '')
+              .replace(/^[=+@-]/, (c) => "'" + c)
+              .replaceAll('"', '""') +
+            '"',
+        )
+        .join(','),
+    )
     .join('\r\n');
   const url = URL.createObjectURL(new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8' }));
   const a = document.createElement('a');

@@ -1,0 +1,159 @@
+dialog {
+  border: 0;
+  border-radius: 20px;
+  padding: 0;
+  width: min(620px, calc(100vw - 26px));
+  max-height: 90dvh;
+  background: white;
+  color: var(--ink);
+  box-shadow: 0 18px 80px #201b3c33;
+}
+dialog::backdrop {
+  background: #201a37a0;
+}
+#sheetBody {
+  padding: 25px;
+}
+.sheethead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+  gap: 15px;
+}
+.sheethead h2 {
+  font-size: 25px;
+}
+.iconbtn {
+  display: grid;
+  place-items: center;
+  min-width: 38px;
+  min-height: 38px;
+  border-radius: 50%;
+  background: #f2f0f7;
+}
+.listen {
+  text-align: center;
+  padding: 24px 0;
+}
+.micdisc {
+  display: grid;
+  place-items: center;
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  margin: 0 auto 15px;
+  color: var(--purple);
+  background: #e9e2f6;
+  outline: 7px solid #f5f2fa;
+}
+.micdisc svg {
+  width: 32px;
+  height: 32px;
+}
+.meter {
+  height: 5px;
+  background: #e9e4f1;
+  overflow: hidden;
+  border-radius: 6px;
+  margin: 15px auto;
+  width: 140px;
+}
+.meter i {
+  display: block;
+  height: 100%;
+  background: var(--purple);
+  width: 0;
+}
+.fieldgrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 11px;
+}
+.fieldgrid label,
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.fieldgrid input,
+.fieldgrid select {
+  width: 100%;
+  font-size: 15px;
+}
+.fieldgrid .wide {
+  grid-column: 1/-1;
+}
+.checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin: 10px 0;
+}
+.checks label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+}
+.transcript {
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 10px 0;
+  color: #50475e;
+  border-left: 3px solid #b3a5cb;
+  padding: 2px 12px;
+}
+.field b {
+  color: var(--ink);
+  font-size: 17px;
+  font-weight: 570;
+}
+.field {
+  padding: 8px 0;
+}
+.error {
+  color: #973b2b;
+  font-weight: 600;
+  font-size: 14px;
+  margin: 8px 0;
+}
+.snapshot {
+  background: #faf9fc;
+  padding: 15px;
+  border-radius: 10px;
+}
+.help-list {
+  line-height: 1.7;
+  padding-left: 20px;
+}
+.draftbox {
+  width: 100%;
+  min-height: 76px;
+  margin-top: 8px;
+}
+.rightpanel .date {
+  margin-bottom: 10px;
+}
+#toast {
+  position: fixed;
+  z-index: 20;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 10px;
+  background: #30264f;
+  color: white;
+  padding: 11px 18px;
+  max-width: 90%;
+  box-shadow: 0 5px 20px #33224433;
+}
+#toast:empty {
+  display: none;
+}
+.rowlink:hover,
+.textbtn:hover {
+  text-decoration: underline;
+}

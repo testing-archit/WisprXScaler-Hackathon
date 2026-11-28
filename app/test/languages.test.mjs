@@ -20,7 +20,8 @@ for (const [code, pack] of languages) {
     test(code + ' spoken ' + i, () => {
       const primary = pack.numbers[i].split('|')[0];
       assert.ok(primary);
-      assert.equal(spokenNumber(primary, code), i, primary);
+      for (const alias of pack.numbers[i].split('|'))
+        assert.equal(spokenNumber(alias, code), i, alias);
       const native = String(i).replace(/\d/g, (digit) => pack.digits[Number(digit)]);
       assert.equal(spokenNumber(native, code), i);
     });
@@ -54,4 +55,20 @@ test('dialect aliases, fractions and Odia codes', () => {
   assert.equal(extract('goli nahin khaat bani', [], 'bho').iron, false);
   assert.equal(spokenNumber('sawa nau'), 9.25);
   assert.equal(spokenNumber('paune nau'), 8.75);
+});
+test('Chrome microphone transcripts in three languages preserve BP, Hb and month', () => {
+  const clips = {
+    ta: 'ரேகா தேவி கர்ப்பத்தின் ஏழாவது மாதம் இரத்த அழுத்தம் 128 பய் 84 ஹீமோகுளோபின் ஒன்பது புள்ளி ஐந்து',
+    hi: 'रेखा देवी गर्भावस्था का सातवां महीना रक्तचाप 128 बाते 84 हीमोग्लोबिन 9.5',
+    bn: 'রেখা দেবী সপ্তম মাস বিপি ১২৮/৮৪ হিমোগ্লোবিন সাড়ে ৯',
+  };
+  for (const [code, text] of Object.entries(clips))
+    assert.deepEqual(extract(text, [], code), {
+      person: 'home-1',
+      month: 7,
+      systolic: 128,
+      diastolic: 84,
+      hb: 9.5,
+    });
+  assert.equal(extract('Hb 9:30').hb, undefined);
 });

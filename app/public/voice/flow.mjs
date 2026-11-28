@@ -1,12 +1,12 @@
-import {earnings} from '../screens/earnings.mjs';
-import {plannerIntent,weeklyCount} from '../planner.mjs';
-import {workerVisits} from '../screens/home.mjs';
-import {referral} from '../screens/referral.mjs';
-import {referralCommand} from '../referrals.mjs';
-import {emergencyCard} from '../screens/emergency.mjs';
-import {highestSeverity} from '../rules.config.mjs';
-import {extractType} from '../visit-types.mjs';
-import {extraDisplay,extraLabel} from '../screens/visit-type.mjs';
+import { earnings } from '../screens/earnings.mjs';
+import { plannerIntent, weeklyCount } from '../planner.mjs';
+import { workerVisits } from '../screens/home.mjs';
+import { referral } from '../screens/referral.mjs';
+import { referralCommand } from '../referrals.mjs';
+import { emergencyCard } from '../screens/emergency.mjs';
+import { highestSeverity } from '../rules.config.mjs';
+import { extractType } from '../visit-types.mjs';
+import { extraDisplay, extraLabel } from '../screens/visit-type.mjs';
 import { fieldSentences, correctionField, fillAnswer } from './readback.mjs';
 import { gather, review, guide, setup, newDraft, formIssue } from '../screens/visit.mjs';
 import { state, summary, ui, toast, $, idkey, label, person, why, localOnly } from '../state.mjs';
@@ -35,7 +35,9 @@ function readDraft(listenAfter = false, selected = null) {
     },
     selected,
   );
-  for(const [key,value] of Object.entries(draft.extra||{}))if(!selected||selected.includes('extra'))fields.push({key,text:extraLabel(key)+' '+extraDisplay(key,value)});
+  for (const [key, value] of Object.entries(draft.extra || {}))
+    if (!selected || selected.includes('extra'))
+      fields.push({ key, text: extraLabel(key) + ' ' + extraDisplay(key, value) });
   const missing =
     state.awaitingField ||
     (!draft.person
@@ -91,11 +93,16 @@ function fieldQuestion(key) {
 async function processWords(words, correction = false, autoRead = true) {
   const text = normalize(words),
     command = commandFor(words, state.dictation);
-  const referralStatus=referralCommand(words,state.dictation);
-  if(!correction && referralStatus){
-    const people=findPeople(words);
-    const visit=people.length===1 && state.visits.find(v=>v.person===people[0].id&&highestSeverity(v));
-    if(visit){referral(visit,referralStatus,true);return;}
+  const referralStatus = referralCommand(words, state.dictation);
+  if (!correction && referralStatus) {
+    const people = findPeople(words);
+    const visit =
+      people.length === 1 &&
+      state.visits.find((v) => v.person === people[0].id && highestSeverity(v));
+    if (visit) {
+      referral(visit, referralStatus, true);
+      return;
+    }
   }
   if (command === 'stop') {
     state.voiceMode = false;
@@ -130,13 +137,29 @@ async function processWords(words, correction = false, autoRead = true) {
     review(true);
     return;
   }
-  if(!correction && (text===normalize(ui('earningsQuery')) || /mahine ki kamai|महीने की कमाई|earn.*this month/u.test(text))){earnings();return;}
-  const intent=!correction&&plannerIntent(words,state.dictation,findPeople(words));
-  if(intent==='week'){navigateTo('home');const msg=ui('weekCount',{count:weeklyCount(workerVisits())});toast(msg);speak(msg,state.dictation);return;}
-  if(intent==='today'||intent==='tomorrow'){
-    state.dateFilter=intent;navigateTo('follow');readPlan();return;
+  if (
+    !correction &&
+    (text === normalize(ui('earningsQuery')) ||
+      /mahine ki kamai|महीने की कमाई|earn.*this month/u.test(text))
+  ) {
+    earnings();
+    return;
   }
-  if(intent==='last'){
+  const intent = !correction && plannerIntent(words, state.dictation, findPeople(words));
+  if (intent === 'week') {
+    navigateTo('home');
+    const msg = ui('weekCount', { count: weeklyCount(workerVisits()) });
+    toast(msg);
+    speak(msg, state.dictation);
+    return;
+  }
+  if (intent === 'today' || intent === 'tomorrow') {
+    state.dateFilter = intent;
+    navigateTo('follow');
+    readPlan();
+    return;
+  }
+  if (intent === 'last') {
     const found = findPeople(words),
       last = state.visits.find((v) => found.length === 1 && v.person === found[0].id);
     if (last) {
@@ -153,14 +176,24 @@ async function processWords(words, correction = false, autoRead = true) {
     state.draft.engine = state.lastEngine;
   }
   const changes = extract(words, correction ? state.draft.symptoms : [], state.dictation);
-  const extended=extractType(words,state.dictation,state.draft.type);
-  if(!correction || extended.type!==state.draft.type || Object.keys(extended.extra).length){
-    changes.type=extended.type;changes.extra={...(state.draft.type===extended.type?state.draft.extra:{}),...extended.extra};
+  const extended = extractType(words, state.dictation, state.draft.type);
+  if (!correction || extended.type !== state.draft.type || Object.keys(extended.extra).length) {
+    changes.type = extended.type;
+    changes.extra = {
+      ...(state.draft.type === extended.type ? state.draft.extra : {}),
+      ...extended.extra,
+    };
   }
-  if(extended.type==='pnc' && extended.extra.babyWeight!=null)delete changes.weight;
+  if (extended.type === 'pnc' && extended.extra.babyWeight != null) delete changes.weight;
   if (correction && state.awaitingField && !Object.keys(changes).length)
     Object.assign(changes, fillAnswer(state.awaitingField, words, state.dictation));
-  if (highestSeverity({...state.draft,...changes})!=='urgent' && !correction && state.providers.gemini && !localOnly() && navigator.onLine) {
+  if (
+    highestSeverity({ ...state.draft, ...changes }) !== 'urgent' &&
+    !correction &&
+    state.providers.gemini &&
+    !localOnly() &&
+    navigator.onLine
+  ) {
     const token = state.session,
       current = state.draft;
     try {
@@ -190,13 +223,15 @@ async function processWords(words, correction = false, autoRead = true) {
       ? ''
       : ui('checkTheTranscriptAndFillTheFieldsYouHeard');
   Object.assign(state.draft, changes);
-  const household=person(state.draft.person);
-  if(household && !correction){
-    if(state.draft.age==null && household.age!=null)state.draft.age=household.age;
-    for(const history of ['caesarean','stillbirth'])if(household[history] && !state.draft.symptoms.includes(history))state.draft.symptoms.push(history);
+  const household = person(state.draft.person);
+  if (household && !correction) {
+    if (state.draft.age == null && household.age != null) state.draft.age = household.age;
+    for (const history of ['caesarean', 'stillbirth'])
+      if (household[history] && !state.draft.symptoms.includes(history))
+        state.draft.symptoms.push(history);
   }
   state.draft.heard = correction ? (state.draft.heard + ' / ' + words).slice(-3500) : words;
-  if(emergencyCard(state.draft,()=>review(autoRead)))return;
+  if (emergencyCard(state.draft, () => review(autoRead))) return;
   review();
   if (autoRead)
     readDraft(
@@ -223,7 +258,13 @@ async function saveVisit() {
     const { heard, ...values } = state.draft;
     await confirmLocal(
       idkey('outbox', state.draft.id),
-      { ...values, originalAudio:await state.originalAudio, transcript: heard, language: state.dictation, confirmed: true },
+      {
+        ...values,
+        originalAudio: await state.originalAudio,
+        transcript: heard,
+        language: state.dictation,
+        confirmed: true,
+      },
       state.originAudio ? idkey('audio', state.originAudio) : null,
     );
     const id = state.draft.id;
@@ -235,7 +276,11 @@ async function saveVisit() {
     const msg = pending
       ? ui('visitConfirmedOnDeviceItWillSyncWhenConnected')
       : ui('visitConfirmedAndSynced');
-    if(state.touring){state.touring=false;navigateTo('supervisor');toast(ui('demoFinish'));}else toast(msg);
+    if (state.touring) {
+      state.touring = false;
+      navigateTo('supervisor');
+      toast(ui('demoFinish'));
+    } else toast(msg);
     speak(msg, state.language);
   } catch {
     state.message = ui('deviceStorageCouldNotSaveThisVisitKeepIt');

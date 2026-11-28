@@ -26,7 +26,12 @@ export function attachReaders(root) {
       speak(text, state.language);
     };
     label.dataset.reader = '1';
-    if (label.matches('label,button')) label.after(button);
+    if (label.matches('label')) {
+      const wrapper = document.createElement('div');
+      wrapper.className = 'spoken-label' + (label.classList.contains('wide') ? ' wide' : '');
+      label.before(wrapper);
+      wrapper.append(label, button);
+    } else if (label.matches('button')) label.after(button);
     else label.append(button);
   }
 }

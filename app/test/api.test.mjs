@@ -59,10 +59,57 @@ test('isolated registers, idempotent sync, acknowledgement and durable restart',
     assert.equal((await request('visits', 'POST', { ...visit, month: 5 })).status, 409);
     assert.equal((await request('review?id=' + visit.id, 'POST', undefined, other)).status, 404);
     assert.equal((await request('review?id=' + visit.id, 'POST')).status, 200);
+    const now = new Date().toISOString(),
+      row = {
+        id: crypto.randomUUID(),
+        confirmed: true,
+        name: 'Demo Blossom',
+        worker: 'Sunita Kumari',
+        at: now,
+        village: 'Practice',
+      };
+    assert.equal((await request('households', 'POST', { ...row, confirmed: false })).status, 422);
+    for (let i = 0; i < 2; i++)
+      assert.equal((await request('households', 'POST', row)).status, 200);
+    assert.equal((await (await request('households')).json()).length, 1);
+    assert.equal((await (await request('households', 'GET', undefined, other)).json()).length, 0);
+    for (const status of ['referred', 'reached', 'referred'])
+      assert.equal(
+        (await request('referrals', 'POST', { confirmed: true, visitId: visit.id, status })).status,
+        200,
+      );
+    const audio = Buffer.alloc(44 + 3200);
+    audio.write('RIFF');
+    audio.writeUInt32LE(audio.length - 8, 4);
+    audio.write('WAVEfmt ', 8);
+    audio.writeUInt32LE(16, 16);
+    audio.writeUInt16LE(1, 20);
+    audio.writeUInt16LE(1, 22);
+    audio.writeUInt32LE(16000, 24);
+    audio.writeUInt32LE(32000, 28);
+    audio.writeUInt16LE(2, 32);
+    audio.writeUInt16LE(16, 34);
+    audio.write('data', 36);
+    audio.writeUInt32LE(3200, 40);
+    const audioUrl = 'http://127.0.0.1:' + port + '/api/audio?id=' + visit.id;
+    for (let i = 0; i < 2; i++)
+      assert.equal(
+        (await fetch(audioUrl, { method: 'POST', headers: { 'X-Register': space }, body: audio }))
+          .status,
+        200,
+      );
+    assert.equal((await fetch(audioUrl, { headers: { 'X-Register': other } })).status, 404);
+    assert.deepEqual(
+      Buffer.from(
+        await (await fetch(audioUrl, { headers: { 'X-Register': space } })).arrayBuffer(),
+      ),
+      audio,
+    );
     await stop();
     await start();
     const entries = await (await request('visits')).json();
     assert.equal(entries.length, 31);
+    assert.equal(entries.find((v) => v.id === visit.id).referral, 'reached');
     assert.equal(entries.find((v) => v.id === visit.id).reviewed, true);
     assert.equal((await (await request('visits', 'GET', undefined, other)).json()).length, 30);
   } finally {

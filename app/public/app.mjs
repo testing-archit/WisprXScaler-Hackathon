@@ -1,9 +1,9 @@
-import {demoWorkers,sampleVisit} from './demo-data.mjs';
-import {languagePack} from './i18n/catalog.mjs';
-import {earnings} from './screens/earnings.mjs';
-import {referral} from './screens/referral.mjs';
-import {emergencyCard} from './screens/emergency.mjs';
-import {registration} from './screens/registration.mjs';
+import { demoWorkers, sampleVisit } from './demo-data.mjs';
+import { languagePack } from './i18n/catalog.mjs';
+import { earnings } from './screens/earnings.mjs';
+import { referral } from './screens/referral.mjs';
+import { emergencyCard } from './screens/emergency.mjs';
+import { registration } from './screens/registration.mjs';
 import {
   navPages,
   openLanguagePicker,
@@ -54,10 +54,30 @@ document.addEventListener('click', async (e) => {
       case 'language':
         openLanguagePicker();
         break;
-      case 'demoTour':sheet(ui('demoTour'),'<p>'+ui('demoIntro')+'</p>'+action('tourStart',ui('continueTour'),'mic','primary'),'tour');break;
-      case 'tourStart':state.touring=true;state.voiceMode=false;await processWords(sampleVisit(languagePack(state.language)),false,true);break;
-      case 'earnings':earnings();break;
-      case 'registerWoman':registration();break;
+      case 'demoTour':
+        sheet(
+          ui('demoTour'),
+          '<p>' +
+            ui('demoIntro') +
+            '</p>' +
+            action('tourStart', ui('continueTour'), 'mic', 'primary'),
+          'tour',
+        );
+        break;
+      case 'tourStart':
+        state.dictation = state.language;
+        state.touring = true;
+        state.voiceMode = false;
+        state.awaitingField = null;
+        state.lastEngine = '';
+        await processWords(sampleVisit(languagePack(state.language)), false, true);
+        break;
+      case 'earnings':
+        earnings();
+        break;
+      case 'registerWoman':
+        registration();
+        break;
       case 'record':
         state.draft = null;
         state.originAudio = null;
@@ -108,7 +128,10 @@ document.addEventListener('click', async (e) => {
         button.disabled = true;
         button.textContent = ui('checkingTranscript');
         try {
-          const result = await api('suggest', { method: 'POST', body: transcript });
+          const result = await api('suggest?lang=' + state.dictation, {
+            method: 'POST',
+            body: transcript,
+          });
           if (token !== state.session || state.stage !== 'review') break;
           gather();
           state.suggestions = Object.fromEntries(
@@ -166,7 +189,9 @@ document.addEventListener('click', async (e) => {
       case 'detail':
         detail(button.dataset.id);
         break;
-      case 'referral':referral(state.visits.find(v=>v.id===state.activeVisit));break;
+      case 'referral':
+        referral(state.visits.find((v) => v.id === state.activeVisit));
+        break;
       case 'readDetail':
         speak(
           summary(
@@ -224,7 +249,7 @@ document.addEventListener('click', async (e) => {
         break;
       case 'markReviewed':
         button.disabled = true;
-        await put(idkey('review',state.activeVisit),state.activeVisit);
+        await put(idkey('review', state.activeVisit), state.activeVisit);
         closeSheet();
         await sync();
         toast(ui('reviewRecorded'));
@@ -262,7 +287,7 @@ document.addEventListener('input', (e) => {
   if (state.stage === 'review' && e.target.closest('#sheetBody')) {
     gather();
     $('flags').innerHTML = flagsHtml(reasons(state.draft));
-    if(emergencyCard(state.draft,()=>review()))return;
+    if (emergencyCard(state.draft, () => review())) return;
     state.message = '';
     $('problem').textContent = '';
     stopReading();
@@ -271,8 +296,14 @@ document.addEventListener('input', (e) => {
 document.addEventListener('change', (e) => {
   const value = e.target.value;
   switch (e.target.id) {
-    case 'demoWorker':state.worker=value;localStorage.setItem('saathi-worker',value);break;
-    case 'visitType':gather();review();return;
+    case 'demoWorker':
+      state.worker = value;
+      localStorage.setItem('saathi-worker', value);
+      break;
+    case 'visitType':
+      gather();
+      review();
+      return;
     case 'engine':
     case 'voiceLang':
       trackVoice();
@@ -283,7 +314,11 @@ document.addEventListener('change', (e) => {
     case 'dateFilter':
       state.dateFilter = value;
       break;
-    case 'villageFilter':case 'workerFilter':case 'referralFilter':state[e.target.id]=value;break;
+    case 'villageFilter':
+    case 'workerFilter':
+    case 'referralFilter':
+      state[e.target.id] = value;
+      break;
     case 'reviewFilter':
       state.reviewFilter = value;
       break;
@@ -302,7 +337,8 @@ $('sheet').addEventListener('cancel', (e) => {
 window.addEventListener('online', () => sync());
 window.addEventListener('offline', () => {
   state.connected = false;
-  render();speak(ui('offline')+'. '+ui('toSync'),state.language);
+  render();
+  speak(ui('offline') + '. ' + ui('toSync'), state.language);
 });
 document.addEventListener('visibilitychange', () => {
   if (!document.hidden) sync();

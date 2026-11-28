@@ -1,0 +1,221 @@
+.language-picker {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: clamp(1rem, 4vw, 3rem);
+  border: 0;
+  background: #f7f5fa;
+  color: #30264f;
+  box-sizing: border-box;
+}
+.language-picker h1,
+.language-picker > button,
+.language-picker > p,
+.language-grid {
+  max-width: 64rem;
+  margin: 0 auto 1rem;
+}
+.language-picker > button {
+  display: block;
+}
+.language-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 0.7rem;
+}
+.language-grid > div {
+  display: flex;
+  background: white;
+  border: 1px solid #c9c1d5;
+  border-radius: 0.65rem;
+  overflow: hidden;
+}
+.language-picker button {
+  min-width: 48px;
+  min-height: 48px;
+  padding: 0.6rem;
+  color: inherit;
+  background: white;
+  font: inherit;
+  cursor: pointer;
+}
+.language-grid button {
+  border: 0;
+}
+.language-grid button:first-child {
+  flex: 1;
+  text-align: start;
+}
+.language-grid small {
+  display: block;
+  font-size: 0.8em;
+}
+.voice-readback {
+  font-size: 1.25rem;
+  padding: 1rem;
+  background: #f4f0fa;
+  color: #30264f;
+  border-radius: 0.65rem;
+}
+.read-label {
+  background: transparent;
+  color: #49396b;
+  border: 0;
+  min-height: 48px;
+  min-width: 48px;
+  padding: 12px;
+  vertical-align: middle;
+}
+.read-label svg {
+  width: 18px;
+  height: 18px;
+}
+.fieldgrid > .read-label,
+.checks > .read-label {
+  justify-self: start;
+}
+.reading-field {
+  outline: 3px solid #745ca1;
+  background: #f4edf9;
+}
+@media (max-width: 660px) {
+  .hero-actions [data-act='record'] {
+    position: fixed;
+    bottom: 82px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 3;
+    min-width: 64vw;
+    min-height: 60px;
+    box-shadow: 0 3px 16px #30264f44;
+  }
+  .workspace {
+    padding-bottom: 155px;
+  }
+  .metrics {
+    margin: 0 0 1rem;
+  }
+  .hero-actions .read-label {
+    color: white;
+  }
+}
+dialog.emergency {
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: #7d1422;
+  color: #fff;
+}
+dialog.emergency #sheetBody {
+  max-width: 42rem;
+  margin: auto;
+  padding: clamp(1rem, 5vw, 4rem);
+}
+.emergency .emergency-call {
+  background: white;
+  color: #7d1422;
+  font-weight: 700;
+  display: block;
+  padding: 1.5rem;
+  text-align: center;
+  font-size: 1.5rem;
+  margin: 2rem 0;
+}
+.emergency input {
+  color: #2b1820;
+}
+.emergency .read-label {
+  color: inherit;
+}
+.referral-print pre {
+  white-space: pre-wrap;
+  font: inherit;
+}
+@media print {
+  body:has(.referral-print) :is(.workspace, #sidebar, #toast),
+  dialog:has(.referral-print) #sheetBody > :not(.referral-print) {
+    display: none;
+  }
+  dialog:has(.referral-print) {
+    position: static;
+    max-height: none;
+    width: 100%;
+    max-width: none;
+    overflow: visible;
+    border: none;
+  }
+  .referral-print {
+    color: #000;
+    background: white;
+  }
+}
+
+button,
+a.primary,
+select,
+input:not([type='checkbox']),
+textarea {
+  min-height: 48px;
+}
+button,
+.iconbtn,
+.tool {
+  min-width: 48px;
+}
+label:has(input[type='checkbox']) {
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+}
+.fieldgrid,
+.filters,
+.metrics,
+.columns,
+.grow {
+  min-width: 0;
+}
+.filters {
+  flex-wrap: wrap;
+}
+.filters select,
+.fieldgrid input,
+.fieldgrid select {
+  max-width: 100%;
+  min-width: 0;
+}
+input,
+select,
+textarea {
+  max-width: 100%;
+}
+
+.spoken-label {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: 0.25rem;
+}
+.spoken-label label {
+  flex: 1;
+  min-width: 0;
+}
+.hero .read-label {
+  color: white;
+}
+button.primary,
+button.secondary,
+button.rowlink,
+button.textbtn,
+button.iconbtn {
+  min-height: 48px;
+  min-width: 48px;
+}

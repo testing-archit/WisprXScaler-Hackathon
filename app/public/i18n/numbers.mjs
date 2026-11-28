@@ -12,6 +12,7 @@ export function normalize(input) {
     .replace(/(?<=\d)\s*(?:-?ஆவது|ম|তম|वीं|वां|वाँ|वें|वा|th|nd|rd|st)(?=\s|$)/gu, '')
     .replace(/(?:मे|में)(?=हीमोग्लोबिन)/gu, ' में ')
     .replace(/b\s*\.\s*p\.?|बी\s*[॰.]?\s*पी[.॰]?/gu, ' bp ')
+    .replace(/(?<=\d):(?=\d)/g, '∶')
     .replace(/[।,;:!?()[\]]/g, ' ')
     .replace(/(?<!\d)\.|\.(?!\d)/g, ' ')
     .replace(/\bhundred\s+and\s+/g, 'hundred ')

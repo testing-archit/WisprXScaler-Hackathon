@@ -1,5 +1,7 @@
-import {sampleVisit} from '../demo-data.mjs';
-import {browserOriginal} from './original.mjs';
+import { listenOnce } from './one-shot.mjs';
+import { commandFor } from './commands.mjs';
+import { sampleVisit } from '../demo-data.mjs';
+import { browserOriginal } from './original.mjs';
 import { recognize, recognitionConstructor } from './browser.mjs';
 import { sheet, endMedia, render } from '../screens/frame.mjs';
 import { icon } from '../icons.mjs';
@@ -22,6 +24,13 @@ import { choices, languagePack } from '../i18n/catalog.mjs';
 import { processWords } from './flow.mjs';
 import { extract } from '../extract.mjs';
 
+function showLevel(token, rms, seconds) {
+  if (token !== state.session) return;
+  if ($('volume')) $('volume').style.width = Math.min(100, rms * 800) + '%';
+  if ($('seconds'))
+    $('seconds').textContent =
+      Math.floor(seconds / 60) + ':' + String(Math.floor(seconds % 60)).padStart(2, '0');
+}
 function busy(title, copy) {
   sheet(
     title,
@@ -56,8 +65,15 @@ async function startListening(correction = false, preferOffline = false) {
   try {
     const cloud = state.providers.sarvam && !localOnly() && navigator.onLine;
     if (!cloud && !preferOffline && recognitionConstructor() && navigator.onLine) {
-      const capture=correction?null:browserOriginal();
+      const capture = await browserOriginal((rms, seconds) => showLevel(token, rms, seconds)).catch(
+        () => null,
+      );
+      if (token !== state.session) {
+        capture?.cancel();
+        return;
+      }
       const stopRecognition = recognize(state.dictation, {
+        track: capture?.track,
         silenceMs: Number(localStorage.getItem('saathi-silence-ms')) || 2000,
         interim: (text) => {
           if (token === state.session && $('liveWords')) $('liveWords').textContent = text;
@@ -65,7 +81,8 @@ async function startListening(correction = false, preferOffline = false) {
         result: (text) => {
           if (token !== state.session) return;
           state.stopMic = null;
-          capture?.finish();if(capture)state.originalAudio=capture.blob;
+          capture?.finish();
+          if (capture && !correction) state.originalAudio = capture.blob;
           state.lastEngine = 'Browser';
           processWords(text, correction, true);
         },
@@ -84,21 +101,35 @@ async function startListening(correction = false, preferOffline = false) {
           recover(ui('missingKey') + ' · ' + ui('keylessInput'), correction);
         },
       });
-      state.stopMic=cancel=>{if(cancel)capture?.cancel();else capture?.finish();stopRecognition(cancel);};
+      state.stopMic = (cancel) => {
+        if (cancel) capture?.cancel();
+        else capture?.finish();
+        stopRecognition(cancel);
+      };
       return;
     }
     if (!cloud && !state.providers.offline && navigator.onLine) {
       recover(ui('missingKey') + ' · ' + ui('keylessInput'), correction);
       return;
     }
+    let previewQueue = Promise.resolve(),
+      provisional = '';
+    function preview(chunk) {
+      previewQueue = previewQueue
+        .then(async () => {
+          if (token !== state.session || state.stage !== 'listen') return;
+          const part = await api(speechPath(state.dictation, false), {
+            method: 'POST',
+            body: chunk,
+          });
+          provisional += ' ' + part.text;
+          if (token === state.session && $('liveWords'))
+            $('liveWords').textContent = provisional.trim();
+        })
+        .catch(() => {});
+    }
     const stop = await record(
-      (rms, seconds) => {
-        if (token !== state.session) return;
-        if ($('volume')) $('volume').style.width = Math.min(100, rms * 800) + '%';
-        if ($('seconds'))
-          $('seconds').textContent =
-            Math.floor(seconds / 60) + ':' + String(Math.floor(seconds % 60)).padStart(2, '0');
-      },
+      (rms, seconds) => showLevel(token, rms, seconds),
       (blob, hasSpeech) => {
         if (token !== state.session) return;
         state.stopMic = null;
@@ -109,6 +140,7 @@ async function startListening(correction = false, preferOffline = false) {
         }
         handleAudio(blob, correction, token);
       },
+      { preview: cloud ? preview : null },
     );
     if (token === state.session) state.stopMic = stop;
     else stop(true);
@@ -167,7 +199,7 @@ async function handleAudio(blob, correction, token, useLocal = localOnly()) {
       method: 'POST',
       body: blob,
     });
-    if(!correction)state.originalAudio=blob;
+    if (!correction) state.originalAudio = blob;
     state.lastEngine = engine;
     await put(idkey('audio', id), { ...clip, text, engine });
     if (token !== state.session) return;
@@ -179,7 +211,7 @@ async function handleAudio(blob, correction, token, useLocal = localOnly()) {
     ) {
       sessionStorage.setItem('saathi-asked-' + detected, '1');
       const prompt = ui('askSwitch', { language: languagePack(detected).name });
-      speak(prompt, state.dictation);
+
       sheet(
         escape(prompt),
         action('switchDetected', ui('confirm')) + action('keepDetected', ui('keepLanguage')),
@@ -187,12 +219,19 @@ async function handleAudio(blob, correction, token, useLocal = localOnly()) {
       );
       const currentSession = state.session;
       const finish = (accept) => {
-        if (currentSession !== state.session) return;
+        if (currentSession !== state.session || state.stage !== 'languageSwitch') return;
+        endMedia();
         if (accept) setLanguage(detected);
         processWords(text, correction, true);
       };
       document.querySelector('[data-act="switchDetected"]').onclick = () => finish(true);
       document.querySelector('[data-act="keepDetected"]').onclick = () => finish(false);
+      speak(prompt, state.dictation, async () => {
+        try {
+          const answer = commandFor(await listenOnce(), state.dictation);
+          if (answer === 'yes' || answer === 'no') finish(answer === 'yes');
+        } catch {}
+      });
       return;
     }
     const isLookup =
@@ -233,12 +272,25 @@ async function playSample() {
   const token = state.session;
   state.voiceMode = false;
   busy(ui('sampleHomeVisit'), ui('playingTheFictionalVisitBeforeTranscription'));
-  const pack=languagePack(state.dictation),text=sampleVisit(pack);
-  const useSample=()=>{if(token!==state.session)return;state.lastEngine='';processWords(text,false,true);};
-  if(!pack.sarvamVoice){useSample();return;}
-  state.exampleAudio=new Audio('/samples/'+pack.code+'.wav');
-  state.exampleAudio.onended=useSample;state.exampleAudio.onerror=useSample;
-  try{await state.exampleAudio.play();}catch{useSample();}
+  const pack = languagePack(state.dictation),
+    text = sampleVisit(pack);
+  const useSample = () => {
+    if (token !== state.session) return;
+    state.lastEngine = '';
+    processWords(text, false, true);
+  };
+  if (!pack.sarvamVoice) {
+    useSample();
+    return;
+  }
+  state.exampleAudio = new Audio('/samples/' + pack.code + '.wav');
+  state.exampleAudio.onended = useSample;
+  state.exampleAudio.onerror = useSample;
+  try {
+    await state.exampleAudio.play();
+  } catch {
+    useSample();
+  }
 }
 
 async function resumeClip(id) {
@@ -248,7 +300,7 @@ async function resumeClip(id) {
   state.draft = clip.base ? structuredClone(clip.base) : null;
   state.voiceMode = false;
   state.dictation = clip.lang;
-  if(!clip.correction)state.originalAudio=clip.blob;
+  if (!clip.correction) state.originalAudio = clip.blob;
   if (clip.text) {
     state.lastEngine = clip.engine;
     // Delayed clips always return to a human review screen before writing.

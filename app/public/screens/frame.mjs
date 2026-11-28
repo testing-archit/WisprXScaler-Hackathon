@@ -90,7 +90,7 @@ function render() {
 }
 function sheet(title, body, name) {
   state.stage = name;
-  $('sheet').classList.toggle('emergency', name==='emergency');
+  $('sheet').classList.toggle('emergency', name === 'emergency');
   $('sheetBody').innerHTML =
     '<div class="sheethead"><h2 id="sheetTitle">' +
     title +
@@ -117,7 +117,8 @@ function closeSheet() {
   endMedia();
   state.stage = '';
   state.voiceMode = false;
-  state.originAudio = null;state.originalAudio=null;
+  state.originAudio = null;
+  state.originalAudio = null;
   state.message = '';
   state.suggestions = {};
   $('sheet').close();

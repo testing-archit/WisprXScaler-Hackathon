@@ -1,10 +1,39 @@
 import { languagePack, translated } from './i18n/catalog.mjs';
+function encodeWav(parts) {
+  const samples = parts.reduce((sum, part) => sum + part.length, 0);
+  const buffer = new ArrayBuffer(44 + samples * 2),
+    dv = new DataView(buffer);
+  function label(pos, str) {
+    for (let i = 0; i < str.length; i++) dv.setUint8(pos + i, str.charCodeAt(i));
+  }
+  label(0, 'RIFF');
+  dv.setUint32(4, buffer.byteLength - 8, true);
+  label(8, 'WAVEfmt ');
+  dv.setUint32(16, 16, true);
+  dv.setUint16(20, 1, true);
+  dv.setUint16(22, 1, true);
+  dv.setUint32(24, 16000, true);
+  dv.setUint32(28, 32000, true);
+  dv.setUint16(32, 2, true);
+  dv.setUint16(34, 16, true);
+  label(36, 'data');
+  dv.setUint32(40, samples * 2, true);
+  let i = 44;
+  for (const part of parts)
+    for (const x of part) {
+      dv.setInt16(i, Math.max(-32768, Math.min(32767, x * 32768)), true);
+      i += 2;
+    }
+  return new Blob([buffer], { type: 'audio/wav' });
+}
 // Record directly to the speech engine's 16 kHz PCM format, including offline.
-export async function record(onLevel, onFinished) {
+export async function record(onLevel, onFinished, { stream: provided, preview } = {}) {
   if (!navigator.mediaDevices?.getUserMedia || !window.AudioWorkletNode) throw Error('microphone');
-  const stream = await navigator.mediaDevices.getUserMedia({
-    audio: { echoCancellation: true, noiseSuppression: true, channelCount: 1 },
-  });
+  const stream =
+    provided ||
+    (await navigator.mediaDevices.getUserMedia({
+      audio: { echoCancellation: true, noiseSuppression: true, channelCount: 1 },
+    }));
   let ctx;
   try {
     ctx = new AudioContext({ sampleRate: 16000 });
@@ -21,6 +50,8 @@ export async function record(onLevel, onFinished) {
   mute.gain.value = 0;
   source.connect(capture).connect(mute).connect(ctx.destination);
   const parts = [];
+  let previewStart = 0,
+    previewSamples = 0;
   let samples = 0,
     speech = 0,
     quiet = 0,
@@ -39,33 +70,10 @@ export async function record(onLevel, onFinished) {
       capture.disconnect();
       await ctx.close();
       if (cancelled) return;
-      const buffer = new ArrayBuffer(44 + samples * 2),
-        dv = new DataView(buffer);
-      function label(pos, str) {
-        for (let i = 0; i < str.length; i++) dv.setUint8(pos + i, str.charCodeAt(i));
-      }
-      label(0, 'RIFF');
-      dv.setUint32(4, buffer.byteLength - 8, true);
-      label(8, 'WAVEfmt ');
-      dv.setUint32(16, 16, true);
-      dv.setUint16(20, 1, true);
-      dv.setUint16(22, 1, true);
-      dv.setUint32(24, 16000, true);
-      dv.setUint32(28, 32000, true);
-      dv.setUint16(32, 2, true);
-      dv.setUint16(34, 16, true);
-      label(36, 'data');
-      dv.setUint32(40, samples * 2, true);
-      let i = 44;
-      for (const part of parts)
-        for (const x of part) {
-          dv.setInt16(i, Math.max(-32768, Math.min(32767, x * 32768)), true);
-          i += 2;
-        }
-      onFinished(new Blob([buffer], { type: 'audio/wav' }), speech > 0.18);
+      onFinished(encodeWav(parts), speech > 0.18);
       return;
     }
-    const pcm = e.data;
+    const pcm = e.data.subarray(0, Math.max(0, 180 * 16000 - samples));
     parts.push(pcm);
     samples += pcm.length;
     if (!pcm.length) return;
@@ -76,6 +84,16 @@ export async function record(onLevel, onFinished) {
       quiet = 0;
     } else quiet += delta;
     onLevel(level, samples / 16000);
+    if (
+      preview &&
+      samples - previewSamples >= 6 * 16000 &&
+      (quiet > 0.15 || samples - previewSamples >= 12 * 16000)
+    ) {
+      const blob = encodeWav(parts.slice(previewStart));
+      previewStart = parts.length;
+      previewSamples = samples;
+      preview(blob);
+    }
     if (
       (speech > 0.35 &&
         quiet > Math.max(500, Number(localStorage.getItem('saathi-silence-ms')) || 2000) / 1000) ||
@@ -158,6 +176,7 @@ export async function speak(text, lang, done) {
       document.querySelector('dialog[open]') ||
       document.getElementById('main')
     ).prepend(box);
+    if (done) setTimeout(finish, Math.max(1400, Math.min(4500, text.length * 70)));
   }
   const voice = window.speechSynthesis
     ?.getVoices()

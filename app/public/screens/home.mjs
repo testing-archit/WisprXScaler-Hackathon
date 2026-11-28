@@ -1,5 +1,5 @@
-import {demoWorkers} from '../demo-data.mjs';
-import {priorityList} from '../planner.mjs';
+import { demoWorkers } from '../demo-data.mjs';
+import { priorityList } from '../planner.mjs';
 import {
   person,
   state,
@@ -18,10 +18,10 @@ import { icon } from '../icons.mjs';
 
 const recordedBy = (v) => v.worker || person(v.person)?.worker || workers[0];
 function workerVisits() {
-  return state.visits.filter((v) => recordedBy(v) === (state.worker||workers[0]));
+  return state.visits.filter((v) => recordedBy(v) === (state.worker || workers[0]));
 }
 function due(period = 'today') {
-  return priorityList(workerVisits(),period);
+  return priorityList(workerVisits(), period);
 }
 function avatar(p) {
   return (
@@ -126,7 +126,7 @@ function pendingPanel() {
   );
 }
 function home() {
-  const worker=demoWorkers.find(w=>w.name===state.worker)||demoWorkers[0];
+  const worker = demoWorkers.find((w) => w.name === state.worker) || demoWorkers[0];
   const mine = workerVisits(),
     today = mine.filter((v) => dateKey(new Date(v.at)) === dateKey()),
     flagged = mine.filter((v) => reasons(v).length && !v.reviewed);
@@ -144,7 +144,11 @@ function home() {
     [due().length, 'cal', ui('followUpsDue')],
   ];
   return (
-    heading(escape(worker.name===workers[0]?ui('namasteSunita'):worker.native),escape(worker.villages.join(' · ')+' · '+worker.state),true) +
+    heading(
+      escape(worker.name === workers[0] ? ui('namasteSunita') : worker.native),
+      escape(worker.villages.join(' · ') + ' · ' + worker.state),
+      true,
+    ) +
     '<div class="metrics">' +
     metrics
       .map(
@@ -169,9 +173,14 @@ function home() {
     '</div></div><div class="soundprint" aria-hidden="true">' +
     wave +
     '</div></section>' +
-    action('demoTour',ui('demoTour'),'play')+'<label>'+ui('selectWorker')+'<select id="demoWorker">'+demoWorkers.map(w=>option(w.name,w.native+' · '+w.state,worker.name)).join('')+'</select></label>'+
-    action('earnings',ui('incentives'),'book') +
-    action('registerWoman',ui('registerWoman'),'book')+
+    action('demoTour', ui('demoTour'), 'play') +
+    '<label>' +
+    ui('selectWorker') +
+    '<select id="demoWorker">' +
+    demoWorkers.map((w) => option(w.name, w.native + ' · ' + w.state, worker.name)).join('') +
+    '</select></label>' +
+    action('earnings', ui('incentives'), 'book') +
+    action('registerWoman', ui('registerWoman'), 'book') +
     pendingPanel() +
     '<div class="columns">' +
     panel(

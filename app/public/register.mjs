@@ -1,7 +1,7 @@
-import {findFlags} from './rules.config.mjs';
-import {validateExtra} from './visit-types.mjs';
-import {demoWorkers,practiceHouseholds} from './demo-data.mjs';
-export const workers=demoWorkers.map(w=>w.name);
+import { findFlags } from './rules.config.mjs';
+import { validateExtra } from './visit-types.mjs';
+import { demoWorkers, practiceHouseholds } from './demo-data.mjs';
+export const workers = demoWorkers.map((w) => w.name);
 const entries = [
   ['Rekha Devi', 'रेखा देवी', 'Rampur', 0],
   ['Anita Kumari', 'अनीता कुमारी', 'Rampur', 0],
@@ -26,10 +26,15 @@ const previousHomes = entries.map(([name, hi, village, worker], index) => ({
   village,
   worker: workers[worker],
 }));
-export const households=[...practiceHouseholds,...previousHomes.filter(old=>!practiceHouseholds.some(p=>p.id===old.id)).map(p=>({...p,legacy:true}))];
-const seedCount=households.length;
-export function loadHouseholds(additions){
-  households.splice(seedCount,households.length-seedCount,...additions);
+export const households = [
+  ...practiceHouseholds,
+  ...previousHomes
+    .filter((old) => !practiceHouseholds.some((p) => p.id === old.id))
+    .map((p) => ({ ...p, legacy: true })),
+];
+const seedCount = households.length;
+export function loadHouseholds(additions) {
+  households.splice(seedCount, households.length - seedCount, ...additions);
 }
 export const fields = [
   'person',
@@ -57,9 +62,12 @@ export const signs = Object.freeze({
   abdominalPain: 'abdominalPain',
   leakingWater: 'leakingWater',
 });
-export function reasons(v){return findFlags(v).map(r=>r.id);}
-export function validate(v, knownHouseholds=households) {
-  const typeIssue=validateExtra(v);if(typeIssue)return typeIssue;
+export function reasons(v) {
+  return findFlags(v).map((r) => r.id);
+}
+export function validate(v, knownHouseholds = households) {
+  const typeIssue = validateExtra(v);
+  if (typeIssue) return typeIssue;
   if (!knownHouseholds.some((p) => p.id === v.person)) return 'person';
   for (const [key, min, max] of [
     ['age', 10, 65],
@@ -97,7 +105,8 @@ export function validate(v, knownHouseholds=households) {
     !['month', 'systolic', 'hb', 'weight', 'iron', 'next'].some(
       (k) => v[k] != null && v[k] !== '',
     ) &&
-    !v.symptoms.length && !Object.keys(v.extra||{}).length
+    !v.symptoms.length &&
+    !Object.keys(v.extra || {}).length
   )
     return 'empty';
   return '';
@@ -124,12 +133,13 @@ export function seedVisits(base = new Date()) {
       id: 'seed-' + p.id,
       person: p.id,
       at: date.toISOString(),
-      type:i%6===5?'pnc':'anc',extra:i%6===5?{babyWeight:3.2,babyTemperature:36.6}:{},
-      month: i%6===5?null:3+(i%6),
+      type: i % 6 === 5 ? 'pnc' : 'anc',
+      extra: i % 6 === 5 ? { babyWeight: 3.2, babyTemperature: 36.6 } : {},
+      month: i % 6 === 5 ? null : 3 + (i % 6),
       systolic: i === 1 ? 148 : 112 + (i % 4) * 4,
       diastolic: i === 1 ? 94 : 72 + (i % 3) * 2,
       weight: null,
-      hb: i === 8 ? 6.8 : i===20 ? 9.4 : null,
+      hb: i === 8 ? 6.8 : i === 20 ? 9.4 : null,
       iron: i % 3 !== 0,
       symptoms: [],
       next: offsetDate(i % 3, base),

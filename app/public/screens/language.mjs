@@ -72,7 +72,20 @@ export function chooseLanguage(current, select) {
     recognition.start();
   };
   dialog.oncancel = (e) => e.preventDefault();
-  dialog.append(listen, status, grid);
+  const silence = document.createElement('label'),
+    time = document.createElement('input');
+  silence.textContent = translated(current, 'pauseForTwoSecondsToFinish') + ' (s)';
+  time.type = 'number';
+  time.min = '0.5';
+  time.max = '10';
+  time.step = '0.5';
+  time.value = (Number(localStorage.getItem('saathi-silence-ms')) || 2000) / 1000;
+  time.onchange = () => {
+    if (time.validity.valid && time.value)
+      localStorage.setItem('saathi-silence-ms', String(Number(time.value) * 1000));
+  };
+  silence.append(time);
+  dialog.append(listen, status, grid, silence);
   document.body.append(dialog);
   dialog.showModal();
 }
