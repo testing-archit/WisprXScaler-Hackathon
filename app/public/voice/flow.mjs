@@ -1,3 +1,5 @@
+import {emergencyCard} from '../screens/emergency.mjs';
+import {highestSeverity} from '../rules.config.mjs';
 import {extractType} from '../visit-types.mjs';
 import {extraDisplay,extraLabel} from '../screens/visit-type.mjs';
 import { fieldSentences, correctionField, fillAnswer } from './readback.mjs';
@@ -152,7 +154,7 @@ async function processWords(words, correction = false, autoRead = true) {
   if(extended.type==='pnc' && extended.extra.babyWeight!=null)delete changes.weight;
   if (correction && state.awaitingField && !Object.keys(changes).length)
     Object.assign(changes, fillAnswer(state.awaitingField, words, state.dictation));
-  if (!correction && state.providers.gemini && !localOnly() && navigator.onLine) {
+  if (highestSeverity({...state.draft,...changes})!=='urgent' && !correction && state.providers.gemini && !localOnly() && navigator.onLine) {
     const token = state.session,
       current = state.draft;
     try {
@@ -188,6 +190,7 @@ async function processWords(words, correction = false, autoRead = true) {
     for(const history of ['caesarean','stillbirth'])if(household[history] && !state.draft.symptoms.includes(history))state.draft.symptoms.push(history);
   }
   state.draft.heard = correction ? (state.draft.heard + ' / ' + words).slice(-3500) : words;
+  if(emergencyCard(state.draft,()=>review(autoRead)))return;
   review();
   if (autoRead)
     readDraft(

@@ -1,3 +1,4 @@
+import {emergencyCard} from './screens/emergency.mjs';
 import {registration} from './screens/registration.mjs';
 import {
   navPages,
@@ -253,6 +254,7 @@ document.addEventListener('input', (e) => {
   if (state.stage === 'review' && e.target.closest('#sheetBody')) {
     gather();
     $('flags').innerHTML = flagsHtml(reasons(state.draft));
+    emergencyCard(state.draft,()=>review());
     state.message = '';
     $('problem').textContent = '';
     stopReading();

@@ -126,6 +126,10 @@ export default {
   commands: {"yes": "आम्|aam|सत्यम्|satyam", "no": "न|na|नास्ति|nasti", "repeat": "पुनर्वदतु|punarvadatu", "stop": "तिष्ठतु|tishthatu", "back": "पृष्ठतः|prishthatah", "next": "अग्रिमम्|agrimam", "help": "साहाय्यम्|sahayyam", "skip": "परित्यजतु|parityajatu"},
   readback: {"age": "वय {age}", "month": "महिना {month}", "bp": "बीपी {systolic}/{diastolic}", "hb": "हिमोग्लोबिन {hb}", "weight": "वजन {weight} किलो", "next": "फॉलो-अप {next}"},
   ui: {
+    call108: "सद्यः १०८ (108) इति दूरभाषं कुरुत",
+    callAnm: "ए.एन.एम्. (ANM) इत्यस्याः आह्वानं कुरुत",
+    anmNumber: "ए.एन.एम्. (ANM) सम्पर्कसङ्ख्या",
+    returnToVisit: "एतां भेंटं (visit) निरन्तरं कुरुत",
     swellingBp: "रक्तचापसह शोथः",
     lowBirthWeight: "नवजातशिशोः भारः २.५ किग्रातः न्यूनः",
     babyHeat: "नवजातशिशोः तापमानं निर्धारितसीमातः बहिः",

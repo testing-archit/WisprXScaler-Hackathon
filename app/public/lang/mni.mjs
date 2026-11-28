@@ -126,6 +126,10 @@ export default {
   commands: {"yes": "হৌ|hou|অদুম ওইগনি|adum oigani", "no": "নত্তে|notte|হৌদ্রে|houdre", "repeat": "অমুক হন্না হায়বিউ|amuk hanna hayabiu", "stop": "থাদোকউ|thadokou", "back": "মমাঙদা চৎলু|mamangda chatlu", "next": "মথংদা চৎলু|mathangda chatlu", "help": "মতেং পাউবিউ|mateng paubiu", "skip": "থাদোক্লগা চৎলু|thadoklaga chatlu"},
   readback: {"age": "চহি {age}", "month": "থা {month}", "bp": "BP {systolic} ওভার {diastolic}", "hb": "হিমোগ্লোবিন {hb}", "weight": "ওজন {weight} কিলো", "next": "ফলো-অপ {next}"},
   ui: {
+    call108: "108 গুম্না চপ চানা খংনবা",
+    callAnm: "ANM খংনবা",
+    anmNumber: "ANM কন্ট্যাক্ট নম্বর",
+    returnToVisit: "ভিজিট অসি মখা চত্থখিবু",
     swellingBp: "BP ৱাংবা অমসুং ঈ-পাকপা",
     lowBirthWeight: "নুপীমচা অসিগী ওজন ২.৫ কেজিদগী নেমবা",
     babyHeat: "নুপীমচা অসিগী তেম্পরেচর অসি য়েংশিনফম থোকপা রেঞ্জদগী তোঙানবা",

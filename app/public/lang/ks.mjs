@@ -126,6 +126,10 @@ export default {
   commands: {"yes": "ہو|ho|آہ|aah", "no": "نہ|na|کُنہِ|kuni", "repeat": "دوبارہ ؤنِو|dobara vaniv", "stop": "تھو|thov|روکِو|rokiv", "back": "واپس|vapas", "next": "آگہٕ|aagah", "help": "مدد|madad", "skip": "چھوڑِو|chhoriv"},
   readback: {"age": "عمر {age}", "month": "مہینہٕ {month}", "bp": "BP {systolic} اوور {diastolic}", "hb": "ہیموگلوبن {hb}", "weight": "وزن {weight} کلو", "next": "فالو اپ {next}"},
   ui: {
+    call108: "فوری طور 108 کال کَرِو",
+    callAnm: "اے این ایم (ANM) کال کَرِو",
+    anmNumber: "اے این ایم (ANM) رابطہ نمبر",
+    returnToVisit: "یہ وزٹ جاری تھاو",
     swellingBp: "سوج تہٕ زیٛادٕ بلڈ پریشر",
     lowBirthWeight: "نوزائیدہ بچس ہنٛد وزن 2.5 کلو کھوتہٕ کم",
     babyHeat: "نوزائیدہ بچس ہنٛد درجہ حرارت حدہٕ باہر",

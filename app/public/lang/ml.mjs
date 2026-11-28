@@ -126,6 +126,10 @@ export default {
   commands: {"yes": "അതെ|athe|ശരി|shari", "no": "അല്ല|alla|ഇല്ല|illa", "repeat": "ഒന്നുകൂടി പറയൂ|onnukoodi parayoo", "stop": "നിർത്തൂ|nirthoo", "back": "പുറകോട്ട്|purakottu", "next": "അടുത്തത്|aduthathu", "help": "സഹായം|sahaayam", "skip": "ഒഴിവാക്കുക|ozhivaakkuka"},
   readback: {"age": "പ്രായം {age}", "month": "മാസം {month}", "bp": "ബിപി {systolic} / {diastolic}", "hb": "ഹീമോഗ്ലോബിൻ {hb}", "weight": "ഭാരം {weight} കിലോ", "next": "ഫോളോ-അപ്പ് {next}"},
   ui: {
+    call108: "ഉടനടി 108-ലേക്ക് വിളിക്കുക",
+    callAnm: "ANM-നെ വിളിക്കുക",
+    anmNumber: "ANM കോൺടാക്റ്റ് നമ്പർ",
+    returnToVisit: "ഈ സന്ദർശനം പരിശോധിക്കുന്നത് തുടരുക",
     swellingBp: "രക്തസമ്മർദ്ദം വർദ്ധിച്ചതിനൊപ്പം നീർവീക്കം",
     lowBirthWeight: "നവജാതശിശുവിന്റെ ഭാരം 2.5 കിലോയിൽ താഴെ",
     babyHeat: "നവജാതശിശുവിന്റെ ശരീരതാപനില പരിധിക്ക് പുറത്ത്",

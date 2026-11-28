@@ -126,6 +126,10 @@ export default {
   commands: {"yes": "ಹೌದು|haudu|ಹೌದು|ಸರಿ", "no": "ಇಲ್ಲ|illa", "repeat": "ಮತ್ತೆ ಹೇಳಿ|matte heli", "stop": "ನಿಲ್ಲಿಸಿ|nillisi", "back": "ಹಿಂದಕ್ಕೆ|hindakke", "next": "ಮುಂದಕ್ಕೆ|mundakke", "help": "ಸಹಾಯ|sahaaya", "skip": "ಬಿಟ್ಟುಬಿಡಿ|bittubidi"},
   readback: {"age": "ವಯಸ್ಸು {age}", "month": "ತಿಂಗಳು {month}", "bp": "ಬಿಪಿ {systolic} / {diastolic}", "hb": "ಹಿಮೋಗ್ಲೋಬಿನ್ {hb}", "weight": "ತೂಕ {weight} ಕೆಜಿ", "next": "ಫಾಲೋ-ಅಪ್ {next}"},
   ui: {
+    call108: "ತಕ್ಷಣ 108 ಗೆ ಕರೆ ಮಾಡಿ",
+    callAnm: "ANM ಗೆ ಕರೆ ಮಾಡಿ",
+    anmNumber: "ANM ಸಂಪರ್ಕ ಸಂಖ್ಯೆ",
+    returnToVisit: "ಈ ಭೇಟಿಯ ಪರಿಶೀಲನೆಯನ್ನು ಮುಂದುವರಿಸಿ",
     swellingBp: "ಊತ ಮತ್ತು ಅಧಿಕ ರಕ್ತದೊತ್ತಡ",
     lowBirthWeight: "ನವಜಾತ ಶಿಶುವಿನ ತೂಕ 2.5 ಕೆಜಿಗಿಂತ ಕಡಿಮೆ",
     babyHeat: "ನವಜಾತ ಶಿಶುವಿನ ತಾಪಮಾನವು ನಿಗದಿತ ವ್ಯಾಪ್ತಿಯ ಹೊರಗಿದೆ",

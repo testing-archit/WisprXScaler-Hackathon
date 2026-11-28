@@ -126,6 +126,10 @@ export default {
   commands: {"yes": "हय|hoy", "no": "नङा|nonga", "repeat": "फिन बुं|phin bung", "stop": "थाद'|thado", "back": "उनथिं|unthing", "next": "उननि|unni", "help": "मदद|modod", "skip": "बाद हो|bad ho"},
   readback: {"age": "बैसो {age}", "month": "दान {month}", "bp": "BP {systolic} / {diastolic}", "hb": "हेम'ग्लबिन {hb}", "weight": "ओजन {weight} किलो", "next": "फलो-आप {next}"},
   ui: {
+    call108: "108 आवगार फौन खालाम",
+    callAnm: "ANM खौ फौन खालाम",
+    anmNumber: "ANM नि फौन नम्बर",
+    returnToVisit: "बे नायबिजिरनायखौ फालिबाय था",
     swellingBp: "फुंफुंथि आरो बांनाय BP",
     lowBirthWeight: "गथ'नि ओजन 2.5 kg नि खम",
     babyHeat: "गथ'नि बिदामनि दुंथिया थि सिमानि बायजोआव",

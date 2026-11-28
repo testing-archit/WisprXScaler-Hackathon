@@ -126,6 +126,10 @@ export default {
   commands: {"yes": "అవును|avunu|అవును", "no": "కాదు|kaadu", "repeat": "మళ్ళీ చెప్పండి|malli cheppandi", "stop": "ఆపండి|aapandi", "back": "వెనక్కి|venakki", "next": "తర్వాత|taruvatha", "help": "సహాయం|sahayam", "skip": "వదిలేయండి|vadileyandi"},
   readback: {"age": "వయస్సు {age}", "month": "నెల {month}", "bp": "BP {systolic}/{diastolic}", "hb": "హిమోగ్లోబిన్ {hb}", "weight": "బరువు {weight} కిలోలు", "next": "ఫాలో-అప్ {next}"},
   ui: {
+    call108: "వెంటనే 108కి కాల్ చేయండి",
+    callAnm: "ANMకి కాల్ చేయండి",
+    anmNumber: "ANM సంప్రదింపు సంఖ్య",
+    returnToVisit: "ఈ సందర్శనను తనిఖీ చేయడం కొనసాగించండి",
     swellingBp: "వాపు మరియు పెరిగిన రక్తపోటు",
     lowBirthWeight: "నవజాత శిశువు బరువు 2.5 కిలోల కంటే తక్కువ",
     babyHeat: "నవజాత శిశువు ఉష్ణోగ్రత సాధారణ పరిధిలో లేదు",

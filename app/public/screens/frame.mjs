@@ -90,6 +90,7 @@ function render() {
 }
 function sheet(title, body, name) {
   state.stage = name;
+  $('sheet').classList.toggle('emergency', name==='emergency');
   $('sheetBody').innerHTML =
     '<div class="sheethead"><h2 id="sheetTitle">' +
     title +

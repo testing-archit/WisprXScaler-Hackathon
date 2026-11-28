@@ -126,6 +126,10 @@ export default {
   commands: {"yes": "हो|ho|चालेल|chalel|hō", "no": "नाही|nahi|नको|nako", "repeat": "पुन्हा सांगा|punha sanga|परत सांगा|parat sanga", "stop": "थांबा|thamba|बंद करा|band kara", "back": "मागे जा|mage ja", "next": "पुढे जा|pudhe ja", "help": "मदत करा|madat kara", "skip": "सोडून द्या|sodun dya"},
   readback: {"age": "वय {age}", "month": "महिना {month}", "bp": "BP {systolic} वर {diastolic}", "hb": "हिमोग्लोबिन {hb}", "weight": "वजन {weight} किलो", "next": "फॉलो-अप {next}"},
   ui: {
+    call108: "त्वरीत १०८ ला कॉल करा",
+    callAnm: "एएनएम (ANM) ला कॉल करा",
+    anmNumber: "एएनएम (ANM) संपर्क क्रमांक",
+    returnToVisit: "ही भेट तपासणे सुरू ठेवा",
     swellingBp: "सूज आणि वाढलेला रक्तदाब",
     lowBirthWeight: "नवजात बालकाचे वजन २.५ किलोपेक्षा कमी",
     babyHeat: "नवजात बालकाचे तापमान मर्यादेबाहेर",

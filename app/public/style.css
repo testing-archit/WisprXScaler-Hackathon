@@ -1027,3 +1027,7 @@ dialog::backdrop {
 .hero-actions [data-act="record"]{position:fixed;bottom:82px;left:50%;transform:translateX(-50%);z-index:3;min-width:64vw;min-height:60px;box-shadow:0 3px 16px #30264f44}
 .workspace{padding-bottom:155px}.metrics{margin:0 0 1rem}.hero-actions .read-label{display:none}
 }
+dialog.emergency{inset:0;width:100%;max-width:none;height:100%;max-height:none;margin:0;border:0;border-radius:0;background:#7d1422;color:#fff}
+dialog.emergency #sheetBody{max-width:42rem;margin:auto;padding:clamp(1rem,5vw,4rem)}
+.emergency .emergency-call{background:white;color:#7d1422;font-weight:700;display:block;padding:1.5rem;text-align:center;font-size:1.5rem;margin:2rem 0}
+.emergency input{color:#2b1820}.emergency .read-label{color:inherit}
