@@ -126,6 +126,13 @@ export default {
   commands: {"yes": "हो|ho", "no": "नाही|nahi", "repeat": "परत सांगा|parat sanga", "stop": "थांबा|thamba", "back": "मागे|mage", "next": "पुढे|pudhe", "help": "मदत|madat", "skip": "सोडून द्या|sodun dya"},
   readback: {"age": "पिराय {age}", "month": "म्हयनो {month}", "bp": "BP {systolic}/{diastolic}", "hb": "हिमोग्लोबिन {hb}", "weight": "वजन {weight} किलो", "next": "फॉलो-अप {next}"},
   ui: {
+    demoTour: "डेमो टूर",
+    demoIntro: "एका काल्पनिक घरांतल्या भेटीचो प्रयोग करात. फिल्डां आयकात, बीपी (BP) दुरुस्त करात, उपरांत खात्री करून सुपरवायझर रिव्ह्यू उगडात.",
+    tourCorrection: "बीपी (BP) १४२/९२ करपाक दुरुस्त करात, उपरांत भेट निश्चित करात.",
+    demoFinish: "सुपरवायझर रिव्ह्यूमध्ये फ्लॅग केल्ली भेट उगडात.",
+    selectWorker: "एक डेमो आशा (ASHA) वेंचून काडात",
+    sampleTranscript: "नमुन्याची ट्रान्सक्रिप्ट",
+    continueTour: "डेमो भेट सुरू करात",
     allVillages: "सगळीं गांवां",
     allWorkers: "सगळ्यो आशा (ASHA) कार्यकर्त्या",
     allStatuses: "सगळीं रेफरल स्थिती",

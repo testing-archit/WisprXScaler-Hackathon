@@ -126,6 +126,13 @@ export default {
   commands: {"yes": "yes|correct|confirm|confirm visit|save|save visit", "no": "no|incorrect", "repeat": "repeat|say again|read back", "stop": "stop|pause", "back": "back|go back", "next": "next|continue", "help": "help|guide", "skip": "skip|leave blank"},
   readback: {"age": "Age {age}", "month": "Month {month}", "bp": "BP {systolic} over {diastolic}", "hb": "Haemoglobin {hb}", "weight": "Weight {weight} kilos", "next": "Follow-up {next}"},
   ui: {
+    demoTour: "Demo tour",
+    demoIntro: "Try a fictional home visit. Listen to the fields, correct the BP, then confirm and open supervisor review.",
+    tourCorrection: "Correct the BP to 142 over 92, then confirm the visit.",
+    demoFinish: "Open the flagged visit in supervisor review.",
+    selectWorker: "Choose a demo ASHA",
+    sampleTranscript: "Sample transcript",
+    continueTour: "Start demo visit",
     allVillages: "All villages",
     allWorkers: "All ASHA workers",
     allStatuses: "All referral statuses",

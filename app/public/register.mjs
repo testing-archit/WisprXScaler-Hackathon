@@ -1,6 +1,7 @@
 import {findFlags} from './rules.config.mjs';
 import {validateExtra} from './visit-types.mjs';
-export const workers = ['Sunita Kumari', 'Meena Devi', 'Aarti Singh'];
+import {demoWorkers,practiceHouseholds} from './demo-data.mjs';
+export const workers=demoWorkers.map(w=>w.name);
 const entries = [
   ['Rekha Devi', 'रेखा देवी', 'Rampur', 0],
   ['Anita Kumari', 'अनीता कुमारी', 'Rampur', 0],
@@ -18,13 +19,14 @@ const entries = [
   ['Maya Devi', 'माया देवी', 'Madhopur', 2],
   ['Seema Kumari', 'सीमा कुमारी', 'Madhopur', 2],
 ];
-export const households = entries.map(([name, hi, village, worker], index) => ({
+const previousHomes = entries.map(([name, hi, village, worker], index) => ({
   id: 'home-' + (index + 1),
   name,
   hi,
   village,
   worker: workers[worker],
 }));
+export const households=[...practiceHouseholds,...previousHomes.filter(old=>!practiceHouseholds.some(p=>p.id===old.id)).map(p=>({...p,legacy:true}))];
 const seedCount=households.length;
 export function loadHouseholds(additions){
   households.splice(seedCount,households.length-seedCount,...additions);
@@ -113,7 +115,7 @@ export function offsetDate(days, base = new Date()) {
   return dateKey(d);
 }
 export function seedVisits(base = new Date()) {
-  return households.map((p, i) => {
+  return practiceHouseholds.map((p, i) => {
     const date = new Date(base);
     date.setDate(date.getDate() - (i < 3 ? 0 : (i % 5) + 1));
     date.setHours(9, 45 - i * 12, 0, 0);
@@ -122,13 +124,14 @@ export function seedVisits(base = new Date()) {
       id: 'seed-' + p.id,
       person: p.id,
       at: date.toISOString(),
-      month: 3 + (i % 6),
+      type:i%6===5?'pnc':'anc',extra:i%6===5?{babyWeight:3.2,babyTemperature:36.6}:{},
+      month: i%6===5?null:3+(i%6),
       systolic: i === 1 ? 148 : 112 + (i % 4) * 4,
       diastolic: i === 1 ? 94 : 72 + (i % 3) * 2,
       weight: null,
-      hb: i === 8 ? 6.8 : null,
+      hb: i === 8 ? 6.8 : i===20 ? 9.4 : null,
       iron: i % 3 !== 0,
-      symptoms: i === 1 ? ['swelling'] : [],
+      symptoms: [],
       next: offsetDate(i % 3, base),
       reviewed: false,
     };

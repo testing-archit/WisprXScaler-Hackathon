@@ -15,7 +15,7 @@ import {
   translateTranscript,
   suggest,
 } from './providers.mjs';
-import { households, fields, seedVisits, validate, reasons } from './public/register.mjs';
+import { workers, households, fields, seedVisits, validate, reasons } from './public/register.mjs';
 
 const offlineUrl = process.env.OFFLINE_SPEECH_URL || 'http://offline-speech:3100';
 async function offlineAvailable() {
@@ -266,6 +266,7 @@ const server = http.createServer(async (req, res) => {
           throw fail(422, 'A confirmed and dated visit is required.');
         const visit = Object.fromEntries(fields.map((k) => [k, data[k] ?? null]));
         if(data.type!=null){visit.type=data.type;visit.extra=data.extra;}
+        if(workers.includes(data.worker))visit.worker=data.worker;
         const issue = validate(visit,[...households,...householdRows(space)]);
         if (issue) throw fail(422, 'Check the visit field: ' + issue);
         visit.id = data.id;

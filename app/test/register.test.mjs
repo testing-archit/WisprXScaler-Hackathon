@@ -87,11 +87,11 @@ test('incomplete BP, impossible date, unsafe numeric values and empty visits req
   assert.equal(validate({ ...base, person: 'unregistered' }), 'person');
   assert.equal(validate({ person: 'home-1', symptoms: [] }), 'empty');
 });
-test('seed has three workers, fifteen complete homes, two review entries and no future visit', () => {
+test('seed has five workers, thirty complete homes, three review entries and no future visit', () => {
   const start = new Date('2026-11-28T00:00:15Z');
   const visits = seedVisits(start);
-  assert.equal(visits.length, 15);
-  assert.equal(visits.filter((v) => reasons(v).length).length, 2);
+  assert.equal(visits.length, 30);
+  assert.equal(visits.filter((v) => reasons(v).length).length, 3);
   assert.ok(visits.every((v) => !validate(v) && new Date(v.at) <= start));
   const next = { ...visits[0], id: 'new', at: new Date(+start + 1000).toISOString() };
   assert.equal(latestByPerson([...visits, next])[0].id, 'new');

@@ -126,6 +126,13 @@ export default {
   commands: {"yes": "അതെ|athe|ശരി|shari", "no": "അല്ല|alla|ഇല്ല|illa", "repeat": "ഒന്നുകൂടി പറയൂ|onnukoodi parayoo", "stop": "നിർത്തൂ|nirthoo", "back": "പുറകോട്ട്|purakottu", "next": "അടുത്തത്|aduthathu", "help": "സഹായം|sahaayam", "skip": "ഒഴിവാക്കുക|ozhivaakkuka"},
   readback: {"age": "പ്രായം {age}", "month": "മാസം {month}", "bp": "ബിപി {systolic} / {diastolic}", "hb": "ഹീമോഗ്ലോബിൻ {hb}", "weight": "ഭാരം {weight} കിലോ", "next": "ഫോളോ-അപ്പ് {next}"},
   ui: {
+    demoTour: "ഡെമോ ടൂർ",
+    demoIntro: "ഒരു സാങ്കൽപ്പിക ഗൃഹസന്ദർശനം പരീക്ഷിക്കുക. ഫീൽഡുകൾ ശ്രദ്ധിക്കുക, ബിപി (BP) തിരുത്തുക, തുടർന്ന് സ്ഥിരീകരിച്ച് സൂപ്പർവൈസർ അവലോകനം തുറക്കുക.",
+    tourCorrection: "ബിപി (BP) 142-ൽ നിന്ന് 92-ലേക്ക് തിരുത്തുക, തുടർന്ന് സന്ദർശനം സ്ഥിരീകരിക്കുക.",
+    demoFinish: "സൂപ്പർവൈസർ അവലോകനത്തിൽ ഫ്ലാഗ് ചെയ്ത സന്ദർശനം തുറക്കുക.",
+    selectWorker: "ഒരു ഡെമോ ആശയെ (ASHA) തിരഞ്ഞെടുക്കുക",
+    sampleTranscript: "സാമ്പിൾ ട്രാൻസ്ക്രിപ്റ്റ്",
+    continueTour: "ഡെമോ സന്ദർശനം ആരംഭിക്കുക",
     allVillages: "എല്ലാ ഗ്രാമങ്ങളും",
     allWorkers: "എല്ലാ ആശാ വർക്കർമാരും",
     allStatuses: "എല്ലാ റഫറൽ സ്റ്റാറ്റസുകളും",

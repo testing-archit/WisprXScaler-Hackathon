@@ -58,7 +58,7 @@ function render() {
     '</nav><div class="sidefoot">' +
     action('help', ui('voiceGuide'), 'help', 'help') +
     '<div class="profile"><span class="avatar a1">SK</span><div><b>' +
-    ui('sunitaKumari') +
+    escape(state.worker) +
     '</b><small>' +
     ui('demoAshaWorker') +
     '</small></div></div></div>';

@@ -5,7 +5,7 @@ import { render } from './screens/frame.mjs';
 import { chooseLanguage } from './screens/language.mjs';
 import { icon } from './icons.mjs';
 
-const state = {};
+const state = {worker:localStorage.getItem('saathi-worker')||'Sunita Kumari'};
 const $ = (id) => document.getElementById(id);
 const escape = (s) =>
   String(s ?? '').replace(
@@ -30,7 +30,7 @@ state.language =
   (choices.has(deviceLanguage) && deviceLanguage !== 'en' ? deviceLanguage : 'hi');
 state.dictation = state.language;
 const ui = (key, values) => translated(state.language, key, values);
-const label = (p) => (languagePack(state.language).script === 'Devanagari' ? p.hi : p.name);
+const label = (p) => (state.language==='en'?p.name:(p.native||p.hi||p.name));
 const locale = () => languagePack(state.language).browserCode;
 function setLanguage(code) {
   state.language = code;

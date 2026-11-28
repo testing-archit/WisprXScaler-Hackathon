@@ -126,6 +126,13 @@ export default {
   commands: {"yes": "हां|haan|जी हां|ji haan", "no": "नहीं|nahi|ना|na", "repeat": "फिर दस्सो|phir dasso|दोबारा दस्सो|dobara dasso", "stop": "रुको|ruko|बंद करो|band karo", "back": "पिच्छे|pichhe|वापस|wapas", "next": "अगला|agla|अगे|agge", "help": "मदद|madad", "skip": "छड्डो|shaddo|अगें चलो|agge chalo"},
   readback: {"age": "उम्र {age}", "month": "महीना {month}", "bp": "BP {systolic} बटा {diastolic}", "hb": "हीमोग्लोबिन {hb}", "weight": "वजन {weight} किलो", "next": "फॉलो-अप {next}"},
   ui: {
+    demoTour: "डेमो टूर",
+    demoIntro: "इक काल्पनिक घरेलू दौरे दी कोशिश करो। फील्डें गी सुनो, बीपी (BP) ठीक करो, फिर पुष्टि करो ते सुपरवाइजर समीक्षा खोलो।",
+    tourCorrection: "बीपी (BP) गी 142 बटा 92 करो, फिर दौरे दी पुष्टि करो।",
+    demoFinish: "सुपरवाइजर समीक्षा च फ्लैग कीते गए दौरे गी खोलो।",
+    selectWorker: "इक डेमो आशा (ASHA) चुनो",
+    sampleTranscript: "नमूना ट्रांसक्रिप्ट",
+    continueTour: "डेमो दौरा शुरू करो",
     allVillages: "सारे पिंड",
     allWorkers: "सारे आशा वर्कर",
     allStatuses: "सारे रेफरल स्टेटस",

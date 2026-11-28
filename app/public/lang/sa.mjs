@@ -126,6 +126,13 @@ export default {
   commands: {"yes": "आम्|aam|सत्यम्|satyam", "no": "न|na|नास्ति|nasti", "repeat": "पुनर्वदतु|punarvadatu", "stop": "तिष्ठतु|tishthatu", "back": "पृष्ठतः|prishthatah", "next": "अग्रिमम्|agrimam", "help": "साहाय्यम्|sahayyam", "skip": "परित्यजतु|parityajatu"},
   readback: {"age": "वय {age}", "month": "महिना {month}", "bp": "बीपी {systolic}/{diastolic}", "hb": "हिमोग्लोबिन {hb}", "weight": "वजन {weight} किलो", "next": "फॉलो-अप {next}"},
   ui: {
+    demoTour: "प्रदर्शन-भ्रमणम्",
+    demoIntro: "एकं कल्पितं गृहभ्रमणं प्रयतस्व। क्षेत्राणि शृणु, रक्तचापम् (BP) परिशोधय, ततः पुष्टिं कृत्वा पर्यवेक्षक-समीक्षां उद्घाटय।",
+    tourCorrection: "रक्तचापम् (BP) १४२/९२ इति परिशोधय, ततः भ्रमणस्य पुष्टिं कुरु।",
+    demoFinish: "पर्यवेक्षक-समीक्षायां चिह्नितं भ्रमणम् उद्घाटय।",
+    selectWorker: "एकं प्रदर्शन-आशा (ASHA) कार्यकर्तां चिनु",
+    sampleTranscript: "नमूना-प्रतिलिपिः",
+    continueTour: "प्रदर्शन-भ्रमणम् आरभस्व",
     allVillages: "सर्वे ग्रामाः",
     allWorkers: "सर्वे आशा-कार्यकर्तारः",
     allStatuses: "सर्वे प्रेषण-स्थितयः",

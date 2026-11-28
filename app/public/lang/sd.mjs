@@ -126,6 +126,13 @@ export default {
   commands: {"yes": "ها|haan|جي ها|ji haan", "no": "نه|na|ڪونهي|konhi", "repeat": "ٻيهر ٻڌايو|beher badhayo", "stop": "روڪيو|rokyo", "back": "پويان|poyan", "next": "اڳتي|agti", "help": "مدد گهرجي|madad gharji", "skip": "ڇڏيو|chadyo"},
   readback: {"age": "عمر {age}", "month": "مهينو {month}", "bp": "بي پي {systolic} مٿي {diastolic}", "hb": "هيموگلوبن {hb}", "weight": "وزن {weight} ڪلو", "next": "فالو اپ {next}"},
   ui: {
+    demoTour: "ڊيمو ٽور",
+    demoIntro: "هڪ فرضي گهر جي دوري جي ڪوشش ڪريو. فيلڊز کي ٻڌو، بلڊ پريشر (BP) کي درست ڪريو، پوءِ تصديق ڪريو ۽ سپروائيزر جو جائزو کوليو.",
+    tourCorrection: "بلڊ پريشر (BP) کي 142 مٿي 92 تي درست ڪريو، پوءِ دوري جي تصديق ڪريو.",
+    demoFinish: "سپروائيزر جي جائزي ۾ فليگ ٿيل دورو کوليو.",
+    selectWorker: "هڪ ڊيمو ASHA چونڊيو",
+    sampleTranscript: "نموني جي ٽرانسڪرپٽ",
+    continueTour: "ڊيمو دورو شروع ڪريو",
     allVillages: "سڀ ڳوٺ",
     allWorkers: "سڀ ASHA ورڪر",
     allStatuses: "سڀ ريفرل اسٽيٽس",

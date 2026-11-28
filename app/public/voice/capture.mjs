@@ -1,3 +1,4 @@
+import {sampleVisit} from '../demo-data.mjs';
 import {browserOriginal} from './original.mjs';
 import { recognize, recognitionConstructor } from './browser.mjs';
 import { sheet, endMedia, render } from '../screens/frame.mjs';
@@ -232,29 +233,14 @@ async function playSample() {
   const token = state.session;
   state.voiceMode = false;
   busy(ui('sampleHomeVisit'), ui('playingTheFictionalVisitBeforeTranscription'));
-  if (
-    (!state.providers.sarvam && !state.providers.offline) ||
-    !['hi', 'en'].includes(state.dictation)
-  ) {
-    state.lastEngine = '';
-    processWords('Rekha Devi, ' + languagePack(state.dictation).ui.sampleText);
-    return;
-  }
-  const url = '/example-' + state.dictation + '.wav';
-  try {
-    const response = await fetch(url);
-    if (!response.ok) throw Error();
-    const blob = await response.blob();
-    if (token !== state.session) return;
-    state.exampleAudio = new Audio(url);
-    state.exampleAudio.onended = () => {
-      if (token === state.session) handleAudio(blob, false, token);
-    };
-    await state.exampleAudio.play();
-  } catch {
-    if (token === state.session) recover(ui('theSampleCouldNotPlayTryAMicrophoneOr'), false);
-  }
+  const pack=languagePack(state.dictation),text=sampleVisit(pack);
+  const useSample=()=>{if(token!==state.session)return;state.lastEngine='';processWords(text,false,true);};
+  if(!pack.sarvamVoice){useSample();return;}
+  state.exampleAudio=new Audio('/samples/'+pack.code+'.wav');
+  state.exampleAudio.onended=useSample;state.exampleAudio.onerror=useSample;
+  try{await state.exampleAudio.play();}catch{useSample();}
 }
+
 async function resumeClip(id) {
   const clip = await get(idkey('audio', id));
   if (!clip) return;

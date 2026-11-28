@@ -126,6 +126,13 @@ export default {
   commands: {"yes": "ହଁ|han|ଠିକ୍ ଅଛି|thik achi", "no": "ନାହିଁ|nahi|ନା|na", "repeat": "ପୁଣି କୁହନ୍ତୁ|puni kuhantu|ଆଉ ଥରେ କୁହନ୍ତୁ|au thare kuhantu", "stop": "ବନ୍ଦ କରନ୍ତୁ|banda karantu|ରହିଯାଆନ୍ତୁ|rahijaantu", "back": "ପଛକୁ ଯାଆନ୍ତୁ|pachhaku jaantu|ଫେରିଯାଆନ୍ତୁ|pherijaantu", "next": "ପରବର୍ତ୍ତୀ|parabarti|ଆଗକୁ ଯାଆନ୍ତୁ|aagaku jaantu", "help": "ସାହାଯ୍ୟ କରନ୍ତୁ|sahajya karantu|ମତେ ସାହାଯ୍ୟ ଦରକାର|mate sahajya darakara", "skip": "ଛାଡ଼ି ଦିଅନ୍ତୁ|chhadi diantu|ଏହାକୁ ଏଡ଼ାଇ ଯାଆନ୍ତୁ|ehaku edai jaantu"},
   readback: {"age": "ବୟସ {age}", "month": "ମାସ {month}", "bp": "BP {systolic} ରୁ {diastolic}", "hb": "ହିମୋଗ୍ଲୋବିନ୍ {hb}", "weight": "ଓଜନ {weight} କିଲୋ", "next": "ଫଲୋ-ଅପ୍ {next}"},
   ui: {
+    demoTour: "ଡେମୋ ଟୁର୍",
+    demoIntro: "ଏକ କାଳ୍ପନିକ ଘରୋଇ ପରିଦର୍ଶନ କରି ଦେଖନ୍ତୁ। ଫିଲ୍ଡଗୁଡ଼ିକୁ ଶୁଣନ୍ତୁ, BP ସଂଶୋଧନ କରନ୍ତୁ, ତା’ପରେ ନିଶ୍ଚିତ କରି ସୁପରଭାଇଜର ରିଭ୍ୟୁ ଖୋଲନ୍ତୁ।",
+    tourCorrection: "BP କୁ 142 ରୁ 92 କୁ ସଂଶୋଧନ କରନ୍ତୁ, ତା’ପରେ ପରିଦର୍ଶନକୁ ନିଶ୍ଚିତ କରନ୍ତୁ।",
+    demoFinish: "ସୁପରଭାଇଜର ରିଭ୍ୟୁରେ ଫ୍ଲାଗ୍ ହୋଇଥିବା ପରିଦର୍ଶନକୁ ଖୋଲନ୍ତୁ।",
+    selectWorker: "ଏକ ଡେମୋ ASHA ବାଛନ୍ତୁ",
+    sampleTranscript: "ନମୁନା ଟ୍ରାନ୍ସକ୍ରିପ୍ଟ",
+    continueTour: "ଡେମୋ ପରିଦର୍ଶନ ଆରମ୍ଭ କରନ୍ତୁ",
     allVillages: "ସମସ୍ତ ଗ୍ରାମ",
     allWorkers: "ସମସ୍ତ ଆଶା କର୍ମୀ",
     allStatuses: "ସମସ୍ତ ରେଫରାଲ୍ ସ୍ଥିତି",

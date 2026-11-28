@@ -126,6 +126,13 @@ export default {
   commands: {"yes": "అవును|avunu|అవును", "no": "కాదు|kaadu", "repeat": "మళ్ళీ చెప్పండి|malli cheppandi", "stop": "ఆపండి|aapandi", "back": "వెనక్కి|venakki", "next": "తర్వాత|taruvatha", "help": "సహాయం|sahayam", "skip": "వదిలేయండి|vadileyandi"},
   readback: {"age": "వయస్సు {age}", "month": "నెల {month}", "bp": "BP {systolic}/{diastolic}", "hb": "హిమోగ్లోబిన్ {hb}", "weight": "బరువు {weight} కిలోలు", "next": "ఫాలో-అప్ {next}"},
   ui: {
+    demoTour: "డెమో టూర్",
+    demoIntro: "ఒక కల్పిత ఇంటి సందర్శనను ప్రయత్నించండి. ఫీల్డ్‌లను వినండి, BPని సరిచేయండి, ఆపై నిర్ధారించి సూపర్‌వైజర్ సమీక్షను తెరవండి.",
+    tourCorrection: "BPని 142/92కి సరిచేసి, ఆపై సందర్శనను నిర్ధారించండి.",
+    demoFinish: "సూపర్‌వైజర్ సమీక్షలో ఫ్లాగ్ చేయబడిన సందర్శనను తెరవండి.",
+    selectWorker: "డెమో ASHAని ఎంచుకోండి",
+    sampleTranscript: "నమూనా ట్రాన్స్‌క్రిప్ట్",
+    continueTour: "డెమో సందర్శనను ప్రారంభించండి",
     allVillages: "అన్ని గ్రామాలు",
     allWorkers: "అన్ని ఆశా (ASHA) కార్యకర్తలు",
     allStatuses: "అన్ని రిఫరల్ స్థితిగతులు",

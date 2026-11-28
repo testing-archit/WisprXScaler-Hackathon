@@ -51,7 +51,7 @@ test('isolated registers, idempotent sync, acknowledgement and durable restart',
     };
     assert.equal((await request('visits', 'POST', { ...visit, confirmed: false })).status, 422);
     assert.equal((await request('visits', 'POST', { ...visit, systolic: 80 })).status, 422);
-    assert.equal((await (await request('visits')).json()).length, 15);
+    assert.equal((await (await request('visits')).json()).length, 30);
     assert.deepEqual(
       await Promise.all([1, 2].map(async () => (await request('visits', 'POST', visit)).status)),
       [200, 200],
@@ -62,9 +62,9 @@ test('isolated registers, idempotent sync, acknowledgement and durable restart',
     await stop();
     await start();
     const entries = await (await request('visits')).json();
-    assert.equal(entries.length, 16);
+    assert.equal(entries.length, 31);
     assert.equal(entries.find((v) => v.id === visit.id).reviewed, true);
-    assert.equal((await (await request('visits', 'GET', undefined, other)).json()).length, 15);
+    assert.equal((await (await request('visits', 'GET', undefined, other)).json()).length, 30);
   } finally {
     await stop();
     await rm(data, { recursive: true, force: true });

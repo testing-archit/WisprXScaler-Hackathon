@@ -1,3 +1,5 @@
+import {demoWorkers,sampleVisit} from './demo-data.mjs';
+import {languagePack} from './i18n/catalog.mjs';
 import {earnings} from './screens/earnings.mjs';
 import {referral} from './screens/referral.mjs';
 import {emergencyCard} from './screens/emergency.mjs';
@@ -52,6 +54,8 @@ document.addEventListener('click', async (e) => {
       case 'language':
         openLanguagePicker();
         break;
+      case 'demoTour':sheet(ui('demoTour'),'<p>'+ui('demoIntro')+'</p>'+action('tourStart',ui('continueTour'),'mic','primary'),'tour');break;
+      case 'tourStart':state.touring=true;state.voiceMode=false;await processWords(sampleVisit(languagePack(state.language)),false,true);break;
       case 'earnings':earnings();break;
       case 'registerWoman':registration();break;
       case 'record':
@@ -267,6 +271,7 @@ document.addEventListener('input', (e) => {
 document.addEventListener('change', (e) => {
   const value = e.target.value;
   switch (e.target.id) {
+    case 'demoWorker':state.worker=value;localStorage.setItem('saathi-worker',value);break;
     case 'visitType':gather();review();return;
     case 'engine':
     case 'voiceLang':

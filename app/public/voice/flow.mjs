@@ -235,7 +235,7 @@ async function saveVisit() {
     const msg = pending
       ? ui('visitConfirmedOnDeviceItWillSyncWhenConnected')
       : ui('visitConfirmedAndSynced');
-    toast(msg);
+    if(state.touring){state.touring=false;navigateTo('supervisor');toast(ui('demoFinish'));}else toast(msg);
     speak(msg, state.language);
   } catch {
     state.message = ui('deviceStorageCouldNotSaveThisVisitKeepIt');

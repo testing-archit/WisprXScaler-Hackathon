@@ -126,6 +126,13 @@ export default {
   commands: {"yes": "হয়|hoy|পাৰো|paro", "no": "নহয়|nohoy|নাই|nai", "repeat": "আকৌ কোৱা|akou kowa|পুনৰ কোৱা|punor kowa", "stop": "ৰখা|rokha|বন্ধ কৰা|bondho kora", "back": "পিছলৈ যোৱা|picholoi jowa", "next": "পৰৱৰ্তী|poroborti", "help": "সহায় লাগে|sohay lage", "skip": "বাদ দিয়া|bad diya"},
   readback: {"age": "বয়স {age}", "month": "মাহ {month}", "bp": "BP {systolic} ওপৰত {diastolic}", "hb": "হিম'গ্লবিন {hb}", "weight": "ওজন {weight} কিলো", "next": "ফলো-আপ {next}"},
   ui: {
+    demoTour: "ডেমো ট্যুৰ",
+    demoIntro: "এটা কাল্পনিক ঘৰুৱা পৰিদৰ্শনৰ চেষ্টা কৰক। ফিল্ডবোৰ শুনক, BP শুধৰাওক, তাৰপাছত নিশ্চিত কৰি চুপাৰভাইজাৰ ৰিভিউ খোলক।",
+    tourCorrection: "BP-টো ১৪২/৯২ লৈ শুধৰাওক, তাৰপাছত পৰিদৰ্শনটো নিশ্চিত কৰক।",
+    demoFinish: "চুপাৰভাইজাৰ ৰিভিউত ফ্লেগ কৰা পৰিদৰ্শনটো খোলক।",
+    selectWorker: "এটা ডেমো ASHA বাছনি কৰক",
+    sampleTranscript: "নমুনা ট্ৰান্সক্ৰিপ্ট",
+    continueTour: "ডেমো পৰিদৰ্শন আৰম্ভ কৰক",
     allVillages: "সকলো গাঁও",
     allWorkers: "সকলো আশা কৰ্মী",
     allStatuses: "সকলো ৰেফাৰেলৰ স্থিতি",

@@ -18,7 +18,7 @@ function setup(sample = false) {
     sample ? ui('tryARecordedVisit') : ui('recordAHomeVisit'),
     '<p class="sub">' +
       (sample
-        ? ui('aFictionalWorkerSAudioGoesThroughTheSame')
+        ? ui('sampleTranscript')
         : ui('speakARegisteredNamePregnancyMonthBpAndAny')) +
       '</p><p class="notice">' +
       ui('practiceHousehold') +
@@ -77,7 +77,7 @@ function typed(correction = false) {
 }
 function newDraft() {
   return {
-    id: crypto.randomUUID(),
+    id: crypto.randomUUID(),worker:state.worker,
     at: new Date().toISOString(),
     person: '',
     month: null,
@@ -149,6 +149,7 @@ function review(autoplay = false) {
     .join('');
   sheet(
     ui('checkTheVisit'),
+    (state.touring?'<p class="notice">'+ui('tourCorrection')+'</p>':'')+
     (state.draft.engine ? '<small>' + escape(state.draft.engine) + '</small>' : '') +
       (state.draft.heard
         ? '<blockquote class="transcript">' + escape(state.draft.heard) + '</blockquote>'
@@ -157,7 +158,7 @@ function review(autoplay = false) {
       ui('registeredHousehold') +
       '<select id="v-person">' +
       option('', ui('chooseAHousehold'), state.draft.person) +
-      households
+      households.filter(p=>!p.legacy||p.id===state.draft.person)
         .map((p) => option(p.id, label(p) + ' · ' + p.village, state.draft.person))
         .join('') +
       '</select></label>' +

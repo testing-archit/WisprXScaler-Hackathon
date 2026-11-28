@@ -126,6 +126,13 @@ export default {
   commands: {"yes": "हुन्छ|hunchha|हजुर|hajur", "no": "हुँदैन|hundaina|छैन|chhaina", "repeat": "फेरि भन्नुहोस्|pheri bhannuhos", "stop": "रोक्नुहोस्|roknuhos", "back": "पछाडि|pachhadi", "next": "अर्को|arko", "help": "मद्दत|maddat", "skip": "छोड्नुहोस्|chhodnuhos"},
   readback: {"age": "उमेर {age}", "month": "महिना {month}", "bp": "BP {systolic}/{diastolic}", "hb": "हेमोग्लोबिन {hb}", "weight": "तौल {weight} किलो", "next": "फलो-अप {next}"},
   ui: {
+    demoTour: "डेमो भ्रमण",
+    demoIntro: "एक काल्पनिक गृह भ्रमण प्रयास गर्नुहोस्। फिल्डहरू सुन्नुहोस्, रक्तचाप (BP) सच्याउनुहोस्, त्यसपछि पुष्टि गर्नुहोस् र सुपरभाइजर समीक्षा खोल्नुहोस्।",
+    tourCorrection: "रक्तचाप (BP) लाई १४२/९२ मा सच्याउनुहोस्, त्यसपछि भ्रमण पुष्टि गर्नुहोस्।",
+    demoFinish: "सुपरभाइजर समीक्षामा फ्ल्याग गरिएको भ्रमण खोल्नुहोस्।",
+    selectWorker: "एक डेमो आशा (ASHA) छान्नुहोस्",
+    sampleTranscript: "नमुना ट्रान्सक्रिप्ट",
+    continueTour: "डेमो भ्रमण सुरु गर्नुहोस्",
     allVillages: "सबै गाउँहरू",
     allWorkers: "सबै आशा (ASHA) कार्यकर्ताहरू",
     allStatuses: "सबै रिफरल स्थितिहरू",

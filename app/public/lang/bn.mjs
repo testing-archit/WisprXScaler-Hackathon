@@ -126,6 +126,13 @@ export default {
   commands: {"yes": "হ্যাঁ|haan", "no": "না|na", "repeat": "আবার বলুন|abar bolun", "stop": "থামুন|thamun", "back": "পিছনে যান|pichone jan", "next": "পরবর্তী|poroborti", "help": "সাহায্য করুন|sahajjo korun", "skip": "বাদ দিন|bad din"},
   readback: {"age": "বয়স {age}", "month": "মাস {month}", "bp": "রক্তচাপ {systolic} বাই {diastolic}", "hb": "হিমোগ্লোবিন {hb}", "weight": "ওজন {weight} কেজি", "next": "ফলো-আপ {next}"},
   ui: {
+    demoTour: "ডেমো ট্যুর",
+    demoIntro: "একটি কাল্পনিক হোম ভিজিট চেষ্টা করুন। ফিল্ডগুলো শুনুন, রক্তচাপ সংশোধন করুন, তারপর নিশ্চিত করুন এবং সুপারভাইজার রিভিউ খুলুন।",
+    tourCorrection: "রক্তচাপ ১৪২ বাই ৯২-এ সংশোধন করুন, তারপর ভিজিটটি নিশ্চিত করুন।",
+    demoFinish: "সুপারভাইজার রিভিউতে ফ্ল্যাগ করা ভিজিটটি খুলুন।",
+    selectWorker: "একটি ডেমো আশা (ASHA) নির্বাচন করুন",
+    sampleTranscript: "নমুনা ট্রান্সক্রিপ্ট",
+    continueTour: "ডেমো ভিজিট শুরু করুন",
     allVillages: "সমস্ত গ্রাম",
     allWorkers: "সমস্ত আশা কর্মী",
     allStatuses: "সমস্ত রেফারেল স্ট্যাটাস",

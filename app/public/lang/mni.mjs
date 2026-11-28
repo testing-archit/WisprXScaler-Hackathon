@@ -126,6 +126,13 @@ export default {
   commands: {"yes": "হৌ|hou|অদুম ওইগনি|adum oigani", "no": "নত্তে|notte|হৌদ্রে|houdre", "repeat": "অমুক হন্না হায়বিউ|amuk hanna hayabiu", "stop": "থাদোকউ|thadokou", "back": "মমাঙদা চৎলু|mamangda chatlu", "next": "মথংদা চৎলু|mathangda chatlu", "help": "মতেং পাউবিউ|mateng paubiu", "skip": "থাদোক্লগা চৎলু|thadoklaga chatlu"},
   readback: {"age": "চহি {age}", "month": "থা {month}", "bp": "BP {systolic} ওভার {diastolic}", "hb": "হিমোগ্লোবিন {hb}", "weight": "ওজন {weight} কিলো", "next": "ফলো-অপ {next}"},
   ui: {
+    demoTour: "দেমো তৌর",
+    demoIntro: "ফিকশ্নেল ওইবা হোম ভিসিট অমা হোৎনৌ। ফিল্দশিং অদু তারু, বি.পি. অদু শেমদোকউ, মথংদা কনফর্ম তৌদুনা সুপরভাইজর রিভ্যু হাংদোকউ।",
+    tourCorrection: "বি.পি. অদু ১৪২ ওভর ৯২ দা শেমদোকউ, মথংদা ভিসিট অদু কনফর্ম তৌউ।",
+    demoFinish: "সুপরভাইজর রিভ্যুদ ফ্লেগ তৌখিবা ভিসিট অদু হাংদোকউ।",
+    selectWorker: "দেমো আশা অমা খনগৎলু",
+    sampleTranscript: "স্যাম্পল ত্রান্সক্রিপ্ট",
+    continueTour: "দেমো ভিসিট হৌদোকউ",
     allVillages: "খুঙ্গু পুম্নমক",
     allWorkers: "ASHA থবক তৌবা পুম্নমক",
     allStatuses: "রেফেরেলগী ফীভম পুম্নমক",

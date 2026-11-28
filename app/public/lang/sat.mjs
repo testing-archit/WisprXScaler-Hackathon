@@ -126,6 +126,13 @@ export default {
   commands: {"yes": "ᱦᱮᱸ|hen", "no": "ᱵᱟᱝ|bang", "repeat": "ᱟᱨᱦᱚᱸ ᱞᱟᱹᱭ ᱢᱮ|arho lay me", "stop": "ᱛᱤᱸᱜᱩᱱ ᱢᱮ|tingun me", "back": "ᱛᱟᱭᱚᱢ ᱨᱩᱣᱟᱹᱲ|tayam ruwar", "next": "ᱫᱚᱥᱟᱨ|dosar", "help": "ᱜᱚᱲᱚ|goro", "skip": "ᱵᱟᱹᱜᱤ ᱢᱮ|bagi me"},
   readback: {"age": "ᱩᱢᱮᱨ {age}", "month": "ᱪᱟᱸᱫᱚ {month}", "bp": "BP {systolic} ᱪᱮᱛᱟᱱ {diastolic}", "hb": "ᱦᱮᱢᱚᱜᱞᱚᱵᱤᱱ {hb}", "weight": "ᱦᱟᱢᱟᱞ {weight} ᱠᱤᱞᱚ", "next": "ᱯᱷᱚᱞᱚ-ᱟᱯ {next}"},
   ui: {
+    demoTour: "ᱰᱮᱢᱚ ᱴᱩᱨ",
+    demoIntro: "ᱢᱤᱫᱴᱟᱹᱝ ᱠᱟᱹᱦᱱᱤ ᱞᱮᱠᱟᱱ ᱚᱲᱟᱜ ᱠᱷᱚᱱ ᱠᱷᱚᱵᱚᱨ ᱦᱟᱛᱟᱣ ᱨᱮᱱᱟᱜ ᱨᱤᱠᱟᱹ ᱧᱮᱞ ᱢᱮ᱾ ᱯᱷᱤᱞᱰ ᱠᱚ ᱟᱸᱡᱚᱢ ᱢᱮ, BP ᱴᱷᱤᱠ ᱢᱮ, ᱚᱱᱟ ᱛᱟᱭᱚᱢ ᱠᱚᱱᱯᱷᱚᱨᱢ ᱠᱟᱛᱮ ᱥᱩᱯᱟᱨᱵᱷᱟᱭᱡᱟᱨ ᱨᱤᱵᱷᱤᱭᱩ ᱡᱷᱤᱡ ᱢᱮ᱾",
+    tourCorrection: "BP ᱑᱔᱒ ᱵᱟᱭ ᱙᱒ ᱛᱮ ᱴᱷᱤᱠ ᱢᱮ, ᱚᱱᱟ ᱛᱟᱭᱚᱢ ᱵᱷᱤᱡᱤᱴ ᱠᱚᱱᱯᱷᱚᱨᱢ ᱢᱮ᱾",
+    demoFinish: "ᱥᱩᱯᱟᱨᱵᱷᱟᱭᱡᱟᱨ ᱨᱤᱵᱷᱤᱭᱩ ᱨᱮ ᱯᱷᱞᱮᱜᱽ ᱟᱠᱟᱱ ᱵᱷᱤᱡᱤᱴ ᱡᱷᱤᱡ ᱢᱮ᱾",
+    selectWorker: "ᱢᱤᱫᱴᱟᱹᱝ ᱰᱮᱢᱚ ASHA ᱵᱟᱪᱷᱟᱣ ᱢᱮ",
+    sampleTranscript: "ᱥᱟᱢᱯᱚᱞ ᱴᱨᱟᱱᱥᱠᱨᱤᱯᱴ",
+    continueTour: "ᱰᱮᱢᱚ ᱵᱷᱤᱡᱤᱴ ᱮᱛᱚᱦᱚᱵ ᱢᱮ",
     allVillages: "ᱡᱚᱛᱚ ᱟᱹᱛᱩ",
     allWorkers: "ᱡᱚᱛᱚ ᱟᱥᱟ (ASHA) ᱠᱟᱹᱢᱤᱭᱟᱹ",
     allStatuses: "ᱡᱚᱛᱚ ᱨᱮᱯᱷᱟᱨᱟᱞ (referral) ᱨᱮᱱᱟᱜ ᱦᱟᱞᱚᱛ",

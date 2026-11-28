@@ -126,6 +126,13 @@ export default {
   commands: {"yes": "ಹೌದು|haudu|ಹೌದು|ಸರಿ", "no": "ಇಲ್ಲ|illa", "repeat": "ಮತ್ತೆ ಹೇಳಿ|matte heli", "stop": "ನಿಲ್ಲಿಸಿ|nillisi", "back": "ಹಿಂದಕ್ಕೆ|hindakke", "next": "ಮುಂದಕ್ಕೆ|mundakke", "help": "ಸಹಾಯ|sahaaya", "skip": "ಬಿಟ್ಟುಬಿಡಿ|bittubidi"},
   readback: {"age": "ವಯಸ್ಸು {age}", "month": "ತಿಂಗಳು {month}", "bp": "ಬಿಪಿ {systolic} / {diastolic}", "hb": "ಹಿಮೋಗ್ಲೋಬಿನ್ {hb}", "weight": "ತೂಕ {weight} ಕೆಜಿ", "next": "ಫಾಲೋ-ಅಪ್ {next}"},
   ui: {
+    demoTour: "ಡೆಮೊ ಪ್ರವಾಸ",
+    demoIntro: "ಕಾಲ್ಪನಿಕ ಮನೆ ಭೇಟಿಯನ್ನು ಪ್ರಯತ್ನಿಸಿ. ಕ್ಷೇತ್ರಗಳನ್ನು ಆಲಿಸಿ, BP ಅನ್ನು ಸರಿಪಡಿಸಿ, ನಂತರ ದೃಢೀಕರಿಸಿ ಮತ್ತು ಮೇಲ್ವಿಚಾರಕರ ವಿಮರ್ಶೆಯನ್ನು ತೆರೆಯಿರಿ.",
+    tourCorrection: "BP ಅನ್ನು 142 ಕ್ಕೆ 92 ಎಂದು ಸರಿಪಡಿಸಿ, ನಂತರ ಭೇಟಿಯನ್ನು ದೃಢೀಕರಿಸಿ.",
+    demoFinish: "ಮೇಲ್ವಿಚಾರಕರ ವಿಮರ್ಶೆಯಲ್ಲಿ ಫ್ಲ್ಯಾಗ್ ಮಾಡಲಾದ ಭೇಟಿಯನ್ನು ತೆರೆಯಿರಿ.",
+    selectWorker: "ಡೆಮೊ ASHA ಅನ್ನು ಆಯ್ಕೆಮಾಡಿ",
+    sampleTranscript: "ಮಾದರಿ ಪ್ರತಿ",
+    continueTour: "ಡೆಮೊ ಭೇಟಿಯನ್ನು ಪ್ರಾರಂಭಿಸಿ",
     allVillages: "ಎಲ್ಲಾ ಗ್ರಾಮಗಳು",
     allWorkers: "ಎಲ್ಲಾ ಆಶಾ ಕಾರ್ಯಕರ್ತೆಯರು",
     allStatuses: "ಎಲ್ಲಾ ರೆಫರಲ್ ಸ್ಥಿತಿಗಳು",

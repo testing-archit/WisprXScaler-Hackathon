@@ -126,6 +126,13 @@ export default {
   commands: {"yes": "جی ہاں|ji haan", "no": "جی نہیں|ji nahi", "repeat": "دہرائیں|dohrayein", "stop": "رکیں|rukein", "back": "واپس|wapas", "next": "اگلا|agla", "help": "مدد|madad", "skip": "چھوڑیں|chhorein"},
   readback: {"age": "عمر {age}", "month": "مہینہ {month}", "bp": "بی پی {systolic} بٹا {diastolic}", "hb": "ہیموگلوبن {hb}", "weight": "وزن {weight} کلو", "next": "فالو اپ {next}"},
   ui: {
+    demoTour: "ڈیمو ٹور",
+    demoIntro: "ایک فرضی ہوم وزٹ آزمائیں۔ فیلڈز کو سنیں، بی پی (BP) کو درست کریں، پھر تصدیق کریں اور سپروائزر کا جائزہ کھولیں۔",
+    tourCorrection: "بی پی (BP) کو 142 بٹا 92 پر درست کریں، پھر وزٹ کی تصدیق کریں۔",
+    demoFinish: "سپروائزر کے جائزے میں فلیگ شدہ وزٹ کھولیں۔",
+    selectWorker: "ایک ڈیمو ASHA کا انتخاب کریں",
+    sampleTranscript: "نمونہ ٹرانسکرپٹ",
+    continueTour: "ڈیمو وزٹ شروع کریں",
     allVillages: "تمام دیہات",
     allWorkers: "تمام آشا ورکرز",
     allStatuses: "تمام ریفرل اسٹیٹس",

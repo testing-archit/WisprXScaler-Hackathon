@@ -126,6 +126,13 @@ export default {
   commands: {"yes": "हँ|han|जी|ji", "no": "नाही|nahi", "repeat": "फेरू कहू|pheru kahu", "stop": "रुकू|ruku", "back": "पाछा|pachha", "next": "आगु|aagu", "help": "मदद|madad", "skip": "छोड़ू|chhodu"},
   readback: {"age": "उम्र {age}", "month": "महिना {month}", "bp": "BP {systolic} बटा {diastolic}", "hb": "हीमोग्लोबिन {hb}", "weight": "वजन {weight} किलो", "next": "फॉलो-अप {next}"},
   ui: {
+    demoTour: "डेमो टूर",
+    demoIntro: "एकटा काल्पनिक गृह भ्रमणक प्रयास करू। फील्ड सभक बात सुनू, बीपी (BP) ठीक करू, फेर पुष्टि कऽ सुपरवाइजर समीक्षा खोलू।",
+    tourCorrection: "बीपी (BP) केँ 142/92 पर ठीक करू, फेर भ्रमणक पुष्टि करू।",
+    demoFinish: "सुपरवाइजर समीक्षा में फ्लैग कएल गेल भ्रमण खोलू।",
+    selectWorker: "एकटा डेमो आशा (ASHA) चुनू",
+    sampleTranscript: "नमूना ट्रांसक्रिप्ट",
+    continueTour: "डेमो भ्रमण शुरू करू",
     allVillages: "सभ गाम",
     allWorkers: "सभ आशा कार्यकर्ता",
     allStatuses: "सभ रेफरल स्थिति",

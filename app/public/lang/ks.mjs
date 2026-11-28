@@ -126,6 +126,13 @@ export default {
   commands: {"yes": "ہو|ho|آہ|aah", "no": "نہ|na|کُنہِ|kuni", "repeat": "دوبارہ ؤنِو|dobara vaniv", "stop": "تھو|thov|روکِو|rokiv", "back": "واپس|vapas", "next": "آگہٕ|aagah", "help": "مدد|madad", "skip": "چھوڑِو|chhoriv"},
   readback: {"age": "عمر {age}", "month": "مہینہٕ {month}", "bp": "BP {systolic} اوور {diastolic}", "hb": "ہیموگلوبن {hb}", "weight": "وزن {weight} کلو", "next": "فالو اپ {next}"},
   ui: {
+    demoTour: "ڈیمو ٹور",
+    demoIntro: "اکھ فرضی گھریلو دورہ آزماو۔ فیلڈز بوزو، بی پی (BP) درست کرو، پتہ کنفرم کٔرِتھ سپروائزر ریویو کھول۔",
+    tourCorrection: "بی پی (BP) 142 پؠٹھ 92 درست کرو، پتہ دورہ کنفرم کرو۔",
+    demoFinish: "سپروائزر ریویو مَنٛز فلیگ شدہ دورہ کھول۔",
+    selectWorker: "اکھ ڈیمو آشا (ASHA) منتخب کرو",
+    sampleTranscript: "نمونہ ٹرانسکرپٹ",
+    continueTour: "ڈیمو دورہ شروٗع کرو",
     allVillages: "سٲری گام",
     allWorkers: "سٲری آشا ورکر",
     allStatuses: "سٲری ریفرل حیثیت",

@@ -126,6 +126,13 @@ export default {
   commands: {"yes": "ਹਾਂ ਜੀ|haan ji", "no": "ਨਹੀਂ|nahi", "repeat": "ਦੁਬਾਰਾ ਦੱਸੋ|dubara dasso", "stop": "ਰੁਕੋ|ruko", "back": "ਪਿੱਛੇ ਜਾਓ|pichhe jao", "next": "ਅੱਗੇ|agge", "help": "ਮਦਦ ਕਰੋ|madad karo", "skip": "ਛੱਡੋ|chaddo"},
   readback: {"age": "ਉਮਰ {age}", "month": "ਮਹੀਨਾ {month}", "bp": "BP {systolic} ਉੱਪਰ {diastolic}", "hb": "ਹੀਮੋਗਲੋਬਿਨ {hb}", "weight": "ਭਾਰ {weight} ਕਿਲੋ", "next": "ਫਾਲੋ-ਅੱਪ {next}"},
   ui: {
+    demoTour: "ਡੈਮੋ ਟੂਰ",
+    demoIntro: "ਇੱਕ ਕਾਲਪਨਿਕ ਘਰੇਲੂ ਮੁਲਾਕਾਤ ਦੀ ਕੋਸ਼ਿਸ਼ ਕਰੋ। ਖੇਤਰਾਂ ਨੂੰ ਸੁਣੋ, BP ਨੂੰ ਸਹੀ ਕਰੋ, ਫਿਰ ਪੁਸ਼ਟੀ ਕਰੋ ਅਤੇ ਸੁਪਰਵਾਈਜ਼ਰ ਸਮੀਖਿਆ ਖੋਲ੍ਹੋ।",
+    tourCorrection: "BP ਨੂੰ 142 ਤੋਂ 92 ਤੱਕ ਸਹੀ ਕਰੋ, ਫਿਰ ਮੁਲਾਕਾਤ ਦੀ ਪੁਸ਼ਟੀ ਕਰੋ।",
+    demoFinish: "ਸੁਪਰਵਾਈਜ਼ਰ ਸਮੀਖਿਆ ਵਿੱਚ ਫਲੈਗ ਕੀਤੀ ਗਈ ਮੁਲਾਕਾਤ ਨੂੰ ਖੋਲ੍ਹੋ।",
+    selectWorker: "ਇੱਕ ਡੈਮੋ ASHA ਚੁਣੋ",
+    sampleTranscript: "ਨਮੂਨਾ ਟ੍ਰਾਂਸਕ੍ਰਿਪਟ",
+    continueTour: "ਡੈਮੋ ਮੁਲਾਕਾਤ ਸ਼ੁਰੂ ਕਰੋ",
     allVillages: "ਸਾਰੇ ਪਿੰਡ",
     allWorkers: "ਸਾਰੇ ਆਸ਼ਾ (ASHA) ਵਰਕਰ",
     allStatuses: "ਸਾਰੇ ਰੈਫਰਲ ਸਟੇਟਸ",

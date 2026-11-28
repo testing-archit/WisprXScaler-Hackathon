@@ -126,6 +126,13 @@ export default {
   commands: {"yes": "હા|ha|જી હા|ji ha", "no": "ના|na|જી ના|ji na", "repeat": "ફરીથી કહો|farithi kaho", "stop": "બંધ કરો|bandh karo", "back": "પાછા જાઓ|pacha jao", "next": "આગળ|aagal", "help": "મદદ કરો|madad karo", "skip": "છોડી દો|chhodi do"},
   readback: {"age": "ઉંમર {age}", "month": "મહિનો {month}", "bp": "BP {systolic} / {diastolic}", "hb": "હિમોગ્લોબિન {hb}", "weight": "વજન {weight} કિલો", "next": "ફોલો-અપ {next}"},
   ui: {
+    demoTour: "ડેમો ટૂર",
+    demoIntro: "એક કાલ્પનિક હોમ વિઝિટનો પ્રયાસ કરો. ફિલ્ડ્સ સાંભળો, બ્લડ પ્રેશર (BP) સુધારો, પછી કન્ફર્મ કરો અને સુપરવાઈઝર રિવ્યુ ખોલો.",
+    tourCorrection: "BP ને 142 ઉપર 92 પર સુધારો, પછી વિઝિટ કન્ફર્મ કરો.",
+    demoFinish: "સુપરવાઈઝર રિવ્યુમાં ફ્લેગ કરેલી વિઝિટ ખોલો.",
+    selectWorker: "એક ડેમો ASHA પસંદ કરો",
+    sampleTranscript: "સેમ્પલ ટ્રાન્સક્રિપ્ટ",
+    continueTour: "ડેમો વિઝિટ શરૂ કરો",
     allVillages: "બધા ગામો",
     allWorkers: "બધા આશા (ASHA) વર્કર્સ",
     allStatuses: "બધા રેફરલ સ્ટેટસ",

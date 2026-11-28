@@ -126,6 +126,13 @@ export default {
   commands: {"yes": "हय|hoy", "no": "नङा|nonga", "repeat": "फिन बुं|phin bung", "stop": "थाद'|thado", "back": "उनथिं|unthing", "next": "उननि|unni", "help": "मदद|modod", "skip": "बाद हो|bad ho"},
   readback: {"age": "बैसो {age}", "month": "दान {month}", "bp": "BP {systolic} / {diastolic}", "hb": "हेम'ग्लबिन {hb}", "weight": "ओजन {weight} किलो", "next": "फलो-आप {next}"},
   ui: {
+    demoTour: "देम' टुर",
+    demoIntro: "मोनसे फिकसनेल न' नायबिजिरनायखौ नाजा। फोथारफोरखौ खोनासं, बि.पि. (BP) खौ थि खालाम, बेनि उनाव थि खालाम आरो सुपारभाइजार रिभियुखौ खेव।",
+    tourCorrection: "बि.पि. (BP) खौ 142 निफ्राय 92 आव थि खालाम, बेनि उनाव नायबिजिरनायखौ थि खालाम।",
+    demoFinish: "सुपारभाइजार रिभियुआव फ्लैग खालामनाय नायबिजिरनायखौ खेव।",
+    selectWorker: "मोनसे देम' आशा (ASHA) सायख'",
+    sampleTranscript: "सामपल ट्रान्सक्रिप्ट",
+    continueTour: "देम' नायबिजिरनायखौ जागाय",
     allVillages: "गामि गासैबो",
     allWorkers: "गासैबो आशा (ASHA) मावगिरिफोर",
     allStatuses: "गासैबो रिफारेल (referral) थासारिफोर",
