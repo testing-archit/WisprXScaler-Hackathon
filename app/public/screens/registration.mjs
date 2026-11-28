@@ -17,7 +17,7 @@ function draw(){
  const key=keys[index],title=key?ui(registrationFields[key]):ui('checkRegistration');
  const row=(label,val)=>'<p><strong>'+escape(label)+'</strong> '+escape(val)+'</p>';
  const labels=Object.entries({...registrationFields,edd:'edd',month:'pregnancyMonth'});
- const summary=labels.filter(([k])=>draft[k]!=null && draft[k]!=='').map(([k,label])=>[ui(label),typeof draft[k]==='boolean'?ui(draft[k]?'confirm':'notTaking'):String(draft[k])]);
+ const summary=labels.filter(([k])=>draft[k]!=null && draft[k]!=='').map(([k,label])=>[ui(label),typeof draft[k]==='boolean'?ui(draft[k]?'yesValue':'noValue'):String(draft[k])]);
  const html=key ? '<input id="registrationInput" maxlength="90" value="'+escape(draft[key]??'')+'"><div class="actions">'+action('regMic',ui('voiceInput'),'mic')+action('regNext',ui('continueStep'),'arrow')+(!['name','village'].includes(key)?action('regSkip',ui('skip')):'')+'</div>'
  : summary.map(([l,v])=>row(l,v)).join('')+action('regConfirm',ui('confirm'),'check','primary')+action('regMic',ui('voiceInput'),'mic');
  sheet(title,html,'registration');

@@ -34,6 +34,9 @@ async function loadRegister() {
   for (const v of state.confirmed) if (!map.has(v.id)) map.set(v.id, { ...v, pending: true });
   const referralQueue=await items(idkey('referral'));state.pendingReferrals=referralQueue.length;
   for(const event of referralQueue)if(map.has(event.visitId))map.set(event.visitId,mergeReferral(map.get(event.visitId),event));
+  const reviews=await items(idkey('review'));
+  for(const id of reviews)if(map.has(id))map.set(id,{...map.get(id),reviewed:true});
+  state.pendingCount=state.confirmed.length+queued.length+referralQueue.length+reviews.length+state.recordings.filter(r=>!r.text).length;
   state.visits = [...map.values()].sort((a, b) => b.at.localeCompare(a.at));
 }
 let pendingSync = Promise.resolve();
@@ -62,8 +65,11 @@ async function syncRegister(force) {
         }
       }
       for(const e of await items(idkey('referral'))){await api('referrals',{method:'POST',body:JSON.stringify(e)});await remove(idkey('referral',e.id));}
+      const reviews=await items(idkey('review'));
+      for(const id of reviews)await api('review?id='+encodeURIComponent(id),{method:'POST'});
       const remote = await api('visits');
       await put(idkey('cache'), remote);
+      for(const id of reviews)if(remote.some(v=>v.id===id&&v.reviewed))await remove(idkey('review',id));
       for (const v of state.confirmed)
         if (remote.some((r) => r.id === v.id)) await remove(idkey('outbox', v.id));
       state.connected = true;
@@ -79,7 +85,7 @@ async function syncRegister(force) {
   if (state.connected) void retryAudio();
 }
 async function retryAudio() {
-  if (state.retrying || state.activeRequest) return;
+  if (state.retrying || state.activeRequest || !(state.providers.sarvam || state.providers.offline)) return;
   state.retrying = true;
   try {
     for (const clip of state.recordings) {
@@ -91,7 +97,7 @@ async function retryAudio() {
         });
         await put(idkey('audio', clip.id), { ...clip, text, engine });
       } catch (err) {
-        await put(idkey('audio', clip.id), { ...clip, needsRetry: true });
+        if(err.status===422)await put(idkey('audio', clip.id), { ...clip, needsRetry: true });
       }
     }
   } finally {

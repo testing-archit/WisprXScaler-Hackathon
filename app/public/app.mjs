@@ -32,7 +32,7 @@ import { processWords, saveVisit, readDraft } from './voice/flow.mjs';
 import { api, sync, loadRegister } from './sync.mjs';
 import { detail, readPlan, downloadCSV } from './screens/detail.mjs';
 import { speak, stopReading } from './audio.mjs';
-import { get, remove } from './storage.mjs';
+import { get, remove, put } from './storage.mjs';
 import { filteredRows } from './screens/supervisor.mjs';
 import { reasons } from './register.mjs';
 
@@ -220,7 +220,7 @@ document.addEventListener('click', async (e) => {
         break;
       case 'markReviewed':
         button.disabled = true;
-        await api('review?id=' + encodeURIComponent(state.activeVisit), { method: 'POST' });
+        await put(idkey('review',state.activeVisit),state.activeVisit);
         closeSheet();
         await sync();
         toast(ui('reviewRecorded'));
@@ -297,7 +297,7 @@ $('sheet').addEventListener('cancel', (e) => {
 window.addEventListener('online', () => sync());
 window.addEventListener('offline', () => {
   state.connected = false;
-  render();
+  render();speak(ui('offline')+'. '+ui('toSync'),state.language);
 });
 document.addEventListener('visibilitychange', () => {
   if (!document.hidden) sync();

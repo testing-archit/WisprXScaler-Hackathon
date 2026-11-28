@@ -69,10 +69,10 @@ function render() {
     icon('book') +
     ui('fieldWorkspace') +
     '</span><div class="topright"><span class="status ' +
-    (!state.connected || state.confirmed.length ? 'pending' : '') +
+    (!state.connected || state.pendingCount ? 'pending' : '') +
     '"><i></i>' +
-    (state.confirmed.length
-      ? state.confirmed.length + ' ' + ui('toSync')
+    (state.pendingCount
+      ? state.pendingCount + ' ' + ui('toSync')
       : state.connected
         ? ui('synced')
         : ui('offline')) +
