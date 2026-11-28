@@ -1,3 +1,4 @@
+import {validateExtra} from './visit-types.mjs';
 export const workers = ['Sunita Kumari', 'Meena Devi', 'Aarti Singh'];
 const entries = [
   ['Rekha Devi', 'रेखा देवी', 'Rampur', 0],
@@ -71,6 +72,7 @@ export function reasons(v) {
   return out;
 }
 export function validate(v, knownHouseholds=households) {
+  const typeIssue=validateExtra(v);if(typeIssue)return typeIssue;
   if (!knownHouseholds.some((p) => p.id === v.person)) return 'person';
   for (const [key, min, max] of [
     ['age', 10, 65],
@@ -108,7 +110,7 @@ export function validate(v, knownHouseholds=households) {
     !['month', 'systolic', 'hb', 'weight', 'iron', 'next'].some(
       (k) => v[k] != null && v[k] !== '',
     ) &&
-    !v.symptoms.length
+    !v.symptoms.length && !Object.keys(v.extra||{}).length
   )
     return 'empty';
   return '';

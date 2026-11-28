@@ -238,6 +238,7 @@ const server = http.createServer(async (req, res) => {
         )
           throw fail(422, 'A confirmed and dated visit is required.');
         const visit = Object.fromEntries(fields.map((k) => [k, data[k] ?? null]));
+        if(data.type!=null){visit.type=data.type;visit.extra=data.extra;}
         const issue = validate(visit,[...households,...householdRows(space)]);
         if (issue) throw fail(422, 'Check the visit field: ' + issue);
         visit.id = data.id;

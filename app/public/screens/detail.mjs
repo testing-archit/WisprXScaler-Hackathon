@@ -1,3 +1,4 @@
+import {extraLabel,extraDisplay} from './visit-type.mjs';
 import {
   state,
   person,
@@ -24,6 +25,7 @@ function detail(id) {
   const p = person(v.person),
     labels = uiField();
   const data = [
+    [ui('visitType'),ui(v.type||'anc')],...Object.entries(v.extra||{}).map(([k,val])=>[extraLabel(k),extraDisplay(k,val)]),
     ...Object.entries(labels).map(([k, l]) => [l, v[k] ?? '—']),
     [ui('ironTablets'), v.iron == null ? '—' : v.iron ? ui('taking') : ui('notTaking')],
     [ui('reportedSignsAndHistory'), v.symptoms.map((s) => why(s)).join(', ') || '—'],

@@ -1,3 +1,5 @@
+import {extractType} from '../visit-types.mjs';
+import {extraDisplay,extraLabel} from '../screens/visit-type.mjs';
 import { fieldSentences, correctionField, fillAnswer } from './readback.mjs';
 import { gather, review, guide, setup, newDraft, formIssue } from '../screens/visit.mjs';
 import { state, summary, ui, toast, $, idkey, label, person, why, localOnly } from '../state.mjs';
@@ -26,6 +28,7 @@ function readDraft(listenAfter = false, selected = null) {
     },
     selected,
   );
+  for(const [key,value] of Object.entries(draft.extra||{}))if(!selected||selected.includes('extra'))fields.push({key,text:extraLabel(key)+' '+extraDisplay(key,value)});
   const missing =
     state.awaitingField ||
     (!draft.person
@@ -142,6 +145,11 @@ async function processWords(words, correction = false, autoRead = true) {
     state.draft.engine = state.lastEngine;
   }
   const changes = extract(words, correction ? state.draft.symptoms : [], state.dictation);
+  const extended=extractType(words,state.dictation,state.draft.type);
+  if(!correction || extended.type!==state.draft.type || Object.keys(extended.extra).length){
+    changes.type=extended.type;changes.extra={...(state.draft.type===extended.type?state.draft.extra:{}),...extended.extra};
+  }
+  if(extended.type==='pnc' && extended.extra.babyWeight!=null)delete changes.weight;
   if (correction && state.awaitingField && !Object.keys(changes).length)
     Object.assign(changes, fillAnswer(state.awaitingField, words, state.dictation));
   if (!correction && state.providers.gemini && !localOnly() && navigator.onLine) {

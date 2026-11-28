@@ -261,6 +261,7 @@ document.addEventListener('input', (e) => {
 document.addEventListener('change', (e) => {
   const value = e.target.value;
   switch (e.target.id) {
+    case 'visitType':gather();review();return;
     case 'engine':
     case 'voiceLang':
       trackVoice();

@@ -1,3 +1,4 @@
+import {typeControls,readTypeControls} from './visit-type.mjs';
 import { endMedia, sheet } from './frame.mjs';
 import { state, ui, localOnly, action, $, escape, label, why } from '../state.mjs';
 import { choices } from '../i18n/catalog.mjs';
@@ -160,7 +161,7 @@ function review(autoplay = false) {
         .map((p) => option(p.id, label(p) + ' · ' + p.village, state.draft.person))
         .join('') +
       '</select></label>' +
-      values +
+      values +typeControls(state.draft)+
       '<label>' +
       ui('ironTablets') +
       '<select id="v-iron">' +
@@ -215,6 +216,7 @@ function gather() {
     const value = $('v-' + k).value;
     state.draft[k] = k === 'next' ? value : value === '' ? null : Number(value);
   }
+  readTypeControls(state.draft);
   state.draft.person = $('v-person').value;
   const iron = $('v-iron').value;
   state.draft.iron = iron === '' ? null : iron === 'true';
