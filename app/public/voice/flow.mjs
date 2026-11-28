@@ -1,3 +1,5 @@
+import {referral} from '../screens/referral.mjs';
+import {referralCommand} from '../referrals.mjs';
 import {emergencyCard} from '../screens/emergency.mjs';
 import {highestSeverity} from '../rules.config.mjs';
 import {extractType} from '../visit-types.mjs';
@@ -86,6 +88,12 @@ function fieldQuestion(key) {
 async function processWords(words, correction = false, autoRead = true) {
   const text = normalize(words),
     command = commandFor(words, state.dictation);
+  const referralStatus=referralCommand(words,state.dictation);
+  if(!correction && referralStatus){
+    const people=findPeople(words);
+    const visit=people.length===1 && state.visits.find(v=>v.person===people[0].id&&highestSeverity(v));
+    if(visit){referral(visit,referralStatus,true);return;}
+  }
   if (command === 'stop') {
     state.voiceMode = false;
     if (correction) review();

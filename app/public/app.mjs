@@ -1,3 +1,4 @@
+import {referral} from './screens/referral.mjs';
 import {emergencyCard} from './screens/emergency.mjs';
 import {registration} from './screens/registration.mjs';
 import {
@@ -159,6 +160,7 @@ document.addEventListener('click', async (e) => {
       case 'detail':
         detail(button.dataset.id);
         break;
+      case 'referral':referral(state.visits.find(v=>v.id===state.activeVisit));break;
       case 'readDetail':
         speak(
           summary(

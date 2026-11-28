@@ -1,3 +1,4 @@
+import {stages} from './public/referrals.mjs';
 import { validRegistration } from './public/registration.mjs';
 import { languagePack, choices } from './public/i18n/catalog.mjs';
 import http from 'node:http';
@@ -43,6 +44,8 @@ db.exec(
 );
 db.exec('CREATE TABLE IF NOT EXISTS households(space TEXT,id TEXT,payload TEXT,PRIMARY KEY(space,id))');
 const householdRows=space=>db.prepare('SELECT payload FROM households WHERE space=?').all(space).map(r=>JSON.parse(r.payload));
+db.exec('CREATE TABLE IF NOT EXISTS referrals(space TEXT,visitId TEXT,stage INTEGER,PRIMARY KEY(space,visitId))');
+const statusFor=db.prepare('SELECT stage FROM referrals WHERE space=? AND visitId=?');
 const insert = db.prepare('INSERT OR IGNORE INTO visits(space,id,payload) VALUES(?,?,?)');
 const select = db.prepare('SELECT payload,reviewed FROM visits WHERE space=?');
 function openRegister(space) {
@@ -215,11 +218,18 @@ const server = http.createServer(async (req, res) => {
         if(!added.changes && db.prepare('SELECT payload FROM households WHERE space=? AND id=?').get(space,row.id)?.payload!==payload) throw fail(409,'Registration already exists.');
         return json(res,200,{saved:true});
       }
+      if(url.pathname==='/api/referrals' && req.method==='POST'){
+        let data;try{data=JSON.parse(await body(req,4096));}catch{throw fail(400,'Invalid referral');}
+        const index=stages.indexOf(data?.status),visit=db.prepare('SELECT payload FROM visits WHERE space=? AND id=?').get(space,String(data?.visitId));
+        if(data?.confirmed!==true || index<0 || !visit || !reasons(JSON.parse(visit.payload)).length)throw fail(422,'Confirm a flagged visit.');
+        db.prepare('INSERT INTO referrals VALUES(?,?,?) ON CONFLICT(space,visitId) DO UPDATE SET stage=max(stage,excluded.stage)').run(space,data.visitId,index);
+        return json(res,200,{saved:true});
+      }
       if (url.pathname === '/api/visits' && req.method === 'GET') {
         return json(
           res,
           200,
-          select.all(space).map((r) => ({ ...JSON.parse(r.payload), reviewed: !!r.reviewed })),
+          select.all(space).map(r=>{const v=JSON.parse(r.payload);return {...v,reviewed:!!r.reviewed,referral:stages[statusFor.get(space,v.id)?.stage]};}),
         );
       }
       if (url.pathname === '/api/visits' && req.method === 'POST') {

@@ -1,3 +1,4 @@
+import {mergeReferral} from './referrals.mjs';
 import {loadHouseholds} from './register.mjs';
 import { configureReadback } from './audio.mjs';
 import { space, state, idkey, toast, ui, speechPath } from './state.mjs';
@@ -31,6 +32,8 @@ async function loadRegister() {
   state.cached = state.cached || [];
   const map = new Map(state.cached.map((v) => [v.id, v]));
   for (const v of state.confirmed) if (!map.has(v.id)) map.set(v.id, { ...v, pending: true });
+  const referralQueue=await items(idkey('referral'));state.pendingReferrals=referralQueue.length;
+  for(const event of referralQueue)if(map.has(event.visitId))map.set(event.visitId,mergeReferral(map.get(event.visitId),event));
   state.visits = [...map.values()].sort((a, b) => b.at.localeCompare(a.at));
 }
 let pendingSync = Promise.resolve();
@@ -53,6 +56,7 @@ async function syncRegister(force) {
       for(const entry of registrations) await remove(idkey('registration',entry.id));
       for (const v of state.confirmed)
         await api('visits', { method: 'POST', body: JSON.stringify(v) });
+      for(const e of await items(idkey('referral'))){await api('referrals',{method:'POST',body:JSON.stringify(e)});await remove(idkey('referral',e.id));}
       const remote = await api('visits');
       await put(idkey('cache'), remote);
       for (const v of state.confirmed)

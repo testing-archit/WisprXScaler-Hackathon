@@ -59,6 +59,7 @@ function detail(id) {
         )
         .join('') +
       '</div><div class="actions">' +
+      (reasons(v).length?action('referral',ui('referralSlip'),'book'):'') +
       action('readDetail', ui('readBack'), 'sound') +
       (state.page === 'supervisor' && reasons(v).length && !v.reviewed
         ? action('markReviewed', ui('markReviewed'), 'check', 'primary')

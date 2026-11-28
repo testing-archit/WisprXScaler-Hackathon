@@ -1031,3 +1031,5 @@ dialog.emergency{inset:0;width:100%;max-width:none;height:100%;max-height:none;m
 dialog.emergency #sheetBody{max-width:42rem;margin:auto;padding:clamp(1rem,5vw,4rem)}
 .emergency .emergency-call{background:white;color:#7d1422;font-weight:700;display:block;padding:1.5rem;text-align:center;font-size:1.5rem;margin:2rem 0}
 .emergency input{color:#2b1820}.emergency .read-label{color:inherit}
+.referral-print pre{white-space:pre-wrap;font:inherit}
+@media print{body:has(.referral-print) :is(.workspace,#sidebar,#toast),dialog:has(.referral-print) #sheetBody>:not(.referral-print){display:none}dialog:has(.referral-print){position:static;max-height:none;width:100%;max-width:none;overflow:visible;border:none}.referral-print{color:#000;background:white}}
