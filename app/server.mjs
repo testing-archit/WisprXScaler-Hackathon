@@ -95,10 +95,11 @@ function checkAudio(wav) {
 let active = 0;
 async function transcribe(req, url) {
   if (active >= 2) throw fail(429, 'Speech engine is busy. Your recording can be retried.');
-  const lang = languagePack(url.searchParams.get('lang')).code;
+  const requested = url.searchParams.get('lang');
+  const lang = requested === 'auto' ? 'auto' : languagePack(requested).code;
   active++;
   try {
-    const audio = await body(req, 180 * 32000 + 44);
+    const audio = await body(req, (lang === 'auto' ? 12 : 180) * 32000 + 44);
     checkAudio(audio);
     if (available.sarvam && url.searchParams.get('local') !== '1') {
       try {

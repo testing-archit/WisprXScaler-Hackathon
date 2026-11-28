@@ -21,7 +21,6 @@ services:
       timeout: 5s
       retries: 3
   offline-speech:
-    profiles: [offline-speech]
     build:
       context: .
       target: offline

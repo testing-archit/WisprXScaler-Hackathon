@@ -10,9 +10,9 @@ With Docker Compose v2 or newer, run the following from the repository root.
 docker compose up
 ```
 
-Open **http://localhost:3000** and choose a language. No .env file or API credentials are required. Compose starts a Node 24 image with the static app and SQLite. The default image installs no speech packages. Microphone access requires localhost or HTTPS. Browser recognition may use the browser vendor's network service. If unavailable, enter a transcript or use the keyboard microphone. A named volume keeps confirmed visits through restarts.
+Open **http://localhost:3000**. Select **Speak to start** and speak a short sentence, or open **Browse languages** to search by English or native name. No .env file or API credentials are required. Compose starts a Node 24 image with the static app and SQLite. The default image installs no speech packages. Microphone access requires localhost or HTTPS. Browser recognition may use the browser vendor's network service. If unavailable, enter a transcript or use the keyboard microphone. A named volume keeps confirmed visits through restarts.
 
-For optional local recognition, run `docker compose --profile offline-speech up`. This starts an internal whisper.cpp service using the supplied Linux ARM64/x86-64 executable. First use downloads and verifies the pinned 190 MB model into a separate named volume. Later local transcription uses the cached weights.
+Compose also starts an internal whisper.cpp service using the supplied Linux ARM64/x86-64 executable. First use downloads and verifies the pinned 190 MB model into a separate named volume. Later local transcription uses the cached weights.
 
 ## Five-minute key-free demo
 
@@ -38,7 +38,7 @@ Ask “कल किसके घर जाना है?” or “Tomorrow’s 
 
 ## Languages and dialects
 
-On first use, tap a language name or use the microphone to say its name. Each speaker button previews the name. The supervisor chooses a separate display language. Confirmed visits keep the original transcript. The supervisor can request a Sarvam translation when the server has a key.
+On first use, the microphone captures up to eight seconds and detects the spoken language with the configured speech engine. A match opens the register. All 30 language and dialect choices are also available in the searchable menu. Dialects can be recognized as their parent language; the language control in the register lets you switch. Device readback voice availability is independent of display language selection. The supervisor chooses a separate display language. Confirmed visits keep the original transcript. The supervisor can request a Sarvam translation when the server has a key.
 
 | Language packs | Sarvam speech recognition | Sarvam readback |
 | --- | --- | --- |
@@ -57,7 +57,7 @@ Load the app online once to cache the shell, then go offline. Confirmed visits e
 
 | Capability | With no keys | Optional cloud service |
 | --- | --- | --- |
-| Microphone transcription | Browser speech recognition, optional offline Whisper, or transcript entry | Sarvam Saaras v4. Up to three minutes of PCM audio is split at low-energy boundaries below 30 seconds. |
+| Microphone transcription | Browser speech recognition, local Whisper, or transcript entry | Sarvam Saaras v4. Up to three minutes of PCM audio is split at low-energy boundaries below 30 seconds. |
 | Spoken readback | Matching browser voice or large-text readback | Sarvam Bulbul v3, with device fallback |
 | Structured fields | Local parser for registered names, Hindi and English numbers, BP, month, Hb, age, weight, signs, history, iron intake and a next-visit instruction | **Check missed fields with Gemini** requests explicit measurement spans. Each suggested number is parsed from a matching transcript quote. The worker chooses whether to apply suggestions to empty fields. |
 | ANM handoff | SQLite and deterministic review rules | Uses the same local rules in either mode. |
@@ -89,3 +89,5 @@ npm test
 ```
 
 The test creates a temporary browser context, confirms the practice case offline, reloads the register, reconnects, then acknowledges, assigns and completes a follow-up. Real microphone accuracy and device voices require a separate device test.
+
+To exercise spoken onboarding with real model inference and a prerecorded Hindi microphone input, run `node language.cjs` from `e2e/` while Compose is running. This also checks the permission-denied path and manual Konkani selection.

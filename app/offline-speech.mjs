@@ -15,11 +15,22 @@ async function recognize(audio, lang) {
     const wav = path.join(folder, 'visit.wav'),
       output = path.join(folder, 'result');
     await writeFile(wav, audio);
+    const model = await ensureModel(dataDir);
+    if (lang === 'auto') {
+      const { stderr } = await execute(
+        'whisper-cli', ['-m', model, '-l', 'auto', '-dl', '-t', '4', '-f', wav],
+        { timeout: 120000, maxBuffer: 1024 * 1024 },
+      );
+      const match = /auto-detected language: ([a-z]+) \(p = ([\d.]+)\)/.exec(stderr);
+      if (!match || !(Number(match[2]) >= 0.60))
+        throw Object.assign(Error('Uncertain language'), { status: 422 });
+      return { detected: match[1], engine: 'Offline Whisper' };
+    }
     await execute(
       'whisper-cli',
       [
         '-m',
-        await ensureModel(dataDir),
+        model,
         '-l',
         lang,
         '-t',
@@ -76,7 +87,7 @@ http
         parts.push(part);
       }
       const lang = new URL(req.url, 'http://offline').searchParams.get('lang') || 'auto';
-      if (!/^[a-z]{2,3}$/.test(lang)) throw Error();
+      if (lang !== 'auto' && !/^[a-z]{2,3}$/.test(lang)) throw Error();
       const result = await recognize(Buffer.concat(parts), lang === 'od' ? 'or' : lang);
       res.setHeader('Content-Type', 'application/json');
       res.end(JSON.stringify(result));
