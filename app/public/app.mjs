@@ -1,3 +1,4 @@
+import {registration} from './screens/registration.mjs';
 import {
   navPages,
   openLanguagePicker,
@@ -48,6 +49,7 @@ document.addEventListener('click', async (e) => {
       case 'language':
         openLanguagePicker();
         break;
+      case 'registerWoman':registration();break;
       case 'record':
         state.draft = null;
         state.originAudio = null;

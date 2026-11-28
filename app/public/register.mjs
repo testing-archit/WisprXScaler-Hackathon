@@ -23,6 +23,10 @@ export const households = entries.map(([name, hi, village, worker], index) => ({
   village,
   worker: workers[worker],
 }));
+const seedCount=households.length;
+export function loadHouseholds(additions){
+  households.splice(seedCount,households.length-seedCount,...additions);
+}
 export const fields = [
   'person',
   'age',
@@ -66,8 +70,8 @@ export function reasons(v) {
   for (const sign of v.symptoms || []) if (sign !== 'swelling') out.push(sign);
   return out;
 }
-export function validate(v) {
-  if (!households.some((p) => p.id === v.person)) return 'person';
+export function validate(v, knownHouseholds=households) {
+  if (!knownHouseholds.some((p) => p.id === v.person)) return 'person';
   for (const [key, min, max] of [
     ['age', 10, 65],
     ['month', 1, 10],

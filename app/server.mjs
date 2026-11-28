@@ -1,3 +1,4 @@
+import { validRegistration } from './public/registration.mjs';
 import { languagePack, choices } from './public/i18n/catalog.mjs';
 import http from 'node:http';
 import { DatabaseSync } from 'node:sqlite';
@@ -13,7 +14,7 @@ import {
   translateTranscript,
   suggest,
 } from './providers.mjs';
-import { fields, seedVisits, validate, reasons } from './public/register.mjs';
+import { households, fields, seedVisits, validate, reasons } from './public/register.mjs';
 
 const offlineUrl = process.env.OFFLINE_SPEECH_URL || 'http://offline-speech:3100';
 async function offlineAvailable() {
@@ -40,6 +41,8 @@ const db = new DatabaseSync(path.join(dataDir, 'register.sqlite'));
 db.exec(
   'PRAGMA journal_mode=WAL; CREATE TABLE IF NOT EXISTS visits (space TEXT, id TEXT, payload TEXT, reviewed INTEGER DEFAULT 0, PRIMARY KEY(space,id)); CREATE TABLE IF NOT EXISTS spaces(id TEXT PRIMARY KEY)',
 );
+db.exec('CREATE TABLE IF NOT EXISTS households(space TEXT,id TEXT,payload TEXT,PRIMARY KEY(space,id))');
+const householdRows=space=>db.prepare('SELECT payload FROM households WHERE space=?').all(space).map(r=>JSON.parse(r.payload));
 const insert = db.prepare('INSERT OR IGNORE INTO visits(space,id,payload) VALUES(?,?,?)');
 const select = db.prepare('SELECT payload,reviewed FROM visits WHERE space=?');
 function openRegister(space) {
@@ -203,6 +206,15 @@ const server = http.createServer(async (req, res) => {
       if (url.pathname === '/api/speech' && req.method === 'POST')
         return json(res, 200, await transcribe(req, url));
       openRegister(space);
+      if(url.pathname==='/api/households' && req.method==='GET')return json(res,200,householdRows(space));
+      if(url.pathname==='/api/households' && req.method==='POST'){
+        let row;try{row=JSON.parse(await body(req,8192));}catch{throw fail(400,'Invalid registration.');}
+        if(!row || !uuid.test(row.id) || row.confirmed!==true || !validRegistration(row))throw fail(422,'Check registration.');
+        const payload=JSON.stringify(row);
+        const added=db.prepare('INSERT OR IGNORE INTO households VALUES(?,?,?)').run(space,row.id,payload);
+        if(!added.changes && db.prepare('SELECT payload FROM households WHERE space=? AND id=?').get(space,row.id)?.payload!==payload) throw fail(409,'Registration already exists.');
+        return json(res,200,{saved:true});
+      }
       if (url.pathname === '/api/visits' && req.method === 'GET') {
         return json(
           res,
@@ -226,7 +238,7 @@ const server = http.createServer(async (req, res) => {
         )
           throw fail(422, 'A confirmed and dated visit is required.');
         const visit = Object.fromEntries(fields.map((k) => [k, data[k] ?? null]));
-        const issue = validate(visit);
+        const issue = validate(visit,[...households,...householdRows(space)]);
         if (issue) throw fail(422, 'Check the visit field: ' + issue);
         visit.id = data.id;
         visit.at = new Date(data.at).toISOString();

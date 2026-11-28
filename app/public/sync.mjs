@@ -1,3 +1,4 @@
+import {loadHouseholds} from './register.mjs';
 import { configureReadback } from './audio.mjs';
 import { space, state, idkey, toast, ui, speechPath } from './state.mjs';
 import { get, items, put, remove } from './storage.mjs';
@@ -24,6 +25,9 @@ async function loadRegister() {
     items(idkey('outbox')),
     items(idkey('audio')),
   ]);
+  const saved=await get(idkey('households')) || [], queued=await items(idkey('registration'));
+  loadHouseholds([...new Map([...saved,...queued].map(h=>[h.id,h])).values()]);
+  state.pendingRegistrations=queued.length;
   state.cached = state.cached || [];
   const map = new Map(state.cached.map((v) => [v.id, v]));
   for (const v of state.confirmed) if (!map.has(v.id)) map.set(v.id, { ...v, pending: true });
@@ -43,6 +47,10 @@ async function syncRegister(force) {
         state.providers = await api('providers');
         configureReadback(state.providers.sarvam);
       }
+      const registrations=await items(idkey('registration'));
+      for(const entry of registrations)await api('households',{method:'POST',body:JSON.stringify(entry)});
+      await put(idkey('households'),await api('households'));
+      for(const entry of registrations) await remove(idkey('registration',entry.id));
       for (const v of state.confirmed)
         await api('visits', { method: 'POST', body: JSON.stringify(v) });
       const remote = await api('visits');

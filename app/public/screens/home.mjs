@@ -172,6 +172,7 @@ function home() {
     '</div></div><div class="soundprint" aria-hidden="true">' +
     wave +
     '</div></section>' +
+    action('registerWoman',ui('registerWoman'),'book')+
     pendingPanel() +
     '<div class="columns">' +
     panel(
