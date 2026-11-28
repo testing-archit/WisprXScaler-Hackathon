@@ -1027,3 +1027,21 @@ dialog::backdrop {
 .hero-actions [data-act="record"]{position:fixed;bottom:82px;left:50%;transform:translateX(-50%);z-index:3;min-width:64vw;min-height:60px;box-shadow:0 3px 16px #30264f44}
 .workspace{padding-bottom:155px}.metrics{margin:0 0 1rem}.hero-actions .read-label{display:none}
 }
+
+.screening-card, .task-form {
+  margin: 1rem 0;
+  padding: 1rem;
+  border: 1px solid #b3cabe;
+  border-radius: 12px;
+  background: #f3f8f4;
+}
+.screening-card.urgent {
+  border-color: #b45a49;
+  background: #fff2ec;
+}
+.screening-card h3, .task-form h3 { margin: 0; }
+.screening-card h3 small { font-weight: 400; }
+.screening-card ul { margin: .5rem 0 0; padding-inline-start: 1.2rem; }
+.task-form { display: grid; gap: .75rem; }
+.task-form label { display: grid; gap: .3rem; }
+.task-form textarea { font: inherit; padding: .6rem; }

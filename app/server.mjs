@@ -1,3 +1,4 @@
+import { careRegister } from './care.mjs';
 import { languagePack, choices } from './public/i18n/catalog.mjs';
 import http from 'node:http';
 import { DatabaseSync } from 'node:sqlite';
@@ -15,6 +16,8 @@ import {
 } from './providers.mjs';
 import { fields, seedVisits, validate, reasons } from './public/register.mjs';
 
+if (process.env.NODE_ENV === 'production')
+  throw new Error('This synthetic shared register runs only in demo mode.');
 const offlineUrl = process.env.OFFLINE_SPEECH_URL || 'http://offline-speech:3100';
 async function offlineAvailable() {
   try {
@@ -40,14 +43,13 @@ const db = new DatabaseSync(path.join(dataDir, 'register.sqlite'));
 db.exec(
   'PRAGMA journal_mode=WAL; CREATE TABLE IF NOT EXISTS visits (space TEXT, id TEXT, payload TEXT, reviewed INTEGER DEFAULT 0, PRIMARY KEY(space,id)); CREATE TABLE IF NOT EXISTS spaces(id TEXT PRIMARY KEY)',
 );
-const insert = db.prepare('INSERT OR IGNORE INTO visits(space,id,payload) VALUES(?,?,?)');
-const select = db.prepare('SELECT payload,reviewed FROM visits WHERE space=?');
+const care = careRegister(db);
 function openRegister(space) {
   if (db.prepare('SELECT 1 FROM spaces WHERE id=?').get(space)) return;
   db.exec('BEGIN IMMEDIATE');
   try {
     db.prepare('INSERT INTO spaces(id) VALUES(?)').run(space);
-    for (const visit of seedVisits()) insert.run(space, visit.id, JSON.stringify(visit));
+    for (const visit of seedVisits()) care.save(space, visit);
     db.exec('COMMIT');
   } catch (err) {
     db.exec('ROLLBACK');
@@ -207,7 +209,7 @@ const server = http.createServer(async (req, res) => {
         return json(
           res,
           200,
-          select.all(space).map((r) => ({ ...JSON.parse(r.payload), reviewed: !!r.reviewed })),
+          care.list(space),
         );
       }
       if (url.pathname === '/api/visits' && req.method === 'POST') {
@@ -240,16 +242,28 @@ const server = http.createServer(async (req, res) => {
           visit.transcript = data.transcript;
           visit.language = data.language;
         }
-        if (['Browser', 'Sarvam', 'Offline Whisper'].includes(data.engine))
+        if (['Browser', 'Sarvam', 'Offline Whisper', 'Practice transcript'].includes(data.engine))
           visit.engine = data.engine;
         const payload = JSON.stringify(visit);
         if (
-          !insert.run(space, visit.id, payload).changes &&
+          !care.save(space, visit).changes &&
           db.prepare('SELECT payload FROM visits WHERE space=? AND id=?').get(space, visit.id)
             ?.payload !== payload
         )
           throw fail(409, 'Visit ID already belongs to a different record.');
         return json(res, 200, { saved: true });
+      }
+      if (url.pathname === '/api/follow-up' && req.method === 'POST') {
+        const raw = await body(req, 3000);
+        let task;
+        try { task = JSON.parse(raw); }
+        catch { throw fail(400, 'Invalid task.'); }
+        care.assign(space, url.searchParams.get('id'), task);
+        return json(res, 200, { assigned: true });
+      }
+      if (url.pathname === '/api/follow-up/complete' && req.method === 'POST') {
+        care.complete(space, url.searchParams.get('id'));
+        return json(res, 200, { completed: true });
       }
       if (url.pathname === '/api/review' && req.method === 'POST') {
         const id = url.searchParams.get('id');

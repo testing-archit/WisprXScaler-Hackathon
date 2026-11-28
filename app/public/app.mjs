@@ -30,6 +30,7 @@ import { detail, readPlan, downloadCSV } from './screens/detail.mjs';
 import { speak, stopReading } from './audio.mjs';
 import { get, remove } from './storage.mjs';
 import { filteredRows } from './screens/supervisor.mjs';
+import { screeningCard, updateTask } from './screens/care.mjs';
 import { reasons } from './register.mjs';
 
 document.addEventListener('click', async (e) => {
@@ -61,6 +62,18 @@ document.addEventListener('click', async (e) => {
         break;
       case 'example':
         setup(true);
+        break;
+      case 'fixture':
+        trackVoice();
+        state.lastEngine = 'Practice transcript';
+        await processWords(state.dictation === 'hi'
+          ? 'सुनीता देवी, सातवां महीना, बीपी एक सौ चालीस बाय नब्बे, पैरों में सूजन, आयरन की गोली नहीं ले रही।'
+          : 'Sunita Devi, seventh month, BP 140 by 90, swelling in feet, not taking iron tablets.', false, false);
+        break;
+      case 'completeTask':
+        button.disabled = true;
+        await updateTask(true);
+        if (state.stage === 'detail') detail(state.activeVisit);
         break;
       case 'playSample':
         await playSample();
@@ -214,8 +227,8 @@ document.addEventListener('click', async (e) => {
       case 'markReviewed':
         button.disabled = true;
         await api('review?id=' + encodeURIComponent(state.activeVisit), { method: 'POST' });
-        closeSheet();
         await sync();
+        if (state.stage === 'detail') detail(state.activeVisit);
         toast(ui('reviewRecorded'));
         break;
       case 'share': {
@@ -243,6 +256,20 @@ document.addEventListener('click', async (e) => {
     toast(ui('actionCouldNotFinishCheckTheConnectionAndRetry'));
   }
 });
+document.addEventListener('submit', async (e) => {
+  if (e.target.id !== 'assignTask') return;
+  e.preventDefault();
+  const submit = e.submitter;
+  submit.disabled = true;
+  try {
+    await updateTask(false);
+    if (state.stage === 'detail') detail(state.activeVisit);
+  } catch (err) {
+    toast(err.status ? err.message : ui('actionCouldNotFinishCheckTheConnectionAndRetry'));
+  } finally {
+    submit.disabled = false;
+  }
+});
 document.addEventListener('input', (e) => {
   if (e.target.id === 'search') {
     state.search = e.target.value;
@@ -250,7 +277,7 @@ document.addEventListener('input', (e) => {
   }
   if (state.stage === 'review' && e.target.closest('#sheetBody')) {
     gather();
-    $('flags').innerHTML = flagsHtml(reasons(state.draft));
+    $('flags').innerHTML = screeningCard(state.draft, false) + flagsHtml(reasons(state.draft));
     state.message = '';
     $('problem').textContent = '';
     stopReading();

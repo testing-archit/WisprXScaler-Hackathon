@@ -1,3 +1,4 @@
+import { careSigns } from './i18n/care.mjs';
 export const workers = ['Sunita Kumari', 'Meena Devi', 'Aarti Singh'];
 const entries = [
   ['Rekha Devi', 'रेखा देवी', 'Rampur', 0],
@@ -15,6 +16,8 @@ const entries = [
   ['Lata Devi', 'लता देवी', 'Madhopur', 2],
   ['Maya Devi', 'माया देवी', 'Madhopur', 2],
   ['Seema Kumari', 'सीमा कुमारी', 'Madhopur', 2],
+  ['Sunita Devi', 'सुनीता देवी', 'Rampur East', 0],
+  ['Sunita Devi', 'सुनीता देवी', 'Rampur West', 0],
 ];
 export const households = entries.map(([name, hi, village, worker], index) => ({
   id: 'home-' + (index + 1),
@@ -36,6 +39,7 @@ export const fields = [
   'next',
 ];
 export const signs = Object.freeze({
+  ...Object.fromEntries(careSigns.map((s) => [s, s])),
   swelling: 'swelling',
   bleeding: 'bleeding',
   headache: 'severeHeadache',
@@ -122,7 +126,7 @@ export function offsetDate(days, base = new Date()) {
   return dateKey(d);
 }
 export function seedVisits(base = new Date()) {
-  return households.map((p, i) => {
+  return households.slice(0, 15).map((p, i) => {
     const date = new Date(base);
     date.setDate(date.getDate() - (i < 3 ? 0 : (i % 5) + 1));
     date.setHours(9, 45 - i * 12, 0, 0);

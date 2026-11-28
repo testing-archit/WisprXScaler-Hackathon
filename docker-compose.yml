@@ -3,9 +3,13 @@ services:
     build:
       context: .
       target: app
-    env_file:
-      - path: .env
-        required: false
+    environment:
+      PORT: "3000"
+      DATA_DIR: /app/data
+      SARVAM_API_KEY: ${SARVAM_API_KEY:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      OFFLINE_SPEECH_URL: ${OFFLINE_SPEECH_URL:-http://offline-speech:3100}
+      NODE_ENV: ${NODE_ENV:-development}
     ports:
       - "${PUBLISHED_HOST:-0.0.0.0}:${PUBLISHED_PORT:-3000}:3000"
     volumes:

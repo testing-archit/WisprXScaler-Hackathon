@@ -1,6 +1,8 @@
 import { ui, escape, state, action, person, translations, why } from '../state.mjs';
 import { heading, pendingPanel, panel, option, rows, workerVisits, due } from './home.mjs';
-import { reasons } from '../register.mjs';
+import { taskPanels } from './care.mjs';
+import { priorityOf } from '../screening.mjs';
+import { signs, reasons } from '../register.mjs';
 
 function register() {
   const options = [
@@ -46,7 +48,7 @@ function filteredRows() {
 function follow() {
   return (
     heading(ui('followUps'), ui('householdsWithARecordedReturnDateEntriesNeedingReview')) +
-    panel(
+    taskPanels() + panel(
       ui('visitPlan'),
       '<select id="dateFilter" aria-label="' +
         escape(ui('followUpDate')) +
@@ -66,7 +68,7 @@ function supervisor() {
       reasons(v).length &&
       (state.reviewFilter === 'all' || (state.reviewFilter === 'done') === !!v.reviewed) &&
       (!state.reasonFilter || reasons(v).includes(state.reasonFilter)),
-  );
+  ).sort((a, b) => priorityOf(a) - priorityOf(b) || a.at.localeCompare(b.at));
   return (
     heading(ui('supervisorReview'), ui('anmReviewQueueAcrossThreeVillagesOpenAnEntry')) +
     panel(
@@ -85,7 +87,7 @@ function supervisor() {
         escape(ui('reason')) +
         '">' +
         option('', ui('allReasons'), state.reasonFilter) +
-        Object.keys(translations)
+        Object.keys({ ...translations, ...signs })
           .filter((k) => k !== 'swelling')
           .map((k) => option(k, why(k), state.reasonFilter))
           .join('') +

@@ -1,6 +1,6 @@
 import { fieldSentences, correctionField, fillAnswer } from './readback.mjs';
 import { gather, review, guide, setup, newDraft, formIssue } from '../screens/visit.mjs';
-import { state, summary, ui, toast, $, idkey, label, person, why, localOnly } from '../state.mjs';
+import { state, summary, ui, toast, $, idkey, label, person, why } from '../state.mjs';
 import { translated } from '../i18n/catalog.mjs';
 import { speak } from '../audio.mjs';
 import { startListening } from './capture.mjs';
@@ -8,15 +8,20 @@ import { normalize, findPeople, extract } from '../extract.mjs';
 import { commandFor } from './commands.mjs';
 import { closeSheet, navigateTo, endMedia } from '../screens/frame.mjs';
 import { readPlan, detail } from '../screens/detail.mjs';
+import { evaluateVisit } from '../screening.mjs';
 import { validate } from '../register.mjs';
 import { confirmLocal } from '../storage.mjs';
-import { sync, api } from '../sync.mjs';
+import { sync } from '../sync.mjs';
+
+let spokenSnapshot = null;
 
 function readDraft(listenAfter = false, selected = null) {
   gather();
   const token = state.session,
     draft = state.draft,
     code = state.dictation;
+  spokenSnapshot = null;
+  const snapshot = JSON.stringify(draft);
   const fields = fieldSentences(
     draft,
     code,
@@ -55,8 +60,10 @@ function readDraft(listenAfter = false, selected = null) {
       speak(entry.text, code, () => next(index + 1));
     } else
       speak(prompt, code, () => {
-        if (listenAfter && token === state.session && state.stage === 'review')
+        if (listenAfter && token === state.session && state.stage === 'review') {
+          spokenSnapshot = snapshot;
           startListening(true);
+        }
       });
   }
   next(0);
@@ -107,9 +114,16 @@ async function processWords(words, correction = false, autoRead = true) {
     return;
   }
   if (correction && command === 'yes') {
-    saveVisit();
+    if (spokenSnapshot !== JSON.stringify(state.draft) || !state.voiceMode) {
+      review();
+      readDraft(state.voiceMode);
+      return;
+    }
+    spokenSnapshot = null;
+    await saveVisit();
     return;
   }
+  spokenSnapshot = null;
   if (correction && command === 'repeat') {
     review(true);
     return;
@@ -144,19 +158,6 @@ async function processWords(words, correction = false, autoRead = true) {
   const changes = extract(words, correction ? state.draft.symptoms : [], state.dictation);
   if (correction && state.awaitingField && !Object.keys(changes).length)
     Object.assign(changes, fillAnswer(state.awaitingField, words, state.dictation));
-  if (!correction && state.providers.gemini && !localOnly() && navigator.onLine) {
-    const token = state.session,
-      current = state.draft;
-    try {
-      const spans = await api('suggest?lang=' + state.dictation, { method: 'POST', body: words });
-      if (token !== state.session || current !== state.draft) return;
-      for (const [key, span] of Object.entries(spans))
-        if (changes[key] == null) changes[key] = span.value;
-    } catch {
-      /* The deterministic draft remains available. */
-    }
-    if (token !== state.session || current !== state.draft) return;
-  }
   if (correction && !Object.keys(changes).length) {
     state.awaitingField = correctionField(words, state.dictation) || state.awaitingField;
     if (state.awaitingField) {
@@ -201,7 +202,7 @@ async function saveVisit() {
     const { heard, ...values } = state.draft;
     await confirmLocal(
       idkey('outbox', state.draft.id),
-      { ...values, transcript: heard, language: state.dictation, confirmed: true },
+      { ...values, transcript: heard, language: state.dictation, confirmed: true, evaluation: evaluateVisit(values) },
       state.originAudio ? idkey('audio', state.originAudio) : null,
     );
     const id = state.draft.id;
@@ -213,6 +214,7 @@ async function saveVisit() {
     const msg = pending
       ? ui('visitConfirmedOnDeviceItWillSyncWhenConnected')
       : ui('visitConfirmedAndSynced');
+    if (state.visits.some((v) => v.id === id)) detail(id);
     toast(msg);
     speak(msg, state.language);
   } catch {

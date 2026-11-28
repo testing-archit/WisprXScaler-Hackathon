@@ -1,3 +1,5 @@
+import { newId } from '../identity.mjs';
+import { ct, screeningCard } from './care.mjs';
 import { endMedia, sheet } from './frame.mjs';
 import { state, ui, localOnly, action, $, escape, label, why } from '../state.mjs';
 import { choices } from '../i18n/catalog.mjs';
@@ -8,6 +10,8 @@ import { icon } from '../icons.mjs';
 
 function setup(sample = false) {
   endMedia();
+  state.awaitingField = null;
+  state.skipFields = [];
   state.draft = null;
   state.lastEngine = '';
   state.originAudio = null;
@@ -17,11 +21,11 @@ function setup(sample = false) {
     sample ? ui('tryARecordedVisit') : ui('recordAHomeVisit'),
     '<p class="sub">' +
       (sample
-        ? ui('aFictionalWorkerSAudioGoesThroughTheSame')
+        ? ct('fixtureHelp')
         : ui('speakARegisteredNamePregnancyMonthBpAndAny')) +
       '</p><p class="notice">' +
       ui('practiceHousehold') +
-      ' · Rekha Devi / रेखा देवी</p><label class="field">' +
+      (sample ? ' · Sunita Devi / सुनीता देवी' : ' · Rekha Devi / रेखा देवी') + '</p><label class="field">' +
       ui('spokenLanguage') +
       '<select id="voiceLang">' +
       [...choices].map(([code, pack]) => option(code, pack.name, state.dictation)).join('') +
@@ -39,12 +43,13 @@ function setup(sample = false) {
           '</select></label>'
         : '') +
       '<div class="actions">' +
-      action(
+      (sample ? action('fixture', ct('fixture'), 'book', 'primary') : '') +
+      (!sample || ((state.providers.sarvam || state.providers.offline) && ['hi', 'en'].includes(state.dictation)) ? action(
         sample ? 'playSample' : 'listen',
         sample ? ui('playAndTranscribe') : ui('turnOnMicrophone'),
         sample ? 'play' : 'mic',
         'primary',
-      ) +
+      ) : '') +
       (!state.providers.sarvam
         ? '<p class="sub">' + ui('missingKey') + ' · ' + ui('keylessInput') + '</p>'
         : '') +
@@ -76,7 +81,7 @@ function typed(correction = false) {
 }
 function newDraft() {
   return {
-    id: crypto.randomUUID(),
+    id: newId(),
     at: new Date().toISOString(),
     person: '',
     month: null,
@@ -148,7 +153,7 @@ function review(autoplay = false) {
     .join('');
   sheet(
     ui('checkTheVisit'),
-    (state.draft.engine ? '<small>' + escape(state.draft.engine) + '</small>' : '') +
+    (state.draft.engine ? '<small>' + (state.draft.engine === 'Practice transcript' ? ct('fixtureSource') : escape(state.draft.engine)) + '</small>' : '') +
       (state.draft.heard
         ? '<blockquote class="transcript">' + escape(state.draft.heard) + '</blockquote>'
         : '') +
@@ -183,7 +188,7 @@ function review(autoplay = false) {
         .join('') +
       '</div>' +
       '<div id="flags">' +
-      flagsHtml(warnings) +
+      screeningCard(state.draft, false) + flagsHtml(warnings) +
       '</div><p class="error" id="problem" role="alert">' +
       escape(state.message) +
       '</p><div class="actions">' +

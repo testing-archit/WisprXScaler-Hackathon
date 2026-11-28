@@ -1,0 +1,6 @@
+{
+  "name": "asha-saathi-browser-check",
+  "private": true,
+  "scripts": { "test": "node handover.cjs" },
+  "devDependencies": { "playwright": "1.64.0" }
+}
