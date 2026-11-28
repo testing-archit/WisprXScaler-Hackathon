@@ -1,0 +1,6 @@
+**
+!app/
+!app/**
+app/test/
+!Dockerfile
+app/data/

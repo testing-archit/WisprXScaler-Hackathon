@@ -3,3 +3,6 @@
 .DS_Store
 node_modules/
 *.mp4.part
+
+!.env.example
+app/data/
