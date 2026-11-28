@@ -126,6 +126,13 @@ export default {
   commands: {"yes": "हाँ|haan|जी हाँ|jee haan|सही है|सेव करो|जी हाँ|जी हां|han|ji haan|theek hai|sahi hai", "no": "नहीं|nahi|जी नहीं|jee nahi", "repeat": "फिर से बोलें|phir se bole|दोहराएं|dohrayen|dobara bolo|दोबारा बोलो|फिर से बोलो", "stop": "रुकें|ruken|बंद करें|band karen|ruko|रुको|बस", "back": "पीछे|peeche|वापस|wapas|peeche jao|पीछे जाओ", "next": "आगे|aage|अगला|agla", "help": "मदद|madad|सहायता|sahayata", "skip": "छोड़ें|chhodein|आगे बढ़ें|aage badhein"},
   readback: {"age": "उम्र {age}", "month": "महीना {month}", "bp": "बीपी {systolic} बाय {diastolic}", "hb": "हीमोग्लोबिन {hb}", "weight": "वज़न {weight} किलो", "next": "अगली मुलाकात {next}"},
   ui: {
+    swellingBp: "सूजन के साथ बढ़ा हुआ रक्तचाप",
+    lowBirthWeight: "नवजात शिशु का वजन 2.5 किग्रा से कम",
+    babyHeat: "नवजात शिशु का तापमान निर्धारित सीमा से बाहर",
+    highFever: "माता को तेज बुखार",
+    urgent: "तत्काल",
+    watch: "निगरानी",
+    reviewSeverity: "समीक्षा",
     visitType: "विज़िट का प्रकार",
     anc: "प्रसवपूर्व विज़िट",
     pnc: "प्रसवोत्तर और नवजात विज़िट",

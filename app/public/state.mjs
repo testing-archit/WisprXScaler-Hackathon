@@ -1,3 +1,4 @@
+import {ruleLabel} from './rules.config.mjs';
 import { households, reasons } from './register.mjs';
 import { choices, translated, languagePack, formatText } from './i18n/catalog.mjs';
 import { render } from './screens/frame.mjs';
@@ -87,10 +88,7 @@ const translations = {
   caesarean: 'previousCSection',
   stillbirth: 'previousStillbirth',
 };
-const why = (key) =>
-  translations[key]
-    ? ui(translations[key])
-    : languagePack(state.language).symptoms[key]?.split('|')[0] || key;
+const why = key => ruleLabel(key,state.language) || languagePack(state.language).symptoms[key]?.split('|')[0] || key;
 const dayText = (iso) =>
   new Date(iso + 'T12:00:00').toLocaleDateString(locale(), { day: 'numeric', month: 'short' });
 const when = (iso) =>

@@ -126,6 +126,13 @@ export default {
   commands: {"yes": "हां|haan|जी हां|ji haan", "no": "नहीं|nahi|ना|na", "repeat": "फिर दस्सो|phir dasso|दोबारा दस्सो|dobara dasso", "stop": "रुको|ruko|बंद करो|band karo", "back": "पिच्छे|pichhe|वापस|wapas", "next": "अगला|agla|अगे|agge", "help": "मदद|madad", "skip": "छड्डो|shaddo|अगें चलो|agge chalo"},
   readback: {"age": "उम्र {age}", "month": "महीना {month}", "bp": "BP {systolic} बटा {diastolic}", "hb": "हीमोग्लोबिन {hb}", "weight": "वजन {weight} किलो", "next": "फॉलो-अप {next}"},
   ui: {
+    swellingBp: "उच्च बीपी दे नाल सूजन",
+    lowBirthWeight: "नवजात शिशु दा भार 2.5 किलो थमां घट्ट",
+    babyHeat: "नवजात शिशु दा तापमान समीक्षा सीमा थमां बाहर",
+    highFever: "मां दा उच्च बुखार",
+    urgent: "जरूरी",
+    watch: "ध्यान द्यो",
+    reviewSeverity: "समीक्षा",
     visitType: "मुलाकात दी किस्म",
     anc: "प्रसव पूर्व मुलाकात",
     pnc: "प्रसव बाद ते नवजात शिशु दी मुलाकात",

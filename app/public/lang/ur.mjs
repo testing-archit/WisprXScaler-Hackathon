@@ -126,6 +126,13 @@ export default {
   commands: {"yes": "جی ہاں|ji haan", "no": "جی نہیں|ji nahi", "repeat": "دہرائیں|dohrayein", "stop": "رکیں|rukein", "back": "واپس|wapas", "next": "اگلا|agla", "help": "مدد|madad", "skip": "چھوڑیں|chhorein"},
   readback: {"age": "عمر {age}", "month": "مہینہ {month}", "bp": "بی پی {systolic} بٹا {diastolic}", "hb": "ہیموگلوبن {hb}", "weight": "وزن {weight} کلو", "next": "فالو اپ {next}"},
   ui: {
+    swellingBp: "سوجن کے ساتھ ہائی بلڈ پریشر",
+    lowBirthWeight: "نوزائیدہ کا وزن 2.5 کلوگرام سے کم",
+    babyHeat: "نوزائیدہ کا درجہ حرارت مقررہ حد سے باہر",
+    highFever: "ماں کو تیز بخار",
+    urgent: "فوری",
+    watch: "نگرانی",
+    reviewSeverity: "جائزہ لیں",
     visitType: "ملاقات کی قسم",
     anc: "حمل کے دوران ملاقات",
     pnc: "زچگی کے بعد اور نوزائیدہ کی ملاقات",

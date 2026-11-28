@@ -126,6 +126,13 @@ export default {
   commands: {"yes": "ହଁ|han|ଠିକ୍ ଅଛି|thik achi", "no": "ନାହିଁ|nahi|ନା|na", "repeat": "ପୁଣି କୁହନ୍ତୁ|puni kuhantu|ଆଉ ଥରେ କୁହନ୍ତୁ|au thare kuhantu", "stop": "ବନ୍ଦ କରନ୍ତୁ|banda karantu|ରହିଯାଆନ୍ତୁ|rahijaantu", "back": "ପଛକୁ ଯାଆନ୍ତୁ|pachhaku jaantu|ଫେରିଯାଆନ୍ତୁ|pherijaantu", "next": "ପରବର୍ତ୍ତୀ|parabarti|ଆଗକୁ ଯାଆନ୍ତୁ|aagaku jaantu", "help": "ସାହାଯ୍ୟ କରନ୍ତୁ|sahajya karantu|ମତେ ସାହାଯ୍ୟ ଦରକାର|mate sahajya darakara", "skip": "ଛାଡ଼ି ଦିଅନ୍ତୁ|chhadi diantu|ଏହାକୁ ଏଡ଼ାଇ ଯାଆନ୍ତୁ|ehaku edai jaantu"},
   readback: {"age": "ବୟସ {age}", "month": "ମାସ {month}", "bp": "BP {systolic} ରୁ {diastolic}", "hb": "ହିମୋଗ୍ଲୋବିନ୍ {hb}", "weight": "ଓଜନ {weight} କିଲୋ", "next": "ଫଲୋ-ଅପ୍ {next}"},
   ui: {
+    swellingBp: "ଉଚ୍ଚ ରକ୍ତଚାପ ସହିତ ଫୁଲା",
+    lowBirthWeight: "ନବଜାତ ଶିଶୁର ଓଜନ ୨.୫ କିଲୋଗ୍ରାମରୁ କମ୍",
+    babyHeat: "ନବଜାତ ଶିଶୁର ଶରୀରର ତାପମାତ୍ରା ସ୍ୱାଭାବିକ ସୀମା ବାହାରେ",
+    highFever: "ମାତୃତ୍ୱକାଳୀନ ଅତ୍ୟଧିକ ଜ୍ୱର",
+    urgent: "ଜରୁରୀ",
+    watch: "ନଜର ରଖନ୍ତୁ",
+    reviewSeverity: "ଗମ୍ଭୀରତା ଯାଞ୍ଚ କରନ୍ତୁ",
     visitType: "ଭ୍ରମଣର ପ୍ରକାର",
     anc: "ପ୍ରସବ ପୂର୍ବବର୍ତ୍ତୀ ଭ୍ରମଣ",
     pnc: "ପ୍ରସବ ପରବର୍ତ୍ତୀ ଏବଂ ନବଜାତ ଶିଶୁ ଭ୍ରମଣ",

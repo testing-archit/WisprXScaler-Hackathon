@@ -126,6 +126,13 @@ export default {
   commands: {"yes": "হৌ|hou|অদুম ওইগনি|adum oigani", "no": "নত্তে|notte|হৌদ্রে|houdre", "repeat": "অমুক হন্না হায়বিউ|amuk hanna hayabiu", "stop": "থাদোকউ|thadokou", "back": "মমাঙদা চৎলু|mamangda chatlu", "next": "মথংদা চৎলু|mathangda chatlu", "help": "মতেং পাউবিউ|mateng paubiu", "skip": "থাদোক্লগা চৎলু|thadoklaga chatlu"},
   readback: {"age": "চহি {age}", "month": "থা {month}", "bp": "BP {systolic} ওভার {diastolic}", "hb": "হিমোগ্লোবিন {hb}", "weight": "ওজন {weight} কিলো", "next": "ফলো-অপ {next}"},
   ui: {
+    swellingBp: "BP ৱাংবা অমসুং ঈ-পাকপা",
+    lowBirthWeight: "নুপীমচা অসিগী ওজন ২.৫ কেজিদগী নেমবা",
+    babyHeat: "নুপীমচা অসিগী তেম্পরেচর অসি য়েংশিনফম থোকপা রেঞ্জদগী তোঙানবা",
+    highFever: "মমাগী তেম্পরেচর ৱাংবা",
+    urgent: "খ্বাইদগী মরুওইবা",
+    watch: "য়েংশিনবীয়ু",
+    reviewSeverity: "য়েংশিনবগী চাং",
     visitType: "ভিজিট মখল",
     anc: "অান্তেনাতল ভিজিট",
     pnc: "পোস্তনাতল অমসুং ন্যু-বোর্ন ভিজিট",

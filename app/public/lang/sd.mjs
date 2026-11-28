@@ -126,6 +126,13 @@ export default {
   commands: {"yes": "ها|haan|جي ها|ji haan", "no": "نه|na|ڪونهي|konhi", "repeat": "ٻيهر ٻڌايو|beher badhayo", "stop": "روڪيو|rokyo", "back": "پويان|poyan", "next": "اڳتي|agti", "help": "مدد گهرجي|madad gharji", "skip": "ڇڏيو|chadyo"},
   readback: {"age": "عمر {age}", "month": "مهينو {month}", "bp": "بي پي {systolic} مٿي {diastolic}", "hb": "هيموگلوبن {hb}", "weight": "وزن {weight} ڪلو", "next": "فالو اپ {next}"},
   ui: {
+    swellingBp: "سوج ۽ وڌيل بلڊ پريشر",
+    lowBirthWeight: "نومولود جو وزن 2.5 ڪلو کان گهٽ",
+    babyHeat: "نومولود جو گرمي پد مقرر حد کان ٻاهر",
+    highFever: "ماءُ کي تيز بخار",
+    urgent: "ايمرجنسي",
+    watch: "نگراني",
+    reviewSeverity: "جائزو وٺو",
     visitType: "وزٽ جو قسم",
     anc: "حمل دوران چڪاس",
     pnc: "زچگي ۽ ٻار جي چڪاس",

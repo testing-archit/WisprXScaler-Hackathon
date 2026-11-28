@@ -126,6 +126,13 @@ export default {
   commands: {"yes": "ਹਾਂ ਜੀ|haan ji", "no": "ਨਹੀਂ|nahi", "repeat": "ਦੁਬਾਰਾ ਦੱਸੋ|dubara dasso", "stop": "ਰੁਕੋ|ruko", "back": "ਪਿੱਛੇ ਜਾਓ|pichhe jao", "next": "ਅੱਗੇ|agge", "help": "ਮਦਦ ਕਰੋ|madad karo", "skip": "ਛੱਡੋ|chaddo"},
   readback: {"age": "ਉਮਰ {age}", "month": "ਮਹੀਨਾ {month}", "bp": "BP {systolic} ਉੱਪਰ {diastolic}", "hb": "ਹੀਮੋਗਲੋਬਿਨ {hb}", "weight": "ਭਾਰ {weight} ਕਿਲੋ", "next": "ਫਾਲੋ-ਅੱਪ {next}"},
   ui: {
+    swellingBp: "ਸੋਜ ਦੇ ਨਾਲ ਵਧਿਆ ਹੋਇਆ ਬੀਪੀ",
+    lowBirthWeight: "ਨਵਜੰਮੇ ਬੱਚੇ ਦਾ ਭਾਰ 2.5 ਕਿਲੋ ਤੋਂ ਘੱਟ",
+    babyHeat: "ਨਵਜੰਮੇ ਬੱਚੇ ਦਾ ਤਾਪਮਾਨ ਨਿਰਧਾਰਤ ਸੀਮਾ ਤੋਂ ਬਾਹਰ",
+    highFever: "ਮਾਂ ਨੂੰ ਤੇਜ਼ ਬੁਖਾਰ",
+    urgent: "ਜ਼ਰੂਰੀ",
+    watch: "ਧਿਆਨ ਦਿਓ",
+    reviewSeverity: "ਗੰਭੀਰਤਾ ਦੀ ਸਮੀਖਿਆ",
     visitType: "ਮੁਲਾਕਾਤ ਦੀ ਕਿਸਮ",
     anc: "ਗਰਭ ਅਵਸਥਾ ਦੌਰਾਨ ਮੁਲਾਕਾਤ",
     pnc: "ਜਣੇਪੇ ਤੋਂ ਬਾਅਦ ਦੀ ਮੁਲਾਕਾਤ",

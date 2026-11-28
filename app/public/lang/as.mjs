@@ -126,6 +126,13 @@ export default {
   commands: {"yes": "হয়|hoy|পাৰো|paro", "no": "নহয়|nohoy|নাই|nai", "repeat": "আকৌ কোৱা|akou kowa|পুনৰ কোৱা|punor kowa", "stop": "ৰখা|rokha|বন্ধ কৰা|bondho kora", "back": "পিছলৈ যোৱা|picholoi jowa", "next": "পৰৱৰ্তী|poroborti", "help": "সহায় লাগে|sohay lage", "skip": "বাদ দিয়া|bad diya"},
   readback: {"age": "বয়স {age}", "month": "মাহ {month}", "bp": "BP {systolic} ওপৰত {diastolic}", "hb": "হিম'গ্লবিন {hb}", "weight": "ওজন {weight} কিলো", "next": "ফলো-আপ {next}"},
   ui: {
+    swellingBp: "উচ্চ ৰক্তচাপৰ সৈতে ফুলা",
+    lowBirthWeight: "নৱজাতকৰ ওজন ২.৫ কেজিৰ তলত",
+    babyHeat: "নৱজাতকৰ উষ্ণতা নিৰ্ধাৰিত পৰিসৰৰ বাহিৰত",
+    highFever: "মাতৃৰ উচ্চ জ্বৰ",
+    urgent: "জৰুৰী",
+    watch: "লক্ষ্য কৰক",
+    reviewSeverity: "গম্ভীৰতা পৰীক্ষা কৰক",
     visitType: "ভ্ৰমণৰ ধৰণ",
     anc: "প্ৰসৱপূৰ্ব ভ্ৰমণ",
     pnc: "প্ৰসৱোত্তৰ আৰু নৱজাতকৰ ভ্ৰমণ",

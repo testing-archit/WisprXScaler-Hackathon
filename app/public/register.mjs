@@ -1,3 +1,4 @@
+import {findFlags} from './rules.config.mjs';
 import {validateExtra} from './visit-types.mjs';
 export const workers = ['Sunita Kumari', 'Meena Devi', 'Aarti Singh'];
 const entries = [
@@ -54,23 +55,7 @@ export const signs = Object.freeze({
   abdominalPain: 'abdominalPain',
   leakingWater: 'leakingWater',
 });
-export const limits = {
-  systolic: 140,
-  diastolic: 90,
-  severeHb: 7,
-  lowHb: 11,
-  youngerAge: 18,
-  olderAge: 35,
-};
-export function reasons(v) {
-  const out = [];
-  if (v.age != null && (v.age < limits.youngerAge || v.age > limits.olderAge)) out.push('age');
-  if (v.systolic >= limits.systolic || v.diastolic >= limits.diastolic) out.push('bp');
-  if (v.hb != null && v.hb < limits.severeHb) out.push('severeHb');
-  else if (v.hb != null && v.hb < limits.lowHb) out.push('lowHb');
-  for (const sign of v.symptoms || []) if (sign !== 'swelling') out.push(sign);
-  return out;
-}
+export function reasons(v){return findFlags(v).map(r=>r.id);}
 export function validate(v, knownHouseholds=households) {
   const typeIssue=validateExtra(v);if(typeIssue)return typeIssue;
   if (!knownHouseholds.some((p) => p.id === v.person)) return 'person';

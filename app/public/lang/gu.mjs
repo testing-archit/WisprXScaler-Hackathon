@@ -126,6 +126,13 @@ export default {
   commands: {"yes": "હા|ha|જી હા|ji ha", "no": "ના|na|જી ના|ji na", "repeat": "ફરીથી કહો|farithi kaho", "stop": "બંધ કરો|bandh karo", "back": "પાછા જાઓ|pacha jao", "next": "આગળ|aagal", "help": "મદદ કરો|madad karo", "skip": "છોડી દો|chhodi do"},
   readback: {"age": "ઉંમર {age}", "month": "મહિનો {month}", "bp": "BP {systolic} / {diastolic}", "hb": "હિમોગ્લોબિન {hb}", "weight": "વજન {weight} કિલો", "next": "ફોલો-અપ {next}"},
   ui: {
+    swellingBp: "સોજો અને વધેલું બ્લડ પ્રેશર",
+    lowBirthWeight: "નવજાત શિશુનું વજન ૨.૫ કિલોથી ઓછું",
+    babyHeat: "નવજાત શિશુનું તાપમાન નિર્ધારિત મર્યાદાની બહાર",
+    highFever: "માતાને વધુ તાવ",
+    urgent: "તાત્કાલિક",
+    watch: "ધ્યાન રાખો",
+    reviewSeverity: "ગંભીરતા તપાસો",
     visitType: "મુલાકાતનો પ્રકાર",
     anc: "પ્રસૂતિ પૂર્વેની મુલાકાત",
     pnc: "પ્રસૂતિ પછીની અને નવજાત શિશુની મુલાકાત",

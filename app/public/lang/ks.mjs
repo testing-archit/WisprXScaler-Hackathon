@@ -126,6 +126,13 @@ export default {
   commands: {"yes": "ہو|ho|آہ|aah", "no": "نہ|na|کُنہِ|kuni", "repeat": "دوبارہ ؤنِو|dobara vaniv", "stop": "تھو|thov|روکِو|rokiv", "back": "واپس|vapas", "next": "آگہٕ|aagah", "help": "مدد|madad", "skip": "چھوڑِو|chhoriv"},
   readback: {"age": "عمر {age}", "month": "مہینہٕ {month}", "bp": "BP {systolic} اوور {diastolic}", "hb": "ہیموگلوبن {hb}", "weight": "وزن {weight} کلو", "next": "فالو اپ {next}"},
   ui: {
+    swellingBp: "سوج تہٕ زیٛادٕ بلڈ پریشر",
+    lowBirthWeight: "نوزائیدہ بچس ہنٛد وزن 2.5 کلو کھوتہٕ کم",
+    babyHeat: "نوزائیدہ بچس ہنٛد درجہ حرارت حدہٕ باہر",
+    highFever: "مٲجہ ہنٛد زیٛادٕ بخار",
+    urgent: "فوری",
+    watch: "نظر تھاوُن",
+    reviewSeverity: "جائزہ",
     visitType: "وِزِٹ ہٕنٛز قٕسم",
     anc: "زچہٕ وِزِٹ",
     pnc: "زچہٕ تہٕ نوزائیدہ بچس ہٕنٛز وِزِٹ",

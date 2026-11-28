@@ -126,6 +126,13 @@ export default {
   commands: {"yes": "হ্যাঁ|haan", "no": "না|na", "repeat": "আবার বলুন|abar bolun", "stop": "থামুন|thamun", "back": "পিছনে যান|pichone jan", "next": "পরবর্তী|poroborti", "help": "সাহায্য করুন|sahajjo korun", "skip": "বাদ দিন|bad din"},
   readback: {"age": "বয়স {age}", "month": "মাস {month}", "bp": "রক্তচাপ {systolic} বাই {diastolic}", "hb": "হিমোগ্লোবিন {hb}", "weight": "ওজন {weight} কেজি", "next": "ফলো-আপ {next}"},
   ui: {
+    swellingBp: "উচ্চ রক্তচাপসহ ফোলাভাব",
+    lowBirthWeight: "নবজাতকের ওজন ২.৫ কেজির নিচে",
+    babyHeat: "নবজাতকের তাপমাত্রা স্বাভাবিক সীমার বাইরে",
+    highFever: "মায়ের উচ্চ তাপমাত্রা",
+    urgent: "জরুরি",
+    watch: "পর্যবেক্ষণ",
+    reviewSeverity: "পর্যালোচনার তীব্রতা",
     visitType: "ভিজিটের ধরন",
     anc: "প্রসবপূর্ব ভিজিট",
     pnc: "প্রসব পরবর্তী এবং নবজাতকের ভিজিট",

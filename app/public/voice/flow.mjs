@@ -182,6 +182,11 @@ async function processWords(words, correction = false, autoRead = true) {
       ? ''
       : ui('checkTheTranscriptAndFillTheFieldsYouHeard');
   Object.assign(state.draft, changes);
+  const household=person(state.draft.person);
+  if(household && !correction){
+    if(state.draft.age==null && household.age!=null)state.draft.age=household.age;
+    for(const history of ['caesarean','stillbirth'])if(household[history] && !state.draft.symptoms.includes(history))state.draft.symptoms.push(history);
+  }
   state.draft.heard = correction ? (state.draft.heard + ' / ' + words).slice(-3500) : words;
   review();
   if (autoRead)

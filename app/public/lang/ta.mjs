@@ -126,6 +126,13 @@ export default {
   commands: {"yes": "ஆம்|aam|சரி|sari|ஆமா", "no": "இல்லை|illai|வேண்டாம்|vendaam", "repeat": "மீண்டும் சொல்லுங்கள்|meendum sollungal", "stop": "நிறுத்துங்கள்|niruththungal", "back": "பின்னால்|pinnaal", "next": "அடுத்து|aduththu", "help": "உதவி|udhavi", "skip": "தவிர்க்கவும்|thavirkkavum"},
   readback: {"age": "வயது {age}", "month": "மாதம் {month}", "bp": "இரத்த அழுத்தம் {systolic} மேல் {diastolic}", "hb": "ஹீமோகுளோபின்|ஹீமோகுளோபின் {hb}", "weight": "எடை {weight} கிலோ", "next": "தொடர் வருகை {next}"},
   ui: {
+    swellingBp: "வீக்கம் மற்றும் உயர் இரத்த அழுத்தம்",
+    lowBirthWeight: "பிறப்பு எடை 2.5 கிலோவிற்கும் குறைவு",
+    babyHeat: "குழந்தையின் உடல் வெப்பநிலை இயல்பு நிலைக்கு வெளியே உள்ளது",
+    highFever: "தாயின் உடல் வெப்பநிலை அதிகம்",
+    urgent: "அவசரம்",
+    watch: "கவனிக்கவும்",
+    reviewSeverity: "மதிப்பாய்வு",
     visitType: "வருகை வகை",
     anc: "மகப்பேறுக்கு முந்தைய வருகை",
     pnc: "மகப்பேறுக்கு பிந்தைய மற்றும் பச்சிளம் குழந்தை வருகை",

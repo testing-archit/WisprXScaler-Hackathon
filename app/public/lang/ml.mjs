@@ -126,6 +126,13 @@ export default {
   commands: {"yes": "അതെ|athe|ശരി|shari", "no": "അല്ല|alla|ഇല്ല|illa", "repeat": "ഒന്നുകൂടി പറയൂ|onnukoodi parayoo", "stop": "നിർത്തൂ|nirthoo", "back": "പുറകോട്ട്|purakottu", "next": "അടുത്തത്|aduthathu", "help": "സഹായം|sahaayam", "skip": "ഒഴിവാക്കുക|ozhivaakkuka"},
   readback: {"age": "പ്രായം {age}", "month": "മാസം {month}", "bp": "ബിപി {systolic} / {diastolic}", "hb": "ഹീമോഗ്ലോബിൻ {hb}", "weight": "ഭാരം {weight} കിലോ", "next": "ഫോളോ-അപ്പ് {next}"},
   ui: {
+    swellingBp: "രക്തസമ്മർദ്ദം വർദ്ധിച്ചതിനൊപ്പം നീർവീക്കം",
+    lowBirthWeight: "നവജാതശിശുവിന്റെ ഭാരം 2.5 കിലോയിൽ താഴെ",
+    babyHeat: "നവജാതശിശുവിന്റെ ശരീരതാപനില പരിധിക്ക് പുറത്ത്",
+    highFever: "അമ്മയ്ക്ക് ഉയർന്ന പനി",
+    urgent: "അടിയന്തിരം",
+    watch: "ശ്രദ്ധിക്കുക",
+    reviewSeverity: "പരിശോധനയുടെ തീവ്രത",
     visitType: "സന്ദർശന തരം",
     anc: "പ്രസവപൂർവ്വ സന്ദർശനം",
     pnc: "പ്രസവശേഷമുള്ള സന്ദർശനം",

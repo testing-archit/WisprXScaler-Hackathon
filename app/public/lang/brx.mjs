@@ -126,6 +126,13 @@ export default {
   commands: {"yes": "हय|hoy", "no": "नङा|nonga", "repeat": "फिन बुं|phin bung", "stop": "थाद'|thado", "back": "उनथिं|unthing", "next": "उननि|unni", "help": "मदद|modod", "skip": "बाद हो|bad ho"},
   readback: {"age": "बैसो {age}", "month": "दान {month}", "bp": "BP {systolic} / {diastolic}", "hb": "हेम'ग्लबिन {hb}", "weight": "ओजन {weight} किलो", "next": "फलो-आप {next}"},
   ui: {
+    swellingBp: "फुंफुंथि आरो बांनाय BP",
+    lowBirthWeight: "गथ'नि ओजन 2.5 kg नि खम",
+    babyHeat: "गथ'नि बिदामनि दुंथिया थि सिमानि बायजोआव",
+    highFever: "आयोनि गोख्रों दुंथिया",
+    urgent: "आथार",
+    watch: "नायगिर",
+    reviewSeverity: "फिन नायगिरनाय",
     visitType: "रायथायनि रोखोम",
     anc: "जायनि सिगांनि रायथाय",
     pnc: "जायनि उनाव आरो गथ'नि रायथाय",

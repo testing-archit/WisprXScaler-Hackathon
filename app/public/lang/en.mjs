@@ -126,6 +126,13 @@ export default {
   commands: {"yes": "yes|correct|confirm|confirm visit|save|save visit", "no": "no|incorrect", "repeat": "repeat|say again|read back", "stop": "stop|pause", "back": "back|go back", "next": "next|continue", "help": "help|guide", "skip": "skip|leave blank"},
   readback: {"age": "Age {age}", "month": "Month {month}", "bp": "BP {systolic} over {diastolic}", "hb": "Haemoglobin {hb}", "weight": "Weight {weight} kilos", "next": "Follow-up {next}"},
   ui: {
+    swellingBp: "Swelling with raised BP",
+    lowBirthWeight: "Newborn weight below 2.5 kg",
+    babyHeat: "Newborn temperature outside the review range",
+    highFever: "High maternal temperature",
+    urgent: "Urgent",
+    watch: "Watch",
+    reviewSeverity: "Review",
     visitType: "Visit type",
     anc: "Antenatal visit",
     pnc: "Postnatal and newborn visit",

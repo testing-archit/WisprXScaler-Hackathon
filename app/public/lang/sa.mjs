@@ -126,6 +126,13 @@ export default {
   commands: {"yes": "आम्|aam|सत्यम्|satyam", "no": "न|na|नास्ति|nasti", "repeat": "पुनर्वदतु|punarvadatu", "stop": "तिष्ठतु|tishthatu", "back": "पृष्ठतः|prishthatah", "next": "अग्रिमम्|agrimam", "help": "साहाय्यम्|sahayyam", "skip": "परित्यजतु|parityajatu"},
   readback: {"age": "वय {age}", "month": "महिना {month}", "bp": "बीपी {systolic}/{diastolic}", "hb": "हिमोग्लोबिन {hb}", "weight": "वजन {weight} किलो", "next": "फॉलो-अप {next}"},
   ui: {
+    swellingBp: "रक्तचापसह शोथः",
+    lowBirthWeight: "नवजातशिशोः भारः २.५ किग्रातः न्यूनः",
+    babyHeat: "नवजातशिशोः तापमानं निर्धारितसीमातः बहिः",
+    highFever: "मातुः उच्चज्वरः",
+    urgent: "अत्यावश्यकम्",
+    watch: "सावधानता",
+    reviewSeverity: "गंभीरतायाः समीक्षा",
     visitType: "दर्शनप्रकारः",
     anc: "प्रसवपूर्वदर्शनम्",
     pnc: "प्रसवोत्तरं नवजातशिशुदर्शनं च",

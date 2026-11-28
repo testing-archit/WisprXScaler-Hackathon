@@ -126,6 +126,13 @@ export default {
   commands: {"yes": "అవును|avunu|అవును", "no": "కాదు|kaadu", "repeat": "మళ్ళీ చెప్పండి|malli cheppandi", "stop": "ఆపండి|aapandi", "back": "వెనక్కి|venakki", "next": "తర్వాత|taruvatha", "help": "సహాయం|sahayam", "skip": "వదిలేయండి|vadileyandi"},
   readback: {"age": "వయస్సు {age}", "month": "నెల {month}", "bp": "BP {systolic}/{diastolic}", "hb": "హిమోగ్లోబిన్ {hb}", "weight": "బరువు {weight} కిలోలు", "next": "ఫాలో-అప్ {next}"},
   ui: {
+    swellingBp: "వాపు మరియు పెరిగిన రక్తపోటు",
+    lowBirthWeight: "నవజాత శిశువు బరువు 2.5 కిలోల కంటే తక్కువ",
+    babyHeat: "నవజాత శిశువు ఉష్ణోగ్రత సాధారణ పరిధిలో లేదు",
+    highFever: "తల్లికి అధిక జ్వరం",
+    urgent: "అత్యవసరం",
+    watch: "గమనించండి",
+    reviewSeverity: "తీవ్రతను సమీక్షించండి",
     visitType: "సందర్శన రకం",
     anc: "ప్రసవ పూర్వ సందర్శన",
     pnc: "ప్రసవానంతర మరియు నవజాత శిశు సందర్శన",

@@ -126,6 +126,13 @@ export default {
   commands: {"yes": "ᱦᱮᱸ|hen", "no": "ᱵᱟᱝ|bang", "repeat": "ᱟᱨᱦᱚᱸ ᱞᱟᱹᱭ ᱢᱮ|arho lay me", "stop": "ᱛᱤᱸᱜᱩᱱ ᱢᱮ|tingun me", "back": "ᱛᱟᱭᱚᱢ ᱨᱩᱣᱟᱹᱲ|tayam ruwar", "next": "ᱫᱚᱥᱟᱨ|dosar", "help": "ᱜᱚᱲᱚ|goro", "skip": "ᱵᱟᱹᱜᱤ ᱢᱮ|bagi me"},
   readback: {"age": "ᱩᱢᱮᱨ {age}", "month": "ᱪᱟᱸᱫᱚ {month}", "bp": "BP {systolic} ᱪᱮᱛᱟᱱ {diastolic}", "hb": "ᱦᱮᱢᱚᱜᱞᱚᱵᱤᱱ {hb}", "weight": "ᱦᱟᱢᱟᱞ {weight} ᱠᱤᱞᱚ", "next": "ᱯᱷᱚᱞᱚ-ᱟᱯ {next}"},
   ui: {
+    swellingBp: "ᱦᱟᱨᱛᱟ ᱵᱷᱟᱹᱨᱤ ᱟᱨ ᱨᱟᱠᱟᱵ ᱟᱠᱟᱱ BP",
+    lowBirthWeight: "ᱡᱟᱱᱟᱢ ᱚᱠᱛᱚ ᱨᱮ ᱜᱤᱫᱽᱨᱟᱹᱣᱟᱜ ᱦᱟᱢᱟᱞ ᱒.᱕ ᱠᱤᱞᱚ ᱠᱷᱚᱱ ᱠᱚᱢ",
+    babyHeat: "ᱜᱤᱫᱽᱨᱟᱹᱣᱟᱜ ᱦᱚᱲᱢᱚ ᱨᱮᱱᱟᱜ ᱞᱚᱞᱚ ᱥᱤᱢᱟᱹ ᱵᱟᱦᱨᱮ ᱨᱮ",
+    highFever: "ᱟᱭᱳᱣᱟᱜ ᱦᱚᱲᱢᱚ ᱨᱮ ᱟᱹᱰᱤ ᱡᱟᱹᱥᱛᱤ ᱞᱚᱞᱚ",
+    urgent: "ᱟᱹᱰᱤ ᱞᱟᱹᱠᱛᱤᱭᱟᱱ",
+    watch: "ᱧᱮᱞ ᱫᱚᱦᱚᱭ ᱢᱮ",
+    reviewSeverity: "ᱜᱟᱞᱚᱪ ᱨᱮᱱᱟᱜ ᱜᱟᱹᱦᱤᱨ",
     visitType: "ᱧᱮᱞ ᱨᱮᱭᱟᱜ ᱞᱮᱠᱟᱱ",
     anc: "ᱡᱟᱱᱟᱢ ᱢᱟᱬᱟᱝ ᱧᱮᱞ",
     pnc: "ᱡᱟᱱᱟᱢ ᱛᱟᱭᱚᱢ ᱟᱨ ᱜᱤᱫᱽᱨᱟᱹ ᱧᱮᱞ",
