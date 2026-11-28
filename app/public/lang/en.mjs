@@ -126,6 +126,11 @@ export default {
   commands: {"yes": "yes|correct|confirm|confirm visit|save|save visit", "no": "no|incorrect", "repeat": "repeat|say again|read back", "stop": "stop|pause", "back": "back|go back", "next": "next|continue", "help": "help|guide", "skip": "skip|leave blank"},
   readback: {"age": "Age {age}", "month": "Month {month}", "bp": "BP {systolic} over {diastolic}", "hb": "Haemoglobin {hb}", "weight": "Weight {weight} kilos", "next": "Follow-up {next}"},
   ui: {
+    incentives: "Estimated incentives",
+    incentiveNote: "Demo values. Check your state’s NHM rates.",
+    earningsQuery: "How much did I earn this month?",
+    monthlyTotal: "Estimated incentives this month: ₹{amount}",
+    activities: "Confirmed activities",
     tomorrowQuery: "Whose house should I visit tomorrow?",
     todayQuery: "Whose house should I visit today?",
     lastQuery: "Tell me the last visit for {name}",

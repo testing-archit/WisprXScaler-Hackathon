@@ -126,6 +126,11 @@ export default {
   commands: {"yes": "हय|hoy", "no": "नङा|nonga", "repeat": "फिन बुं|phin bung", "stop": "थाद'|thado", "back": "उनथिं|unthing", "next": "उननि|unni", "help": "मदद|modod", "skip": "बाद हो|bad ho"},
   readback: {"age": "बैसो {age}", "month": "दान {month}", "bp": "BP {systolic} / {diastolic}", "hb": "हेम'ग्लबिन {hb}", "weight": "ओजन {weight} किलो", "next": "फलो-आप {next}"},
   ui: {
+    incentives: "आन्दाज खालामनाय दाजाबदेरनाय",
+    incentiveNote: "दिन्थिनाय बेसेन। नोंथांनि राज्योनि NHM बेसेनखौ नायफिन।",
+    earningsQuery: "बे दानाव आं माबेसे मोनखो?",
+    monthlyTotal: "बे दानाव आन्दाज खालामनाय दाजाबदेरनाय: ₹{amount}",
+    activities: "थिसननाय हाबाफारिफोर",
     tomorrowQuery: "गाबोन आं सोरनि नआव थांनांगौ?",
     todayQuery: "दिनै आं सोरनि नआव थांनांगौ?",
     lastQuery: "{name} नि जोबथा हाबदाया माब्लामोन, बुं?",

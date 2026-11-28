@@ -126,6 +126,11 @@ export default {
   commands: {"yes": "ਹਾਂ ਜੀ|haan ji", "no": "ਨਹੀਂ|nahi", "repeat": "ਦੁਬਾਰਾ ਦੱਸੋ|dubara dasso", "stop": "ਰੁਕੋ|ruko", "back": "ਪਿੱਛੇ ਜਾਓ|pichhe jao", "next": "ਅੱਗੇ|agge", "help": "ਮਦਦ ਕਰੋ|madad karo", "skip": "ਛੱਡੋ|chaddo"},
   readback: {"age": "ਉਮਰ {age}", "month": "ਮਹੀਨਾ {month}", "bp": "BP {systolic} ਉੱਪਰ {diastolic}", "hb": "ਹੀਮੋਗਲੋਬਿਨ {hb}", "weight": "ਭਾਰ {weight} ਕਿਲੋ", "next": "ਫਾਲੋ-ਅੱਪ {next}"},
   ui: {
+    incentives: "ਅਨੁਮਾਨਿਤ ਪ੍ਰੋਤਸਾਹਨ",
+    incentiveNote: "ਡੈਮੋ ਮੁੱਲ। ਆਪਣੇ ਰਾਜ ਦੀਆਂ NHM ਦਰਾਂ ਦੀ ਜਾਂਚ ਕਰੋ।",
+    earningsQuery: "ਮੈਂ ਇਸ ਮਹੀਨੇ ਕਿੰਨੀ ਕਮਾਈ ਕੀਤੀ?",
+    monthlyTotal: "ਇਸ ਮਹੀਨੇ ਅਨੁਮਾਨਿਤ ਪ੍ਰੋਤਸਾਹਨ: ₹{amount}",
+    activities: "ਪੁਸ਼ਟੀ ਕੀਤੀਆਂ ਗਤੀਵਿਧੀਆਂ",
     tomorrowQuery: "ਮੈਨੂੰ ਕੱਲ੍ਹ ਕਿਸ ਦੇ ਘਰ ਜਾਣਾ ਚਾਹੀਦਾ ਹੈ?",
     todayQuery: "ਮੈਨੂੰ ਅੱਜ ਕਿਸ ਦੇ ਘਰ ਜਾਣਾ ਚਾਹੀਦਾ ਹੈ?",
     lastQuery: "{name} ਲਈ ਆਖਰੀ ਮੁਲਾਕਾਤ ਬਾਰੇ ਦੱਸੋ",

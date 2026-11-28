@@ -126,6 +126,11 @@ export default {
   commands: {"yes": "ہو|ho|آہ|aah", "no": "نہ|na|کُنہِ|kuni", "repeat": "دوبارہ ؤنِو|dobara vaniv", "stop": "تھو|thov|روکِو|rokiv", "back": "واپس|vapas", "next": "آگہٕ|aagah", "help": "مدد|madad", "skip": "چھوڑِو|chhoriv"},
   readback: {"age": "عمر {age}", "month": "مہینہٕ {month}", "bp": "BP {systolic} اوور {diastolic}", "hb": "ہیموگلوبن {hb}", "weight": "وزن {weight} کلو", "next": "فالو اپ {next}"},
   ui: {
+    incentives: "تخمینہ شدہ ترغیبات",
+    incentiveNote: "ڈیمو اقدار۔ اپنے ریاست کے NHM ریٹس چیک کریں۔",
+    earningsQuery: "میں نے اس مہینے کتنا کمایا؟",
+    monthlyTotal: "اس مہینے کی تخمینہ شدہ ترغیبات: ₹{amount}",
+    activities: "تصدیق شدہ سرگرمیاں",
     tomorrowQuery: "بۄ کٲژِ کٲنٛسِ ہنٛدِس گھرِ گژھہِ پٔتھہِ؟",
     todayQuery: "بۄ کٲژِ کٲنٛسِ ہنٛدِس گھرِ گژھہِ از؟",
     lastQuery: "{name} سٕنٛدِ آخری دورہٕ کُتہِ اوس؟",

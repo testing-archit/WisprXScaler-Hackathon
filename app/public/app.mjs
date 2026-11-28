@@ -1,3 +1,4 @@
+import {earnings} from './screens/earnings.mjs';
 import {referral} from './screens/referral.mjs';
 import {emergencyCard} from './screens/emergency.mjs';
 import {registration} from './screens/registration.mjs';
@@ -51,6 +52,7 @@ document.addEventListener('click', async (e) => {
       case 'language':
         openLanguagePicker();
         break;
+      case 'earnings':earnings();break;
       case 'registerWoman':registration();break;
       case 'record':
         state.draft = null;

@@ -126,6 +126,11 @@ export default {
   commands: {"yes": "అవును|avunu|అవును", "no": "కాదు|kaadu", "repeat": "మళ్ళీ చెప్పండి|malli cheppandi", "stop": "ఆపండి|aapandi", "back": "వెనక్కి|venakki", "next": "తర్వాత|taruvatha", "help": "సహాయం|sahayam", "skip": "వదిలేయండి|vadileyandi"},
   readback: {"age": "వయస్సు {age}", "month": "నెల {month}", "bp": "BP {systolic}/{diastolic}", "hb": "హిమోగ్లోబిన్ {hb}", "weight": "బరువు {weight} కిలోలు", "next": "ఫాలో-అప్ {next}"},
   ui: {
+    incentives: "అంచనా వేయబడిన ప్రోత్సాహకాలు",
+    incentiveNote: "డెమో విలువలు. మీ రాష్ట్ర NHM రేట్లను తనిఖీ చేయండి.",
+    earningsQuery: "ఈ నెలలో నేను ఎంత సంపాదించాను?",
+    monthlyTotal: "ఈ నెల అంచనా వేయబడిన ప్రోత్సాహకాలు: ₹{amount}",
+    activities: "ధృవీకరించబడిన కార్యకలాపాలు",
     tomorrowQuery: "రేపు నేను ఎవరి ఇంటికి వెళ్ళాలి?",
     todayQuery: "ఈరోజు నేను ఎవరి ఇంటికి వెళ్ళాలి?",
     lastQuery: "{name} కి చివరి సందర్శన ఎప్పుడు?",

@@ -126,6 +126,11 @@ export default {
   commands: {"yes": "അതെ|athe|ശരി|shari", "no": "അല്ല|alla|ഇല്ല|illa", "repeat": "ഒന്നുകൂടി പറയൂ|onnukoodi parayoo", "stop": "നിർത്തൂ|nirthoo", "back": "പുറകോട്ട്|purakottu", "next": "അടുത്തത്|aduthathu", "help": "സഹായം|sahaayam", "skip": "ഒഴിവാക്കുക|ozhivaakkuka"},
   readback: {"age": "പ്രായം {age}", "month": "മാസം {month}", "bp": "ബിപി {systolic} / {diastolic}", "hb": "ഹീമോഗ്ലോബിൻ {hb}", "weight": "ഭാരം {weight} കിലോ", "next": "ഫോളോ-അപ്പ് {next}"},
   ui: {
+    incentives: "കണക്കാക്കിയ ആനുകൂല്യങ്ങൾ",
+    incentiveNote: "ഡെമോ മൂല്യങ്ങൾ. നിങ്ങളുടെ സംസ്ഥാനത്തെ NHM നിരക്കുകൾ പരിശോധിക്കുക.",
+    earningsQuery: "ഈ മാസം എനിക്ക് എത്ര ലഭിച്ചു?",
+    monthlyTotal: "ഈ മാസത്തെ കണക്കാക്കിയ ആനുകൂല്യങ്ങൾ: ₹{amount}",
+    activities: "സ്ഥിരീകരിച്ച പ്രവർത്തനങ്ങൾ",
     tomorrowQuery: "നാളെ ഞാൻ ആരുടെ വീട്ടിലാണ് സന്ദർശിക്കേണ്ടത്?",
     todayQuery: "ഇന്ന് ഞാൻ ആരുടെ വീട്ടിലാണ് സന്ദർശിക്കേണ്ടത്?",
     lastQuery: "{name}-ന്റെ അവസാന സന്ദർശനം എപ്പോഴായിരുന്നു?",

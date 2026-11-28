@@ -126,6 +126,11 @@ export default {
   commands: {"yes": "হ্যাঁ|haan", "no": "না|na", "repeat": "আবার বলুন|abar bolun", "stop": "থামুন|thamun", "back": "পিছনে যান|pichone jan", "next": "পরবর্তী|poroborti", "help": "সাহায্য করুন|sahajjo korun", "skip": "বাদ দিন|bad din"},
   readback: {"age": "বয়স {age}", "month": "মাস {month}", "bp": "রক্তচাপ {systolic} বাই {diastolic}", "hb": "হিমোগ্লোবিন {hb}", "weight": "ওজন {weight} কেজি", "next": "ফলো-আপ {next}"},
   ui: {
+    incentives: "আনুমানিক প্রণোদনা",
+    incentiveNote: "ডেমো মান। আপনার রাজ্যের NHM হার পরীক্ষা করুন।",
+    earningsQuery: "এই মাসে আমি কত আয় করেছি?",
+    monthlyTotal: "এই মাসে আনুমানিক প্রণোদনা: ₹{amount}",
+    activities: "নিশ্চিত করা কার্যক্রম",
     tomorrowQuery: "আগামীকাল আমার কার বাড়িতে যাওয়া উচিত?",
     todayQuery: "আজ আমার কার বাড়িতে যাওয়া উচিত?",
     lastQuery: "{name}-এর শেষ ভিজিট সম্পর্কে বলুন",

@@ -126,6 +126,11 @@ export default {
   commands: {"yes": "ಹೌದು|haudu|ಹೌದು|ಸರಿ", "no": "ಇಲ್ಲ|illa", "repeat": "ಮತ್ತೆ ಹೇಳಿ|matte heli", "stop": "ನಿಲ್ಲಿಸಿ|nillisi", "back": "ಹಿಂದಕ್ಕೆ|hindakke", "next": "ಮುಂದಕ್ಕೆ|mundakke", "help": "ಸಹಾಯ|sahaaya", "skip": "ಬಿಟ್ಟುಬಿಡಿ|bittubidi"},
   readback: {"age": "ವಯಸ್ಸು {age}", "month": "ತಿಂಗಳು {month}", "bp": "ಬಿಪಿ {systolic} / {diastolic}", "hb": "ಹಿಮೋಗ್ಲೋಬಿನ್ {hb}", "weight": "ತೂಕ {weight} ಕೆಜಿ", "next": "ಫಾಲೋ-ಅಪ್ {next}"},
   ui: {
+    incentives: "ಅಂದಾಜು ಪ್ರೋತ್ಸಾಹಕಗಳು",
+    incentiveNote: "ಡೆಮೊ ಮೌಲ್ಯಗಳು. ನಿಮ್ಮ ರಾಜ್ಯದ NHM ದರಗಳನ್ನು ಪರಿಶೀಲಿಸಿ.",
+    earningsQuery: "ಈ ತಿಂಗಳು ನಾನು ಎಷ್ಟು ಗಳಿಸಿದ್ದೇನೆ?",
+    monthlyTotal: "ಈ ತಿಂಗಳ ಅಂದಾಜು ಪ್ರೋತ್ಸಾಹಕಗಳು: ₹{amount}",
+    activities: "ಖಚಿತಪಡಿಸಿದ ಚಟುವಟಿಕೆಗಳು",
     tomorrowQuery: "ನಾಳೆ ನಾನು ಯಾರ ಮನೆಗೆ ಭೇಟಿ ನೀಡಬೇಕು?",
     todayQuery: "ಇಂದು ನಾನು ಯಾರ ಮನೆಗೆ ಭೇಟಿ ನೀಡಬೇಕು?",
     lastQuery: "{name} ಅವರ ಕೊನೆಯ ಭೇಟಿಯ ವಿವರ ತಿಳಿಸಿ",

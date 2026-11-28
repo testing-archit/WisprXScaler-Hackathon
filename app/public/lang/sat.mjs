@@ -126,6 +126,11 @@ export default {
   commands: {"yes": "ᱦᱮᱸ|hen", "no": "ᱵᱟᱝ|bang", "repeat": "ᱟᱨᱦᱚᱸ ᱞᱟᱹᱭ ᱢᱮ|arho lay me", "stop": "ᱛᱤᱸᱜᱩᱱ ᱢᱮ|tingun me", "back": "ᱛᱟᱭᱚᱢ ᱨᱩᱣᱟᱹᱲ|tayam ruwar", "next": "ᱫᱚᱥᱟᱨ|dosar", "help": "ᱜᱚᱲᱚ|goro", "skip": "ᱵᱟᱹᱜᱤ ᱢᱮ|bagi me"},
   readback: {"age": "ᱩᱢᱮᱨ {age}", "month": "ᱪᱟᱸᱫᱚ {month}", "bp": "BP {systolic} ᱪᱮᱛᱟᱱ {diastolic}", "hb": "ᱦᱮᱢᱚᱜᱞᱚᱵᱤᱱ {hb}", "weight": "ᱦᱟᱢᱟᱞ {weight} ᱠᱤᱞᱚ", "next": "ᱯᱷᱚᱞᱚ-ᱟᱯ {next}"},
   ui: {
+    incentives: "ᱟᱢᱫᱟᱡᱽ ᱯᱨᱚᱛᱥᱟᱦᱚᱱ",
+    incentiveNote: "ᱰᱮᱢᱚ ᱢᱟᱱ᱾ ᱟᱢᱟᱜ ᱯᱚᱱᱚᱛ ᱨᱮᱱᱟᱜ NHM ᱫᱚᱨ ᱧᱮᱞ ᱢᱮ᱾",
+    earningsQuery: "ᱱᱚᱣᱟ ᱪᱟᱸᱫᱚ ᱤᱧ ᱛᱤᱱᱟᱹᱜ ᱤᱧ ᱟᱨᱡᱟᱣ ᱠᱮᱫᱟ?",
+    monthlyTotal: "ᱱᱚᱣᱟ ᱪᱟᱸᱫᱚ ᱟᱢᱫᱟᱡᱽ ᱯᱨᱚᱛᱥᱟᱦᱚᱱ: ₹{amount}",
+    activities: "ᱠᱷᱟᱹᱛᱤᱨ ᱠᱟᱹᱢᱤᱦᱚᱨᱟᱠᱚ",
     tomorrowQuery: "ᱜᱟᱯᱟ ᱤᱧ ᱚᱠᱚᱭᱟᱜ ᱚᱲᱟᱜ ᱤᱧ ᱥᱮᱱᱚᱜᱼᱟ?",
     todayQuery: "ᱛᱮᱦᱮᱧ ᱤᱧ ᱚᱠᱚᱭᱟᱜ ᱚᱲᱟᱜ ᱤᱧ ᱥᱮᱱᱚᱜᱼᱟ?",
     lastQuery: "{name} ᱟᱜ ᱢᱩᱪᱟᱹᱫ ᱧᱟᱯᱟᱢ ᱨᱮᱱᱟᱜ ᱠᱟᱛᱷᱟ ᱞᱟᱹᱭ ᱢᱮ",

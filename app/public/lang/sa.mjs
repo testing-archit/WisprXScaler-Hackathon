@@ -126,6 +126,11 @@ export default {
   commands: {"yes": "आम्|aam|सत्यम्|satyam", "no": "न|na|नास्ति|nasti", "repeat": "पुनर्वदतु|punarvadatu", "stop": "तिष्ठतु|tishthatu", "back": "पृष्ठतः|prishthatah", "next": "अग्रिमम्|agrimam", "help": "साहाय्यम्|sahayyam", "skip": "परित्यजतु|parityajatu"},
   readback: {"age": "वय {age}", "month": "महिना {month}", "bp": "बीपी {systolic}/{diastolic}", "hb": "हिमोग्लोबिन {hb}", "weight": "वजन {weight} किलो", "next": "फॉलो-अप {next}"},
   ui: {
+    incentives: "अनुमानित प्रोत्साहनम्",
+    incentiveNote: "प्रात्यक्षिकमूल्यानि। भवत्याः राज्यस्य NHM दरानां जाँचं कुर्वन्तु।",
+    earningsQuery: "अस्मिन् मासे मया कियत् अर्जितम्?",
+    monthlyTotal: "अस्मिन् मासे अनुमानित प्रोत्साहनम्: ₹{amount}",
+    activities: "पुष्टानि कार्याणि",
     tomorrowQuery: "श्वः कस्य गृहं मया गन्तव्यम्?",
     todayQuery: "अद्य कस्य गृहं मया गन्तव्यम्?",
     lastQuery: "{name} इत्यस्य अन्तिमभ्रमणं कथयतु",

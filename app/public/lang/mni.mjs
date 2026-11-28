@@ -126,6 +126,11 @@ export default {
   commands: {"yes": "হৌ|hou|অদুম ওইগনি|adum oigani", "no": "নত্তে|notte|হৌদ্রে|houdre", "repeat": "অমুক হন্না হায়বিউ|amuk hanna hayabiu", "stop": "থাদোকউ|thadokou", "back": "মমাঙদা চৎলু|mamangda chatlu", "next": "মথংদা চৎলু|mathangda chatlu", "help": "মতেং পাউবিউ|mateng paubiu", "skip": "থাদোক্লগা চৎলু|thadoklaga chatlu"},
   readback: {"age": "চহি {age}", "month": "থা {month}", "bp": "BP {systolic} ওভার {diastolic}", "hb": "হিমোগ্লোবিন {hb}", "weight": "ওজন {weight} কিলো", "next": "ফলো-অপ {next}"},
   ui: {
+    incentives: "খল্লিবা ইনসেন্টিভশিং",
+    incentiveNote: "ডেমো ভেল্যুশিং। অদোমগী স্তেতকী NHM রেতশিং চেক তৌবীয়ু।",
+    earningsQuery: "ঙসিগী থা অসিদা ঐহাক্না করম কয়া লুপা ফংখিবগে?",
+    monthlyTotal: "ঙসিগী থা অসিগী খল্লিবা ইনসেন্টিভশিং: ₹{amount}",
+    activities: "কনফর্ম তৌবা এক্টিভিটিশিং",
     tomorrowQuery: "থৌরম অসিগীদমক অয়ুক ঐনা কনাগী য়ুমদা চৎকদগে?",
     todayQuery: "ঙসি ঐনা কনাগী য়ুমদা চৎকদগে?",
     lastQuery: "{name} গী অরোইবা চৎখিবা অদু হায়বীয়ু",

@@ -126,6 +126,11 @@ export default {
   commands: {"yes": "हुन्छ|hunchha|हजुर|hajur", "no": "हुँदैन|hundaina|छैन|chhaina", "repeat": "फेरि भन्नुहोस्|pheri bhannuhos", "stop": "रोक्नुहोस्|roknuhos", "back": "पछाडि|pachhadi", "next": "अर्को|arko", "help": "मद्दत|maddat", "skip": "छोड्नुहोस्|chhodnuhos"},
   readback: {"age": "उमेर {age}", "month": "महिना {month}", "bp": "BP {systolic}/{diastolic}", "hb": "हेमोग्लोबिन {hb}", "weight": "तौल {weight} किलो", "next": "फलो-अप {next}"},
   ui: {
+    incentives: "अनुमानित प्रोत्साहन",
+    incentiveNote: "डेमो मानहरू। तपाईंको राज्यको NHM दरहरू जाँच गर्नुहोस्।",
+    earningsQuery: "मैले यो महिना कति कमाए?",
+    monthlyTotal: "यस महिनाको अनुमानित प्रोत्साहन: ₹{amount}",
+    activities: "पुष्टि गरिएका गतिविधिहरू",
     tomorrowQuery: "भोलि मैले कसको घरमा भ्रमण गर्नुपर्छ?",
     todayQuery: "आज मैले कसको घरमा भ्रमण गर्नुपर्छ?",
     lastQuery: "{name} को अन्तिम भ्रमणको बारेमा जानकारी दिनुहोस्",

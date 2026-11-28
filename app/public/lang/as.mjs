@@ -126,6 +126,11 @@ export default {
   commands: {"yes": "হয়|hoy|পাৰো|paro", "no": "নহয়|nohoy|নাই|nai", "repeat": "আকৌ কোৱা|akou kowa|পুনৰ কোৱা|punor kowa", "stop": "ৰখা|rokha|বন্ধ কৰা|bondho kora", "back": "পিছলৈ যোৱা|picholoi jowa", "next": "পৰৱৰ্তী|poroborti", "help": "সহায় লাগে|sohay lage", "skip": "বাদ দিয়া|bad diya"},
   readback: {"age": "বয়স {age}", "month": "মাহ {month}", "bp": "BP {systolic} ওপৰত {diastolic}", "hb": "হিম'গ্লবিন {hb}", "weight": "ওজন {weight} কিলো", "next": "ফলো-আপ {next}"},
   ui: {
+    incentives: "অনুমানিত প্ৰেৰণামূলক ধন",
+    incentiveNote: "ডেমো মান। আপোনাৰ ৰাজ্যৰ NHM হাৰ পৰীক্ষা কৰক।",
+    earningsQuery: "এই মাহত মই কিমান উপাৰ্জন কৰিলোঁ?",
+    monthlyTotal: "এই মাহৰ অনুমানিত প্ৰেৰণামূলক ধন: ₹{amount}",
+    activities: "নিশ্চিত কৰা কাৰ্যকলাপসমূহ",
     tomorrowQuery: "কালি মই কাৰ ঘৰলৈ যাব লাগে?",
     todayQuery: "আজি মই কাৰ ঘৰলৈ যাব লাগে?",
     lastQuery: "{name}-ৰ শেষ ভ্ৰমণৰ বিষয়ে জনাওক",

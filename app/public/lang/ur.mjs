@@ -126,6 +126,11 @@ export default {
   commands: {"yes": "جی ہاں|ji haan", "no": "جی نہیں|ji nahi", "repeat": "دہرائیں|dohrayein", "stop": "رکیں|rukein", "back": "واپس|wapas", "next": "اگلا|agla", "help": "مدد|madad", "skip": "چھوڑیں|chhorein"},
   readback: {"age": "عمر {age}", "month": "مہینہ {month}", "bp": "بی پی {systolic} بٹا {diastolic}", "hb": "ہیموگلوبن {hb}", "weight": "وزن {weight} کلو", "next": "فالو اپ {next}"},
   ui: {
+    incentives: "تخمینی مراعات",
+    incentiveNote: "ڈیمو اقدار۔ اپنی ریاست کے NHM ریٹس چیک کریں۔",
+    earningsQuery: "میں نے اس مہینے کتنی کمائی کی؟",
+    monthlyTotal: "اس مہینے کی تخمینی مراعات: ₹{amount}",
+    activities: "تصدیق شدہ سرگرمیاں",
     tomorrowQuery: "کل مجھے کس کے گھر جانا چاہیے؟",
     todayQuery: "آج مجھے کس کے گھر جانا چاہیے؟",
     lastQuery: "{name} کے آخری دورے کے بارے میں بتائیں",

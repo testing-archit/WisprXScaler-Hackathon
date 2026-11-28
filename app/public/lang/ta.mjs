@@ -126,6 +126,11 @@ export default {
   commands: {"yes": "ஆம்|aam|சரி|sari|ஆமா", "no": "இல்லை|illai|வேண்டாம்|vendaam", "repeat": "மீண்டும் சொல்லுங்கள்|meendum sollungal", "stop": "நிறுத்துங்கள்|niruththungal", "back": "பின்னால்|pinnaal", "next": "அடுத்து|aduththu", "help": "உதவி|udhavi", "skip": "தவிர்க்கவும்|thavirkkavum"},
   readback: {"age": "வயது {age}", "month": "மாதம் {month}", "bp": "இரத்த அழுத்தம் {systolic} மேல் {diastolic}", "hb": "ஹீமோகுளோபின்|ஹீமோகுளோபின் {hb}", "weight": "எடை {weight} கிலோ", "next": "தொடர் வருகை {next}"},
   ui: {
+    incentives: "மதிப்பிடப்பட்ட ஊக்கத்தொகைகள்",
+    incentiveNote: "மாதிரி மதிப்புகள். உங்கள் மாநிலத்தின் NHM விகிதங்களைச் சரிபார்க்கவும்.",
+    earningsQuery: "இந்த மாதம் நான் எவ்வளவு சம்பாதித்தேன்?",
+    monthlyTotal: "இந்த மாதத்திற்கான மதிப்பிடப்பட்ட ஊக்கத்தொகைகள்: ₹{amount}",
+    activities: "உறுதிப்படுத்தப்பட்ட செயல்பாடுகள்",
     tomorrowQuery: "நாளை நான் யாருடைய வீட்டிற்குச் செல்ல வேண்டும்?",
     todayQuery: "இன்று நான் யாருடைய வீட்டிற்குச் செல்ல வேண்டும்?",
     lastQuery: "{name}-இன் கடைசி வருகை விவரத்தைக் கூறு",

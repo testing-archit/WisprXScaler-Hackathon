@@ -1,3 +1,4 @@
+import {earnings} from '../screens/earnings.mjs';
 import {plannerIntent,weeklyCount} from '../planner.mjs';
 import {workerVisits} from '../screens/home.mjs';
 import {referral} from '../screens/referral.mjs';
@@ -129,6 +130,7 @@ async function processWords(words, correction = false, autoRead = true) {
     review(true);
     return;
   }
+  if(!correction && (text===normalize(ui('earningsQuery')) || /mahine ki kamai|महीने की कमाई|earn.*this month/u.test(text))){earnings();return;}
   const intent=!correction&&plannerIntent(words,state.dictation,findPeople(words));
   if(intent==='week'){navigateTo('home');const msg=ui('weekCount',{count:weeklyCount(workerVisits())});toast(msg);speak(msg,state.dictation);return;}
   if(intent==='today'||intent==='tomorrow'){

@@ -126,6 +126,11 @@ export default {
   commands: {"yes": "हो|ho", "no": "नाही|nahi", "repeat": "परत सांगा|parat sanga", "stop": "थांबा|thamba", "back": "मागे|mage", "next": "पुढे|pudhe", "help": "मदत|madat", "skip": "सोडून द्या|sodun dya"},
   readback: {"age": "पिराय {age}", "month": "म्हयनो {month}", "bp": "BP {systolic}/{diastolic}", "hb": "हिमोग्लोबिन {hb}", "weight": "वजन {weight} किलो", "next": "फॉलो-अप {next}"},
   ui: {
+    incentives: "अंदाजित प्रोत्साहन",
+    incentiveNote: "डेमो मूल्ये. तुमच्या राज्याचे NHM दर तपासा.",
+    earningsQuery: "या महिन्यात मी किती कमावले?",
+    monthlyTotal: "या महिन्यातील अंदाजित प्रोत्साहन: ₹{amount}",
+    activities: "निश्चित केलेल्या क्रियाकलाप",
     tomorrowQuery: "फाल्यां हांवें कोणाच्या घरा भेट दिवंक जाय?",
     todayQuery: "आयज हांवें कोणाच्या घरा भेट दिवंक जाय?",
     lastQuery: "{name} हांची निमणी भेट केन्ना जाल्ली, ती सांगा",

@@ -126,6 +126,11 @@ export default {
   commands: {"yes": "हँ|han|जी|ji", "no": "नाही|nahi", "repeat": "फेरू कहू|pheru kahu", "stop": "रुकू|ruku", "back": "पाछा|pachha", "next": "आगु|aagu", "help": "मदद|madad", "skip": "छोड़ू|chhodu"},
   readback: {"age": "उम्र {age}", "month": "महिना {month}", "bp": "BP {systolic} बटा {diastolic}", "hb": "हीमोग्लोबिन {hb}", "weight": "वजन {weight} किलो", "next": "फॉलो-अप {next}"},
   ui: {
+    incentives: "अनुमानित प्रोत्साहन",
+    incentiveNote: "डेमो मान। अपन राज्यक NHM दरक जाँच करू।",
+    earningsQuery: "एहि महिना हम कतेक अर्जित केलहुँ?",
+    monthlyTotal: "एहि महिना अनुमानित प्रोत्साहन: ₹{amount}",
+    activities: "पुष्ट गतिविधि",
     tomorrowQuery: "काल्हि हमरा ककर घर जाइत अछि?",
     todayQuery: "आइ हमरा ककर घर जाइत अछि?",
     lastQuery: "{name} क' लेल अंतिम भेंट क' बारे में बताउ",

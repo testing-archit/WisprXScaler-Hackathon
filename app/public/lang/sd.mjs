@@ -126,6 +126,11 @@ export default {
   commands: {"yes": "ها|haan|جي ها|ji haan", "no": "نه|na|ڪونهي|konhi", "repeat": "ٻيهر ٻڌايو|beher badhayo", "stop": "روڪيو|rokyo", "back": "پويان|poyan", "next": "اڳتي|agti", "help": "مدد گهرجي|madad gharji", "skip": "ڇڏيو|chadyo"},
   readback: {"age": "عمر {age}", "month": "مهينو {month}", "bp": "بي پي {systolic} مٿي {diastolic}", "hb": "هيموگلوبن {hb}", "weight": "وزن {weight} ڪلو", "next": "فالو اپ {next}"},
   ui: {
+    incentives: "تخميني ترغيبون",
+    incentiveNote: "ڊيمو قدر. پنهنجي رياست جي NHM جي شرحن کي چيڪ ڪريو.",
+    earningsQuery: "مون هن مهيني ڪيتري ڪمائي ڪئي آهي؟",
+    monthlyTotal: "هن مهيني جي تخميني ترغيبون: ₹{amount}",
+    activities: "تصديق ٿيل سرگرميون",
     tomorrowQuery: "مون کي سڀاڻي ڪنهن جي گهر وڃڻ گهرجي؟",
     todayQuery: "مون کي اڄ ڪنهن جي گهر وڃڻ گهرجي؟",
     lastQuery: "{name} جي آخري دوري بابت ٻڌايو",
