@@ -126,6 +126,11 @@ export default {
   commands: {"yes": "हो|ho", "no": "नाही|nahi", "repeat": "परत सांगा|parat sanga", "stop": "थांबा|thamba", "back": "मागे|mage", "next": "पुढे|pudhe", "help": "मदत|madat", "skip": "सोडून द्या|sodun dya"},
   readback: {"age": "पिराय {age}", "month": "म्हयनो {month}", "bp": "BP {systolic}/{diastolic}", "hb": "हिमोग्लोबिन {hb}", "weight": "वजन {weight} किलो", "next": "फॉलो-अप {next}"},
   ui: {
+    tomorrowQuery: "फाल्यां हांवें कोणाच्या घरा भेट दिवंक जाय?",
+    todayQuery: "आयज हांवें कोणाच्या घरा भेट दिवंक जाय?",
+    lastQuery: "{name} हांची निमणी भेट केन्ना जाल्ली, ती सांगा",
+    weekQuery: "ह्या सप्तकांत किते जाणांक चड धोको (high-risk) आसा?",
+    weekCount: "ह्या सप्तकांत चड धोक्याचीं (high-risk) घरा: {count}",
     referralSlip: "रेफरल स्लिप",
     facilityLanguage: "सुविधेची भास",
     referred: "रेफर केला",

@@ -126,6 +126,11 @@ export default {
   commands: {"yes": "आम्|aam|सत्यम्|satyam", "no": "न|na|नास्ति|nasti", "repeat": "पुनर्वदतु|punarvadatu", "stop": "तिष्ठतु|tishthatu", "back": "पृष्ठतः|prishthatah", "next": "अग्रिमम्|agrimam", "help": "साहाय्यम्|sahayyam", "skip": "परित्यजतु|parityajatu"},
   readback: {"age": "वय {age}", "month": "महिना {month}", "bp": "बीपी {systolic}/{diastolic}", "hb": "हिमोग्लोबिन {hb}", "weight": "वजन {weight} किलो", "next": "फॉलो-अप {next}"},
   ui: {
+    tomorrowQuery: "श्वः कस्य गृहं मया गन्तव्यम्?",
+    todayQuery: "अद्य कस्य गृहं मया गन्तव्यम्?",
+    lastQuery: "{name} इत्यस्य अन्तिमभ्रमणं कथयतु",
+    weekQuery: "अस्मिन् सप्ताहे कति उच्च-जोखिम-प्रकरणाानि सन्ति?",
+    weekCount: "अस्मिन् सप्ताहे उच्च-जोखिम-गृहाणि: {count}",
     referralSlip: "सन्दर्भ-पत्रम्",
     facilityLanguage: "सुविधा-भाषा",
     referred: "सन्दर्भितम्",

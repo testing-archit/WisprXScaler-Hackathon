@@ -126,6 +126,11 @@ export default {
   commands: {"yes": "അതെ|athe|ശരി|shari", "no": "അല്ല|alla|ഇല്ല|illa", "repeat": "ഒന്നുകൂടി പറയൂ|onnukoodi parayoo", "stop": "നിർത്തൂ|nirthoo", "back": "പുറകോട്ട്|purakottu", "next": "അടുത്തത്|aduthathu", "help": "സഹായം|sahaayam", "skip": "ഒഴിവാക്കുക|ozhivaakkuka"},
   readback: {"age": "പ്രായം {age}", "month": "മാസം {month}", "bp": "ബിപി {systolic} / {diastolic}", "hb": "ഹീമോഗ്ലോബിൻ {hb}", "weight": "ഭാരം {weight} കിലോ", "next": "ഫോളോ-അപ്പ് {next}"},
   ui: {
+    tomorrowQuery: "നാളെ ഞാൻ ആരുടെ വീട്ടിലാണ് സന്ദർശിക്കേണ്ടത്?",
+    todayQuery: "ഇന്ന് ഞാൻ ആരുടെ വീട്ടിലാണ് സന്ദർശിക്കേണ്ടത്?",
+    lastQuery: "{name}-ന്റെ അവസാന സന്ദർശനം എപ്പോഴായിരുന്നു?",
+    weekQuery: "ഈ ആഴ്ച എത്ര ഹൈ-റിസ്ക് കേസുകളുണ്ട്?",
+    weekCount: "ഈ ആഴ്ചയിലെ ഹൈ-റിസ്ക് കുടുംബങ്ങൾ: {count}",
     referralSlip: "റഫറൽ സ്ലിപ്പ്",
     facilityLanguage: "സ്ഥാപനത്തിലെ ഭാഷ",
     referred: "റഫർ ചെയ്തു",

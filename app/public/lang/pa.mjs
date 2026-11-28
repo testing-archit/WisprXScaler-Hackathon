@@ -126,6 +126,11 @@ export default {
   commands: {"yes": "ਹਾਂ ਜੀ|haan ji", "no": "ਨਹੀਂ|nahi", "repeat": "ਦੁਬਾਰਾ ਦੱਸੋ|dubara dasso", "stop": "ਰੁਕੋ|ruko", "back": "ਪਿੱਛੇ ਜਾਓ|pichhe jao", "next": "ਅੱਗੇ|agge", "help": "ਮਦਦ ਕਰੋ|madad karo", "skip": "ਛੱਡੋ|chaddo"},
   readback: {"age": "ਉਮਰ {age}", "month": "ਮਹੀਨਾ {month}", "bp": "BP {systolic} ਉੱਪਰ {diastolic}", "hb": "ਹੀਮੋਗਲੋਬਿਨ {hb}", "weight": "ਭਾਰ {weight} ਕਿਲੋ", "next": "ਫਾਲੋ-ਅੱਪ {next}"},
   ui: {
+    tomorrowQuery: "ਮੈਨੂੰ ਕੱਲ੍ਹ ਕਿਸ ਦੇ ਘਰ ਜਾਣਾ ਚਾਹੀਦਾ ਹੈ?",
+    todayQuery: "ਮੈਨੂੰ ਅੱਜ ਕਿਸ ਦੇ ਘਰ ਜਾਣਾ ਚਾਹੀਦਾ ਹੈ?",
+    lastQuery: "{name} ਲਈ ਆਖਰੀ ਮੁਲਾਕਾਤ ਬਾਰੇ ਦੱਸੋ",
+    weekQuery: "ਇਸ ਹਫ਼ਤੇ ਕਿੰਨੇ ਉੱਚ-ਜੋਖਮ ਵਾਲੇ ਕੇਸ ਹਨ?",
+    weekCount: "ਇਸ ਹਫ਼ਤੇ ਉੱਚ-ਜੋਖਮ ਵਾਲੇ ਪਰਿਵਾਰ: {count}",
     referralSlip: "ਰੈਫਰਲ ਸਲਿੱਪ",
     facilityLanguage: "ਸਹੂਲਤ ਦੀ ਭਾਸ਼ਾ",
     referred: "ਰੈਫਰ ਕੀਤਾ ਗਿਆ",

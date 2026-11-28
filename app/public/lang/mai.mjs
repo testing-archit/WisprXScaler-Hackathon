@@ -126,6 +126,11 @@ export default {
   commands: {"yes": "हँ|han|जी|ji", "no": "नाही|nahi", "repeat": "फेरू कहू|pheru kahu", "stop": "रुकू|ruku", "back": "पाछा|pachha", "next": "आगु|aagu", "help": "मदद|madad", "skip": "छोड़ू|chhodu"},
   readback: {"age": "उम्र {age}", "month": "महिना {month}", "bp": "BP {systolic} बटा {diastolic}", "hb": "हीमोग्लोबिन {hb}", "weight": "वजन {weight} किलो", "next": "फॉलो-अप {next}"},
   ui: {
+    tomorrowQuery: "काल्हि हमरा ककर घर जाइत अछि?",
+    todayQuery: "आइ हमरा ककर घर जाइत अछि?",
+    lastQuery: "{name} क' लेल अंतिम भेंट क' बारे में बताउ",
+    weekQuery: "एहि सप्ताह में कतेक उच्च-जोखिम वाला मामला अछि?",
+    weekCount: "एहि सप्ताह में उच्च-जोखिम वाला परिवार: {count}",
     referralSlip: "रेफरल स्लिप",
     facilityLanguage: "सुविधाक भाषा",
     referred: "रेफर कएल गेल",

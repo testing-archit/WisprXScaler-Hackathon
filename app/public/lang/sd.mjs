@@ -126,6 +126,11 @@ export default {
   commands: {"yes": "ها|haan|جي ها|ji haan", "no": "نه|na|ڪونهي|konhi", "repeat": "ٻيهر ٻڌايو|beher badhayo", "stop": "روڪيو|rokyo", "back": "پويان|poyan", "next": "اڳتي|agti", "help": "مدد گهرجي|madad gharji", "skip": "ڇڏيو|chadyo"},
   readback: {"age": "عمر {age}", "month": "مهينو {month}", "bp": "بي پي {systolic} مٿي {diastolic}", "hb": "هيموگلوبن {hb}", "weight": "وزن {weight} ڪلو", "next": "فالو اپ {next}"},
   ui: {
+    tomorrowQuery: "مون کي سڀاڻي ڪنهن جي گهر وڃڻ گهرجي؟",
+    todayQuery: "مون کي اڄ ڪنهن جي گهر وڃڻ گهرجي؟",
+    lastQuery: "{name} جي آخري دوري بابت ٻڌايو",
+    weekQuery: "هن هفتي ڪيترا هاءِ رسڪ ڪيس آهن؟",
+    weekCount: "هن هفتي هاءِ رسڪ گهر: {count}",
     referralSlip: "ريفرل سلپ",
     facilityLanguage: "سهولت جي ٻولي",
     referred: "ريفر ڪيو ويو",

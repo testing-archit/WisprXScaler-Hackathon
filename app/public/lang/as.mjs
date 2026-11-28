@@ -126,6 +126,11 @@ export default {
   commands: {"yes": "হয়|hoy|পাৰো|paro", "no": "নহয়|nohoy|নাই|nai", "repeat": "আকৌ কোৱা|akou kowa|পুনৰ কোৱা|punor kowa", "stop": "ৰখা|rokha|বন্ধ কৰা|bondho kora", "back": "পিছলৈ যোৱা|picholoi jowa", "next": "পৰৱৰ্তী|poroborti", "help": "সহায় লাগে|sohay lage", "skip": "বাদ দিয়া|bad diya"},
   readback: {"age": "বয়স {age}", "month": "মাহ {month}", "bp": "BP {systolic} ওপৰত {diastolic}", "hb": "হিম'গ্লবিন {hb}", "weight": "ওজন {weight} কিলো", "next": "ফলো-আপ {next}"},
   ui: {
+    tomorrowQuery: "কালি মই কাৰ ঘৰলৈ যাব লাগে?",
+    todayQuery: "আজি মই কাৰ ঘৰলৈ যাব লাগে?",
+    lastQuery: "{name}-ৰ শেষ ভ্ৰমণৰ বিষয়ে জনাওক",
+    weekQuery: "এই সপ্তাহত কিমানটা উচ্চ-ঝুঁকিপূৰ্ণ কেছ আছে?",
+    weekCount: "এই সপ্তাহত উচ্চ-ঝুঁকিপূৰ্ণ পৰিয়ালৰ সংখ্যা: {count}",
     referralSlip: "ৰেফাৰেল স্লিপ",
     facilityLanguage: "স্বাস্থ্যকেন্দ্ৰৰ ভাষা",
     referred: "ৰেফাৰ কৰা হৈছে",

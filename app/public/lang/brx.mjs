@@ -126,6 +126,11 @@ export default {
   commands: {"yes": "हय|hoy", "no": "नङा|nonga", "repeat": "फिन बुं|phin bung", "stop": "थाद'|thado", "back": "उनथिं|unthing", "next": "उननि|unni", "help": "मदद|modod", "skip": "बाद हो|bad ho"},
   readback: {"age": "बैसो {age}", "month": "दान {month}", "bp": "BP {systolic} / {diastolic}", "hb": "हेम'ग्लबिन {hb}", "weight": "ओजन {weight} किलो", "next": "फलो-आप {next}"},
   ui: {
+    tomorrowQuery: "गाबोन आं सोरनि नआव थांनांगौ?",
+    todayQuery: "दिनै आं सोरनि नआव थांनांगौ?",
+    lastQuery: "{name} नि जोबथा हाबदाया माब्लामोन, बुं?",
+    weekQuery: "बे हप्तायाव बेसेबां गिदिर खैफोदनि केस दं?",
+    weekCount: "बे हप्तायाव गिदिर खैफोदनि नखरफोर: {count}",
     referralSlip: "रिफारेल स्लिप",
     facilityLanguage: "सुबिदानि राव",
     referred: "रिफार खालामनाय",

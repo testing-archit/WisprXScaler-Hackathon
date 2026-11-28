@@ -126,6 +126,11 @@ export default {
   commands: {"yes": "હા|ha|જી હા|ji ha", "no": "ના|na|જી ના|ji na", "repeat": "ફરીથી કહો|farithi kaho", "stop": "બંધ કરો|bandh karo", "back": "પાછા જાઓ|pacha jao", "next": "આગળ|aagal", "help": "મદદ કરો|madad karo", "skip": "છોડી દો|chhodi do"},
   readback: {"age": "ઉંમર {age}", "month": "મહિનો {month}", "bp": "BP {systolic} / {diastolic}", "hb": "હિમોગ્લોબિન {hb}", "weight": "વજન {weight} કિલો", "next": "ફોલો-અપ {next}"},
   ui: {
+    tomorrowQuery: "મારે કાલે કોના ઘરે મુલાકાત લેવી જોઈએ?",
+    todayQuery: "મારે આજે કોના ઘરે મુલાકાત લેવી જોઈએ?",
+    lastQuery: "{name} માટે છેલ્લી મુલાકાત જણાવો",
+    weekQuery: "આ અઠવાડિયે કેટલા હાઈ-રિસ્ક કેસ છે?",
+    weekCount: "આ અઠવાડિયે હાઈ-રિસ્ક પરિવારો: {count}",
     referralSlip: "રેફરલ સ્લિપ",
     facilityLanguage: "સુવિધાની ભાષા",
     referred: "રેફર કરવામાં આવ્યું",

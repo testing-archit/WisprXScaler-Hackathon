@@ -126,6 +126,11 @@ export default {
   commands: {"yes": "yes|correct|confirm|confirm visit|save|save visit", "no": "no|incorrect", "repeat": "repeat|say again|read back", "stop": "stop|pause", "back": "back|go back", "next": "next|continue", "help": "help|guide", "skip": "skip|leave blank"},
   readback: {"age": "Age {age}", "month": "Month {month}", "bp": "BP {systolic} over {diastolic}", "hb": "Haemoglobin {hb}", "weight": "Weight {weight} kilos", "next": "Follow-up {next}"},
   ui: {
+    tomorrowQuery: "Whose house should I visit tomorrow?",
+    todayQuery: "Whose house should I visit today?",
+    lastQuery: "Tell me the last visit for {name}",
+    weekQuery: "How many high-risk cases this week?",
+    weekCount: "High-risk households this week: {count}",
     referralSlip: "Referral slip",
     facilityLanguage: "Facility language",
     referred: "Referred",

@@ -1,3 +1,4 @@
+import {priorityList} from '../planner.mjs';
 import {
   person,
   state,
@@ -19,13 +20,7 @@ function workerVisits() {
   return state.visits.filter((v) => recordedBy(v) === workers[0]);
 }
 function due(period = 'today') {
-  const day = offsetDate(period === 'tomorrow' ? 1 : 0);
-  return latestByPerson(workerVisits())
-    .filter((v) => v.next && (period === 'today' ? v.next <= day : v.next === day))
-    .sort(
-      (a, b) =>
-        Number(!!reasons(b).length) - Number(!!reasons(a).length) || a.next.localeCompare(b.next),
-    );
+  return priorityList(workerVisits(),period);
 }
 function avatar(p) {
   return (

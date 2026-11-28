@@ -126,6 +126,11 @@ export default {
   commands: {"yes": "ହଁ|han|ଠିକ୍ ଅଛି|thik achi", "no": "ନାହିଁ|nahi|ନା|na", "repeat": "ପୁଣି କୁହନ୍ତୁ|puni kuhantu|ଆଉ ଥରେ କୁହନ୍ତୁ|au thare kuhantu", "stop": "ବନ୍ଦ କରନ୍ତୁ|banda karantu|ରହିଯାଆନ୍ତୁ|rahijaantu", "back": "ପଛକୁ ଯାଆନ୍ତୁ|pachhaku jaantu|ଫେରିଯାଆନ୍ତୁ|pherijaantu", "next": "ପରବର୍ତ୍ତୀ|parabarti|ଆଗକୁ ଯାଆନ୍ତୁ|aagaku jaantu", "help": "ସାହାଯ୍ୟ କରନ୍ତୁ|sahajya karantu|ମତେ ସାହାଯ୍ୟ ଦରକାର|mate sahajya darakara", "skip": "ଛାଡ଼ି ଦିଅନ୍ତୁ|chhadi diantu|ଏହାକୁ ଏଡ଼ାଇ ଯାଆନ୍ତୁ|ehaku edai jaantu"},
   readback: {"age": "ବୟସ {age}", "month": "ମାସ {month}", "bp": "BP {systolic} ରୁ {diastolic}", "hb": "ହିମୋଗ୍ଲୋବିନ୍ {hb}", "weight": "ଓଜନ {weight} କିଲୋ", "next": "ଫଲୋ-ଅପ୍ {next}"},
   ui: {
+    tomorrowQuery: "କାଲି ମୁଁ କାହା ଘରକୁ ଯିବି?",
+    todayQuery: "ଆଜି ମୁଁ କାହା ଘରକୁ ଯିବି?",
+    lastQuery: "{name}ଙ୍କର ଶେଷ ପରିଦର୍ଶନ ବିଷୟରେ କୁହନ୍ତୁ",
+    weekQuery: "ଏହି ସପ୍ତାହରେ କେତୋଟି ଅଧିକ ବିପଦପୂର୍ଣ୍ଣ ମାମଲା ଅଛି?",
+    weekCount: "ଏହି ସପ୍ତାହରେ ଅଧିକ ବିପଦପୂର୍ଣ୍ଣ ପରିବାର: {count}",
     referralSlip: "ରେଫରାଲ୍ ସ୍ଲିପ୍",
     facilityLanguage: "ସୁବିଧା କେନ୍ଦ୍ରର ଭାଷା",
     referred: "ରେଫର୍ କରାଯାଇଛି",

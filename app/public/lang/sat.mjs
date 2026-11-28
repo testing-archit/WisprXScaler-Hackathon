@@ -126,6 +126,11 @@ export default {
   commands: {"yes": "ᱦᱮᱸ|hen", "no": "ᱵᱟᱝ|bang", "repeat": "ᱟᱨᱦᱚᱸ ᱞᱟᱹᱭ ᱢᱮ|arho lay me", "stop": "ᱛᱤᱸᱜᱩᱱ ᱢᱮ|tingun me", "back": "ᱛᱟᱭᱚᱢ ᱨᱩᱣᱟᱹᱲ|tayam ruwar", "next": "ᱫᱚᱥᱟᱨ|dosar", "help": "ᱜᱚᱲᱚ|goro", "skip": "ᱵᱟᱹᱜᱤ ᱢᱮ|bagi me"},
   readback: {"age": "ᱩᱢᱮᱨ {age}", "month": "ᱪᱟᱸᱫᱚ {month}", "bp": "BP {systolic} ᱪᱮᱛᱟᱱ {diastolic}", "hb": "ᱦᱮᱢᱚᱜᱞᱚᱵᱤᱱ {hb}", "weight": "ᱦᱟᱢᱟᱞ {weight} ᱠᱤᱞᱚ", "next": "ᱯᱷᱚᱞᱚ-ᱟᱯ {next}"},
   ui: {
+    tomorrowQuery: "ᱜᱟᱯᱟ ᱤᱧ ᱚᱠᱚᱭᱟᱜ ᱚᱲᱟᱜ ᱤᱧ ᱥᱮᱱᱚᱜᱼᱟ?",
+    todayQuery: "ᱛᱮᱦᱮᱧ ᱤᱧ ᱚᱠᱚᱭᱟᱜ ᱚᱲᱟᱜ ᱤᱧ ᱥᱮᱱᱚᱜᱼᱟ?",
+    lastQuery: "{name} ᱟᱜ ᱢᱩᱪᱟᱹᱫ ᱧᱟᱯᱟᱢ ᱨᱮᱱᱟᱜ ᱠᱟᱛᱷᱟ ᱞᱟᱹᱭ ᱢᱮ",
+    weekQuery: "ᱱᱚᱣᱟ ᱦᱟᱯᱛᱟ ᱨᱮ ᱛᱤᱱᱟᱹᱜ ᱜᱟᱱ ᱟᱹᱰᱤ ᱵᱚᱛᱚᱨᱟᱱ ᱠᱮᱥ ᱢᱮᱱᱟᱜᱼᱟ?",
+    weekCount: "ᱱᱚᱣᱟ ᱦᱟᱯᱛᱟ ᱨᱮ ᱟᱹᱰᱤ ᱵᱚᱛᱚᱨᱟᱱ ᱚᱲᱟᱜ: {count}",
     referralSlip: "ᱨᱮᱯᱷᱟᱨᱟᱞ ᱥᱞᱤᱯ",
     facilityLanguage: "ᱥᱩᱵᱤᱫᱷᱟ ᱯᱟᱹᱨᱥᱤ",
     referred: "ᱨᱮᱯᱷᱟᱨᱟᱞ ᱟᱠᱟᱱᱟ",

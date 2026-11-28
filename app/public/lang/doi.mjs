@@ -126,6 +126,11 @@ export default {
   commands: {"yes": "हां|haan|जी हां|ji haan", "no": "नहीं|nahi|ना|na", "repeat": "फिर दस्सो|phir dasso|दोबारा दस्सो|dobara dasso", "stop": "रुको|ruko|बंद करो|band karo", "back": "पिच्छे|pichhe|वापस|wapas", "next": "अगला|agla|अगे|agge", "help": "मदद|madad", "skip": "छड्डो|shaddo|अगें चलो|agge chalo"},
   readback: {"age": "उम्र {age}", "month": "महीना {month}", "bp": "BP {systolic} बटा {diastolic}", "hb": "हीमोग्लोबिन {hb}", "weight": "वजन {weight} किलो", "next": "फॉलो-अप {next}"},
   ui: {
+    tomorrowQuery: "कल मैं कदे दे घरे जाना?",
+    todayQuery: "अज्ज मैं कदे दे घरे जाना?",
+    lastQuery: "{name} लेई आखिरी मुलाकात दस्सो",
+    weekQuery: "इस हफ्ते उच्च-जोखिम वाले केन्ने मामले न?",
+    weekCount: "इस हफ्ते उच्च-जोखिम वाले परिवार: {count}",
     referralSlip: "रेफरल पर्ची",
     facilityLanguage: "सुविधा दी भाषा",
     referred: "रेफर कीता",

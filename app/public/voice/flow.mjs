@@ -1,3 +1,5 @@
+import {plannerIntent,weeklyCount} from '../planner.mjs';
+import {workerVisits} from '../screens/home.mjs';
 import {referral} from '../screens/referral.mjs';
 import {referralCommand} from '../referrals.mjs';
 import {emergencyCard} from '../screens/emergency.mjs';
@@ -127,18 +129,12 @@ async function processWords(words, correction = false, autoRead = true) {
     review(true);
     return;
   }
-  if (
-    !correction &&
-    /(?:tomorrow|कल|kal)/u.test(text) &&
-    /(?:किस|घर|visit|visits|kiske|plan|सूची)/u.test(text) &&
-    !/(?:next visit|agli visit|अगली)/u.test(text)
-  ) {
-    state.dateFilter = 'tomorrow';
-    navigateTo('follow');
-    readPlan();
-    return;
+  const intent=!correction&&plannerIntent(words,state.dictation,findPeople(words));
+  if(intent==='week'){navigateTo('home');const msg=ui('weekCount',{count:weeklyCount(workerVisits())});toast(msg);speak(msg,state.dictation);return;}
+  if(intent==='today'||intent==='tomorrow'){
+    state.dateFilter=intent;navigateTo('follow');readPlan();return;
   }
-  if (!correction && /(?:last visit|पिछली|पिछला|pichhli|pichli)/u.test(text)) {
+  if(intent==='last'){
     const found = findPeople(words),
       last = state.visits.find((v) => found.length === 1 && v.person === found[0].id);
     if (last) {

@@ -97,7 +97,7 @@ function guide() {
     '<p class="sub">' +
       ui('helpExample') +
       '</p><blockquote>' +
-      escape(ui('sampleText')) +
+      escape([ui('sampleText'),ui('tomorrowQuery'),ui('lastQuery',{name:'Rekha'}),ui('weekQuery')].join(' · ')) +
       '</blockquote><p class="notice">' +
       ui('afterReadbackSayConfirmOrHaanToSaveSay') +
       '</p><p class="sub">' +

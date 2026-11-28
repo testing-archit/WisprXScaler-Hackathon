@@ -126,6 +126,11 @@ export default {
   commands: {"yes": "हाँ|haan|जी हाँ|jee haan|सही है|सेव करो|जी हाँ|जी हां|han|ji haan|theek hai|sahi hai", "no": "नहीं|nahi|जी नहीं|jee nahi", "repeat": "फिर से बोलें|phir se bole|दोहराएं|dohrayen|dobara bolo|दोबारा बोलो|फिर से बोलो", "stop": "रुकें|ruken|बंद करें|band karen|ruko|रुको|बस", "back": "पीछे|peeche|वापस|wapas|peeche jao|पीछे जाओ", "next": "आगे|aage|अगला|agla", "help": "मदद|madad|सहायता|sahayata", "skip": "छोड़ें|chhodein|आगे बढ़ें|aage badhein"},
   readback: {"age": "उम्र {age}", "month": "महीना {month}", "bp": "बीपी {systolic} बाय {diastolic}", "hb": "हीमोग्लोबिन {hb}", "weight": "वज़न {weight} किलो", "next": "अगली मुलाकात {next}"},
   ui: {
+    tomorrowQuery: "मुझे कल किसके घर जाना चाहिए?",
+    todayQuery: "मुझे आज किसके घर जाना चाहिए?",
+    lastQuery: "{name} के लिए पिछली मुलाकात बताएं",
+    weekQuery: "इस सप्ताह कितने उच्च-जोखिम वाले मामले हैं?",
+    weekCount: "इस सप्ताह उच्च-जोखिम वाले परिवार: {count}",
     referralSlip: "रेफरल पर्ची",
     facilityLanguage: "सुविधा की भाषा",
     referred: "रेफर किया गया",

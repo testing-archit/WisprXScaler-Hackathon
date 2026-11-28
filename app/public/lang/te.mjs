@@ -126,6 +126,11 @@ export default {
   commands: {"yes": "అవును|avunu|అవును", "no": "కాదు|kaadu", "repeat": "మళ్ళీ చెప్పండి|malli cheppandi", "stop": "ఆపండి|aapandi", "back": "వెనక్కి|venakki", "next": "తర్వాత|taruvatha", "help": "సహాయం|sahayam", "skip": "వదిలేయండి|vadileyandi"},
   readback: {"age": "వయస్సు {age}", "month": "నెల {month}", "bp": "BP {systolic}/{diastolic}", "hb": "హిమోగ్లోబిన్ {hb}", "weight": "బరువు {weight} కిలోలు", "next": "ఫాలో-అప్ {next}"},
   ui: {
+    tomorrowQuery: "రేపు నేను ఎవరి ఇంటికి వెళ్ళాలి?",
+    todayQuery: "ఈరోజు నేను ఎవరి ఇంటికి వెళ్ళాలి?",
+    lastQuery: "{name} కి చివరి సందర్శన ఎప్పుడు?",
+    weekQuery: "ఈ వారం ఎంతమంది హై-రిస్క్ కేసులు ఉన్నాయి?",
+    weekCount: "ఈ వారం హై-రిస్క్ గృహాలు: {count}",
     referralSlip: "రిఫరల్ స్లిప్",
     facilityLanguage: "సౌకర్యవంతమైన భాష",
     referred: "రిఫర్ చేయబడింది",

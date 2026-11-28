@@ -126,6 +126,11 @@ export default {
   commands: {"yes": "ಹೌದು|haudu|ಹೌದು|ಸರಿ", "no": "ಇಲ್ಲ|illa", "repeat": "ಮತ್ತೆ ಹೇಳಿ|matte heli", "stop": "ನಿಲ್ಲಿಸಿ|nillisi", "back": "ಹಿಂದಕ್ಕೆ|hindakke", "next": "ಮುಂದಕ್ಕೆ|mundakke", "help": "ಸಹಾಯ|sahaaya", "skip": "ಬಿಟ್ಟುಬಿಡಿ|bittubidi"},
   readback: {"age": "ವಯಸ್ಸು {age}", "month": "ತಿಂಗಳು {month}", "bp": "ಬಿಪಿ {systolic} / {diastolic}", "hb": "ಹಿಮೋಗ್ಲೋಬಿನ್ {hb}", "weight": "ತೂಕ {weight} ಕೆಜಿ", "next": "ಫಾಲೋ-ಅಪ್ {next}"},
   ui: {
+    tomorrowQuery: "ನಾಳೆ ನಾನು ಯಾರ ಮನೆಗೆ ಭೇಟಿ ನೀಡಬೇಕು?",
+    todayQuery: "ಇಂದು ನಾನು ಯಾರ ಮನೆಗೆ ಭೇಟಿ ನೀಡಬೇಕು?",
+    lastQuery: "{name} ಅವರ ಕೊನೆಯ ಭೇಟಿಯ ವಿವರ ತಿಳಿಸಿ",
+    weekQuery: "ಈ ವಾರ ಎಷ್ಟು ಹೆಚ್ಚಿನ ಅಪಾಯದ ಪ್ರಕರಣಗಳಿವೆ?",
+    weekCount: "ಈ ವಾರದ ಹೆಚ್ಚಿನ ಅಪಾಯದ ಕುಟುಂಬಗಳು: {count}",
     referralSlip: "ರೆಫರಲ್ ಸ್ಲಿಪ್",
     facilityLanguage: "ಸೌಲಭ್ಯದ ಭಾಷೆ",
     referred: "ರೆಫರ್ ಮಾಡಲಾಗಿದೆ",

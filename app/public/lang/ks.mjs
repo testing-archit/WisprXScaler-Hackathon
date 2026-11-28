@@ -126,6 +126,11 @@ export default {
   commands: {"yes": "ہو|ho|آہ|aah", "no": "نہ|na|کُنہِ|kuni", "repeat": "دوبارہ ؤنِو|dobara vaniv", "stop": "تھو|thov|روکِو|rokiv", "back": "واپس|vapas", "next": "آگہٕ|aagah", "help": "مدد|madad", "skip": "چھوڑِو|chhoriv"},
   readback: {"age": "عمر {age}", "month": "مہینہٕ {month}", "bp": "BP {systolic} اوور {diastolic}", "hb": "ہیموگلوبن {hb}", "weight": "وزن {weight} کلو", "next": "فالو اپ {next}"},
   ui: {
+    tomorrowQuery: "بۄ کٲژِ کٲنٛسِ ہنٛدِس گھرِ گژھہِ پٔتھہِ؟",
+    todayQuery: "بۄ کٲژِ کٲنٛسِ ہنٛدِس گھرِ گژھہِ از؟",
+    lastQuery: "{name} سٕنٛدِ آخری دورہٕ کُتہِ اوس؟",
+    weekQuery: "اَتھ ہفتس مَنٛز کٲژِ خطرہٕ وٲلِ کیس چھِ؟",
+    weekCount: "اَتھ ہفتس مَنٛز خطرہٕ وٲلِ گھرہٕ: {count}",
     referralSlip: "ریفرل سلپ",
     facilityLanguage: "ہسپتالٕچ زبان",
     referred: "ریفر کَرنہٕ آمت",
