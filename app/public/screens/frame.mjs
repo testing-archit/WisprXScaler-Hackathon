@@ -63,7 +63,9 @@ function render() {
     escape(state.worker) +
     '</b><small>' +
     ui('demoAshaWorker') +
-    '</small></div></div></div>';
+    '</small></div></div>' +
+    action('signOut', '<span>' + ui('signOut') + '</span>', 'logout', 'help signout') +
+    '</div>';
   $('topbar').innerHTML =
     '<span class="mobilebrand">' +
     mark +
@@ -91,6 +93,7 @@ function render() {
     '</span></button>' +
     action('language', escape(languagePack(state.language).name), 'globe', 'tool') +
     action('help', '<span class="sr">' + ui('voiceGuide') + '</span>', 'help', 'tool guide') +
+    action('signOut', '<span class="sr">' + ui('signOut') + '</span>', 'logout', 'tool signout-top') +
     '</div>';
   $('main').innerHTML =
     { home, visits: register, follow, supervisor, mother: motherPage }[state.page]() +

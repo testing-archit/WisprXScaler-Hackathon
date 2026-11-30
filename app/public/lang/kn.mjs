@@ -221,6 +221,7 @@ export default {
     voiceGuide: "ಧ್ವನಿ ಮಾರ್ಗದರ್ಶಿ",
     sunitaKumari: "ಸುನಿತಾ ಕುಮಾರಿ",
     demoAshaWorker: "ಡೆಮೊ ಆಶಾ ಕಾರ್ಯಕರ್ತೆ",
+    signOut: "ಸೈನ್ ಔಟ್",
     fieldWorkspace: "ಫೀಲ್ಡ್ ವರ್ಕ್‌ಸ್ಪೇಸ್",
     toSync: "ಸಿಂಕ್ ಮಾಡಲು",
     synced: "ಸಿಂಕ್ ಮಾಡಲಾಗಿದೆ",

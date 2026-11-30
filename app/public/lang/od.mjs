@@ -221,6 +221,7 @@ export default {
     voiceGuide: "ଭଏସ୍ ଗାଇଡ୍",
     sunitaKumari: "ସୁନିତା କୁମାରୀ",
     demoAshaWorker: "ଡେମୋ ଆଶା କର୍ମୀ",
+    signOut: "ସାଇନ୍ ଆଉଟ୍",
     fieldWorkspace: "ଫିଲ୍ଡ ୱାର୍କସ୍ପେସ୍",
     toSync: "ସିଙ୍କ୍ କରିବାକୁ",
     synced: "ସିଙ୍କ୍ ହୋଇଛି",

@@ -221,6 +221,7 @@ export default {
     voiceGuide: "వాయిస్ గైడ్",
     sunitaKumari: "సునీత కుమారి",
     demoAshaWorker: "డెమో ఆశా వర్కర్",
+    signOut: "సైన్ అవుట్",
     fieldWorkspace: "ఫీల్డ్ వర్క్‌స్పేస్",
     toSync: "సింక్ చేయడానికి",
     synced: "సింక్ చేయబడింది",

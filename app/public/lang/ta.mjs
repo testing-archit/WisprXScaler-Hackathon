@@ -221,6 +221,7 @@ export default {
     voiceGuide: "குரல் வழிகாட்டி",
     sunitaKumari: "சுனிதா குமாரி",
     demoAshaWorker: "மாதிரி ஆஷா பணியாளர்",
+    signOut: "வெளியேறு",
     fieldWorkspace: "களப் பணித்தளம்",
     toSync: "ஒத்திசைக்க",
     synced: "ஒத்திசைக்கப்பட்டது",

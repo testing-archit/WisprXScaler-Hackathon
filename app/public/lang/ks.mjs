@@ -221,6 +221,7 @@ export default {
     voiceGuide: "وائس گائیڈ",
     sunitaKumari: "سنیتا کماری",
     demoAshaWorker: "ڈیمو آشا ورکر",
+    signOut: "سائن آؤٹ",
     fieldWorkspace: "فیلڈ ورک اسپیس",
     toSync: "سنک (sync) کرنہٕ خٲطرٕ",
     synced: "سنک شدہ",

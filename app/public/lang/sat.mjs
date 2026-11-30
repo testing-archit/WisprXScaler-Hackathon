@@ -221,6 +221,7 @@ export default {
     voiceGuide: "ᱵᱷᱚᱭᱤᱥ ᱜᱟᱭᱤᱰ",
     sunitaKumari: "ᱥᱩᱱᱤᱛᱟ ᱠᱩᱢᱟᱨᱤ",
     demoAshaWorker: "ᱰᱮᱢᱚ ASHA ᱠᱟᱹᱢᱤᱭᱟᱹ",
+    signOut: "ᱥᱟᱭᱤᱱ ᱟᱣᱩᱴ",
     fieldWorkspace: "ᱯᱷᱤᱞᱰ ᱣᱟᱨᱠᱥᱯᱮᱥ",
     toSync: "ᱥᱤᱸᱠ ᱞᱟᱹᱜᱤᱫ",
     synced: "ᱥᱤᱸᱠ ᱟᱠᱟᱱᱟ",

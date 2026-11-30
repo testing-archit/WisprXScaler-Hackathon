@@ -74,6 +74,16 @@ document.addEventListener('click', async (e) => {
       case 'language':
         openLanguagePicker();
         break;
+      case 'signOut':
+        // No accounts in the demo: forget the chosen role and language, keep the practice register.
+        endMedia();
+        closeSheet();
+        localStorage.removeItem('saathi-language');
+        localStorage.removeItem('saathi-supervisor-language');
+        state.page = 'home';
+        render();
+        openWelcome();
+        break;
       case 'demoTour':
         sheet(
           ui('demoTour'),
@@ -539,6 +549,15 @@ window.addEventListener('offline', () => {
 document.addEventListener('visibilitychange', () => {
   if (!document.hidden) sync();
 });
+function openWelcome() {
+  openLanguagePicker({
+    first: true,
+    supervisor() {
+      localStorage.setItem('saathi-supervisor-language', 'en');
+      navigateTo('supervisor');
+    },
+  });
+}
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
 await loadRegister();
 render();
@@ -551,14 +570,7 @@ await Promise.all(
     })),
 );
 document.getElementById('boot')?.remove();
-if (!localStorage.getItem(preference()))
-  openLanguagePicker({
-    first: true,
-    supervisor() {
-      localStorage.setItem('saathi-supervisor-language', 'en');
-      navigateTo('supervisor');
-    },
-  });
+if (!localStorage.getItem(preference())) openWelcome();
 await sync();
 setInterval(() => {
   if (!document.hidden && navigator.onLine) sync();

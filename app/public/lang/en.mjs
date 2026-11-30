@@ -221,6 +221,7 @@ export default {
     voiceGuide: "Voice guide",
     sunitaKumari: "Sunita Kumari",
     demoAshaWorker: "Demo ASHA worker",
+    signOut: "Sign out",
     fieldWorkspace: "Field workspace",
     toSync: "to sync",
     synced: "Synced",
