@@ -59,6 +59,12 @@ const strings = {
     'Without the LMP the ANC schedule and due date cannot be tracked. Ask and record it.',
     'आख़िरी माहवारी की तारीख के बिना जाँच का समय और प्रसव की तारीख नहीं पता चलेगी। पूछकर दर्ज करें।',
   ],
+  sevUrgent: ['Urgent', 'तत्काल'],
+  sevReview: ['Review', 'जाँच'],
+  sevWatch: ['Watch', 'ध्यान दें'],
+  sevOk: ['No flag', 'ठीक'],
+  showValues: ['Show values', 'मान देखें'],
+  weekAxis: ['Week of pregnancy', 'गर्भावस्था का हफ़्ता'],
   acrossVisits: ['Across visits', 'सभी विज़िट को मिलाकर'],
   nothingAcross: ['No pattern of concern across visits.', 'विज़िट में चिंता का कोई पैटर्न नहीं।'],
 

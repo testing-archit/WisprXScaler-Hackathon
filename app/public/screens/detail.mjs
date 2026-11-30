@@ -23,6 +23,7 @@ import { reasons, signs, dateKey } from '../register.mjs';
 import { translated } from '../i18n/catalog.mjs';
 import { speak } from '../audio.mjs';
 import { rchHeaders, rchRows } from '../rch-export.mjs';
+import { depthText } from '../i18n/depth.mjs';
 
 function detail(id) {
   const v = state.visits.find((v) => v.id === id);
@@ -59,6 +60,11 @@ function detail(id) {
         : '') +
       (reasons(v).length ? action('referral', ui('referralSlip'), 'book') : '') +
       action('readDetail', ui('readBack'), 'sound') +
+      '<button type="button" class="secondary" data-act="mother" data-id="' +
+      escape(v.person) +
+      '">' +
+      escape(depthText(state.language, 'openProfile')) +
+      '</button>' +
       '</div>' +
       handover(v, reasons(v).length) +
       '<div class="snapshot fieldgrid">' +

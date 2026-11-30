@@ -43,6 +43,7 @@ import { screeningCard, updateTask, speakTask } from './screens/care.mjs';
 import { playBriefing, briefOnFirstTap } from './screens/briefing.mjs';
 import { askQueue } from './screens/anm-voice.mjs';
 import { openAlert } from './screens/anm-alert.mjs';
+import { openMother, readProfile, visitsOf } from './screens/mother.mjs';
 import { reasons } from './register.mjs';
 
 document.addEventListener('pointerdown', briefOnFirstTap, true);
@@ -50,6 +51,7 @@ document.addEventListener('click', async (e) => {
   const button = e.target.closest('[data-act]');
   if (!button) return;
   const act = button.dataset.act;
+  if (button.dataset.view && act !== 'registerView') state.registerView = button.dataset.view;
   if (navPages.some((n) => n[0] === act)) {
     navigateTo(act);
     return;
@@ -113,7 +115,11 @@ document.addEventListener('click', async (e) => {
         if (state.stage) attachReaders($('sheetBody'));
         break;
       case 'alertAnm':
-        openAlert(state.visits.find((v) => v.id === state.activeVisit));
+        openAlert(
+          state.page === 'mother' && !state.stage
+            ? visitsOf(state.activeMother).filter((v) => reasons(v).length).at(-1)
+            : state.visits.find((v) => v.id === state.activeVisit),
+        );
         break;
       case 'anmVoice':
         button.disabled = true;
@@ -235,6 +241,30 @@ document.addEventListener('click', async (e) => {
         break;
       case 'detail':
         detail(button.dataset.id);
+        break;
+      case 'registerView':
+        state.registerView = button.dataset.view;
+        state.search = '';
+        render();
+        break;
+      case 'mother':
+        closeSheet();
+        openMother(button.dataset.id);
+        render();
+        window.scrollTo(0, 0);
+        break;
+      case 'readProfile':
+        readProfile();
+        break;
+      case 'recordFor':
+        // The new draft starts with her chosen, so the ASHA need not say the name.
+        state.prefillPerson = state.activeMother;
+        state.draft = null;
+        state.originAudio = null;
+        state.lastEngine = '';
+        state.awaitingField = null;
+        state.skipFields = [];
+        await startListening();
         break;
       case 'referral':
         referral(state.visits.find((v) => v.id === state.activeVisit));

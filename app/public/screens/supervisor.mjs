@@ -5,6 +5,8 @@ import { workers, households, offsetDate, dateKey } from '../register.mjs';
 import { ui, escape, state, action, person, translations, why } from '../state.mjs';
 import { heading, pendingPanel, panel, option, rows, workerVisits, due } from './home.mjs';
 import { taskPanels, ct } from './care.mjs';
+import { womenList } from './mother.mjs';
+import { depthText } from '../i18n/depth.mjs';
 import { reasons } from '../register.mjs';
 
 function register() {
@@ -13,8 +15,43 @@ function register() {
     ['flag', ui('forReview')],
     ['pending', ui('onDevice')],
   ];
+  const women = (state.registerView || 'women') === 'women';
+  const tab = (view, text) =>
+    '<button type="button" role="tab" data-act="registerView" data-view="' +
+    view +
+    '" aria-selected="' +
+    ((state.registerView || 'women') === view) +
+    '">' +
+    escape(text) +
+    '</button>';
+  const tabs =
+    '<div class="seg" role="tablist">' +
+    tab('women', depthText(state.language, 'women')) +
+    tab('visits', depthText(state.language, 'visitsTab')) +
+    '</div>';
+  if (women)
+    return (
+      heading(ui('visitRegister'), ui('confirmedEntriesFromYourHouseholdVisits')) +
+      tabs +
+      pendingPanel() +
+      panel(
+        depthText(state.language, 'women'),
+        '<div class="filters"><input id="search" aria-label="' +
+          escape(depthText(state.language, 'searchWomen')) +
+          '" placeholder="' +
+          escape(depthText(state.language, 'searchWomen')) +
+          '" value="' +
+          escape(state.search) +
+          '"></div><p class="sub">' +
+          escape(depthText(state.language, 'sortRisk')) +
+          '</p><div id="rowlist">' +
+          womenList() +
+          '</div>',
+      )
+    );
   return (
     heading(ui('visitRegister'), ui('confirmedEntriesFromYourHouseholdVisits')) +
+    tabs +
     pendingPanel() +
     panel(
       ui('yourRecords'),
@@ -36,6 +73,7 @@ function register() {
   );
 }
 function filteredRows() {
+  if (state.page === 'visits' && (state.registerView || 'women') === 'women') return womenList();
   return rows(
     workerVisits().filter((v) => {
       const p = person(v.person);

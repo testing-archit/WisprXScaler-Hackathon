@@ -82,12 +82,18 @@ function typed(correction = false) {
   );
   $('words').focus();
 }
+// Set when recording starts from a mother's profile; used once.
+function takePrefill() {
+  const id = state.prefillPerson || '';
+  state.prefillPerson = null;
+  return id;
+}
 function newDraft() {
   return {
     id: newId(),
     worker: state.worker,
     at: new Date().toISOString(),
-    person: '',
+    person: takePrefill(),
     month: null,
     systolic: null,
     diastolic: null,

@@ -14,6 +14,7 @@ import { filteredRows, register, follow, supervisor } from './supervisor.mjs';
 import { icon } from '../icons.mjs';
 import { languagePack } from '../i18n/catalog.mjs';
 import { home } from './home.mjs';
+import { motherPage } from './mother.mjs';
 import { stopReading } from '../audio.mjs';
 import { loadRegister } from '../sync.mjs';
 
@@ -92,7 +93,7 @@ function render() {
     action('help', '<span class="sr">' + ui('voiceGuide') + '</span>', 'help', 'tool guide') +
     '</div>';
   $('main').innerHTML =
-    { home, visits: register, follow, supervisor }[state.page]() +
+    { home, visits: register, follow, supervisor, mother: motherPage }[state.page]() +
     '<p class="demo-label">' +
     ui('practiceRegisterUseFictionalVisitsOnly') +
     '</p>';
