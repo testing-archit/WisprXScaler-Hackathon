@@ -17,6 +17,10 @@ import {
 } from '../state.mjs';
 import { panel, rows, workerVisits } from './home.mjs';
 import { api, sync } from '../sync.mjs';
+import { speak } from '../audio.mjs';
+import { listenOnce } from '../voice/one-shot.mjs';
+import { saidYes } from '../tasks.mjs';
+import { parseTask, parseDue } from '../task-voice.mjs';
 
 export const ct = (key) => careText(state.language, key);
 
@@ -72,7 +76,11 @@ export function handover(visit, flagged) {
       '</section>';
   } else if (state.page === 'supervisor' && visit.reviewed) {
     html +=
-      '<form class="task-form" id="assignTask"><label>' +
+      '<form class="task-form" id="assignTask">' +
+      action('speakTask', ct('speakTask'), 'mic') +
+      '<p class="sub" id="taskVoiceStatus" role="status" aria-live="polite">' +
+      ct('speakTaskHint') +
+      '</p><label>' +
       ct('action') +
       '<textarea name="action" required maxlength="280" rows="2"></textarea></label><label>' +
       ct('due') +
@@ -133,3 +141,46 @@ export async function updateTask(complete) {
   );
   await sync();
 }
+
+// The ANM speaks the action and when it is due, hears it back and confirms.
+// Nothing is assigned until she says yes or presses Assign.
+export async function speakTask() {
+  const form = $('assignTask');
+  if (!form) return;
+  const id = state.activeVisit,
+    lang = state.language;
+  const status = (key) => ($('taskVoiceStatus').textContent = ct(key));
+  const say = (text) => new Promise((done) => speak(text, lang, done));
+  const still = () => state.activeVisit === id && $('assignTask') === form;
+  status('listeningTask');
+  let { action, due } = parseTask(await listenOnce());
+  if (!still()) return;
+  if (!action) {
+    status('taskUnclear');
+    await say(ct('taskUnclear'));
+    return;
+  }
+  form.elements.action.value = action;
+  if (!due) {
+    status('askDue');
+    await say(ct('askDue'));
+    if (!still()) return;
+    due = parseDue(await listenOnce()).due;
+    if (!still()) return;
+  }
+  if (!due) {
+    status('dueUnclear');
+    await say(ct('dueUnclear'));
+    return;
+  }
+  form.elements.due.value = due;
+  status('confirmAssign');
+  await say(ct('action') + ': ' + action + '. ' + ct('due') + ': ' + dayText(due) + '. ' + ct('confirmAssign'));
+  if (!still()) return;
+  const answer = await listenOnce();
+  if (!still()) return;
+  // The submit handler expects the Assign button as the submitter.
+  if (saidYes(answer, lang)) form.requestSubmit(form.querySelector('[type=submit]'));
+  else status('taskNotAssigned');
+}
+

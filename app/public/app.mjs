@@ -39,7 +39,7 @@ import { detail, readPlan, downloadCSV } from './screens/detail.mjs';
 import { speak, stopReading } from './audio.mjs';
 import { get, remove, put } from './storage.mjs';
 import { filteredRows } from './screens/supervisor.mjs';
-import { screeningCard, updateTask } from './screens/care.mjs';
+import { screeningCard, updateTask, speakTask } from './screens/care.mjs';
 import { reasons } from './register.mjs';
 
 document.addEventListener('click', async (e) => {
@@ -102,6 +102,14 @@ document.addEventListener('click', async (e) => {
         await processWords(state.dictation === 'hi'
           ? 'सुनीता देवी, सातवां महीना, बीपी एक सौ चालीस बाय नब्बे, पैरों में सूजन, आयरन की गोली नहीं ले रही।'
           : 'Sunita Devi, seventh month, BP 140 by 90, swelling in feet, not taking iron tablets.', false, false);
+        break;
+      case 'speakTask':
+        button.disabled = true;
+        try {
+          await speakTask();
+        } finally {
+          button.disabled = false;
+        }
         break;
       case 'completeTask':
         button.disabled = true;

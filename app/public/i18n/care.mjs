@@ -57,6 +57,17 @@ const strings = {
     'Say “Rekha ka kaam ho gaya” to close a task, or “mere kaam batao” to hear them.',
     '“रेखा का काम हो गया” बोलकर काम बंद करें, या “मेरे काम बताओ” बोलकर सुनें।',
   ],
+  speakTask: ['Speak the task', 'काम बोलकर लिखें'],
+  speakTaskHint: [
+    'For example: “Kal tak BP dobara check karo” or “Recheck Hb in three days”.',
+    'जैसे: “कल तक बीपी दोबारा जाँचें” या “तीन दिन में Hb दोबारा देखें”।',
+  ],
+  listeningTask: ['Listening for the task…', 'काम सुन रहे हैं…'],
+  taskUnclear: ['The task was not clear. Please say it again.', 'काम साफ़ नहीं सुनाई दिया। फिर से बोलिए।'],
+  askDue: ['By when? Say today, tomorrow or in how many days.', 'कब तक? आज, कल या कितने दिन में, बोलिए।'],
+  dueUnclear: ['The date was not clear. Choose it below.', 'तारीख साफ़ नहीं सुनाई दी। नीचे चुनें।'],
+  confirmAssign: ['Assign this to the ASHA? Say yes or no.', 'क्या यह काम आशा को सौंपें? हाँ या नहीं बोलिए।'],
+  taskNotAssigned: ['Not assigned. You can edit the fields below.', 'काम नहीं सौंपा गया। नीचे बदल सकते हैं।'],
   offlinePlan: [
     'Showing the saved plan. Connect to check for new assignments.',
     'सुरक्षित योजना दिखाई जा रही है। नए कार्यों के लिए कनेक्ट करें।',
