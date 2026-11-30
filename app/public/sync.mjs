@@ -40,6 +40,13 @@ async function loadRegister() {
       map.set(event.visitId, mergeReferral(map.get(event.visitId), event));
   const reviews = await items(idkey('review'));
   for (const id of reviews) if (map.has(id)) map.set(id, { ...map.get(id), reviewed: true });
+  // Stock: the server's ledger plus entries still on the device.
+  const stockQueue = await items(idkey('stock'));
+  const stockSeen = new Set(stockQueue.map((e) => e.id));
+  state.stock = [
+    ...((await get(idkey('stockCache'))) || []).filter((e) => !stockSeen.has(e.id)),
+    ...stockQueue.map((e) => ({ ...e, pending: true })),
+  ];
   const closed = await items(idkey('taskDone'));
   for (const { id, at } of closed) {
     const v = map.get(id);
@@ -52,6 +59,7 @@ async function loadRegister() {
     referralQueue.length +
     reviews.length +
     closed.length +
+    stockQueue.length +
     state.recordings.filter((r) => !r.text).length;
   state.visits = [...map.values()].sort((a, b) => b.at.localeCompare(a.at));
 }
@@ -97,6 +105,11 @@ async function syncRegister(force) {
           method: 'POST',
           body: JSON.stringify({ at }),
         });
+      for (const e of await items(idkey('stock'))) {
+        await api('stock', { method: 'POST', body: JSON.stringify(e) });
+        await remove(idkey('stock', e.id));
+      }
+      await put(idkey('stockCache'), await api('stock'));
       const remote = await api('visits');
       await put(idkey('cache'), remote);
       for (const { id } of closed)

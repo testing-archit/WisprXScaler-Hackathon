@@ -9,6 +9,7 @@ import { workers, households, fields, seedVisits, validate, reasons } from './pu
 import { uuid, fail, json, body, checkAudio } from './http.mjs';
 import { careRegister } from './care.mjs';
 import { seedHistory } from './public/seed-history.mjs';
+import { seedStock, validStockEvent } from './public/stock.mjs';
 const dataDir = process.env.DATA_DIR || fileURLToPath(new URL('./data/', import.meta.url));
 await mkdir(dataDir, { recursive: true });
 const db = new DatabaseSync(path.join(dataDir, 'register.sqlite'));
@@ -33,12 +34,16 @@ const hasAudio = db.prepare('SELECT 1 FROM audio WHERE space=? AND visitId=?');
 const statusFor = db.prepare('SELECT stage FROM referrals WHERE space=? AND visitId=?');
 const care = careRegister(db);
 const markReviewed = db.prepare('UPDATE visits SET reviewed=1 WHERE space=? AND id=?');
+db.exec('CREATE TABLE IF NOT EXISTS stock(space TEXT,id TEXT,payload TEXT,PRIMARY KEY(space,id))');
+const insertStock = db.prepare('INSERT OR IGNORE INTO stock VALUES(?,?,?)');
 // Earlier antenatal visits for the practice register. Registers opened before
 // the history existed receive it once, on their first request after an upgrade.
 const historied = new Set();
 function addHistory(space) {
   if (historied.has(space)) return;
   historied.add(space);
+  if (!db.prepare("SELECT 1 FROM stock WHERE space=? AND id LIKE 'seed-%'").get(space))
+    for (const e of seedStock(workers, households)) insertStock.run(space, e.id, JSON.stringify(e));
   if (db.prepare("SELECT 1 FROM visits WHERE space=? AND id LIKE 'hist-%'").get(space)) return;
   for (const visit of seedHistory()) {
     care.save(space, visit);
@@ -215,6 +220,31 @@ export async function registerApi(req, res, url, space) {
         ?.payload !== payload
     )
       throw fail(409, 'Visit ID already belongs to a different record.');
+    return json(res, 200, { saved: true });
+  }
+  if (url.pathname === '/api/stock' && req.method === 'GET')
+    return json(
+      res,
+      200,
+      db.prepare('SELECT payload FROM stock WHERE space=?').all(space).map((r) => JSON.parse(r.payload)),
+    );
+  if (url.pathname === '/api/stock' && req.method === 'POST') {
+    let e;
+    try {
+      e = JSON.parse(await body(req, 2048));
+    } catch {
+      throw fail(400, 'Invalid stock entry.');
+    }
+    if (!validStockEvent(e, workers, [...households, ...householdRows(space)]))
+      throw fail(422, 'Check the stock entry.');
+    const safe = { id: e.id, worker: e.worker, item: e.item, kind: e.kind, qty: e.qty, at: new Date(e.at).toISOString(), confirmed: true };
+    if (e.person) safe.person = e.person;
+    const payload = JSON.stringify(safe);
+    if (
+      !insertStock.run(space, safe.id, payload).changes &&
+      db.prepare('SELECT payload FROM stock WHERE space=? AND id=?').get(space, safe.id)?.payload !== payload
+    )
+      throw fail(409, 'Stock entry ID already used.');
     return json(res, 200, { saved: true });
   }
   if (url.pathname === '/api/follow-up' && req.method === 'POST') {

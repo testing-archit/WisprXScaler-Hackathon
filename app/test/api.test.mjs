@@ -7,6 +7,8 @@ import { mkdtemp, rm } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { seedHistory } from '../public/seed-history.mjs';
+import { seedStock } from '../public/stock.mjs';
+import { workers, households } from '../public/register.mjs';
 
 // 30 latest seeded visits plus the earlier antenatal history.
 const seeded = 30 + seedHistory().length;
@@ -116,10 +118,19 @@ test('isolated registers, idempotent sync, acknowledgement and durable restart',
       ),
       audio,
     );
+    // Medicine stock: seeded ledger, idempotent entries, checked input, isolation.
+    const seededStock = seedStock(workers, households).length;
+    assert.equal((await (await request('stock')).json()).length, seededStock);
+    const stockEntry = { id: crypto.randomUUID(), worker: 'Sunita Kumari', item: 'ifa', kind: 'given', qty: 30, person: 'home-1', at: new Date().toISOString(), confirmed: true };
+    for (let i = 0; i < 2; i++) assert.equal((await request('stock', 'POST', stockEntry)).status, 200);
+    assert.equal((await request('stock', 'POST', { ...stockEntry, qty: 31 })).status, 409);
+    assert.equal((await request('stock', 'POST', { ...stockEntry, id: crypto.randomUUID(), item: 'paracetamol' })).status, 422);
+    assert.equal((await (await request('stock', 'GET', undefined, other)).json()).length, seededStock);
     await stop();
     await start();
     const entries = await (await request('visits')).json();
     assert.equal(entries.length, seeded + 1);
+    assert.equal((await (await request('stock')).json()).length, seededStock + 1);
     assert.equal(entries.find((v) => v.id === visit.id).referral, 'reached');
     const entry = entries.find((v) => v.id === visit.id);
     assert.equal(entry.evaluation.highestSeverity, 'prompt_review');
