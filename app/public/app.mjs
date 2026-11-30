@@ -44,6 +44,7 @@ import { playBriefing, briefOnFirstTap } from './screens/briefing.mjs';
 import { askQueue } from './screens/anm-voice.mjs';
 import { openAlert } from './screens/anm-alert.mjs';
 import { openMother, readProfile, visitsOf } from './screens/mother.mjs';
+import { startInterview, interviewTap } from './screens/interview.mjs';
 import { reasons } from './register.mjs';
 
 document.addEventListener('pointerdown', briefOnFirstTap, true);
@@ -268,6 +269,24 @@ document.addEventListener('click', async (e) => {
         break;
       case 'readProfile':
         readProfile();
+        break;
+      case 'interview':
+      case 'interviewFor':
+        if (act === 'interviewFor') state.prefillPerson = state.activeMother;
+        endMedia();
+        state.draft = null;
+        state.originAudio = null;
+        state.lastEngine = '';
+        state.awaitingField = null;
+        state.skipFields = [];
+        void startInterview();
+        break;
+      case 'ivYes':
+      case 'ivNo':
+      case 'ivSkip':
+      case 'ivRepeat':
+      case 'ivStop':
+        interviewTap('', { ivYes: 'yes', ivNo: 'no', ivSkip: 'skip', ivRepeat: 'repeat', ivStop: 'stop' }[act]);
         break;
       case 'recordFor':
         // The new draft starts with her chosen, so the ASHA need not say the name.

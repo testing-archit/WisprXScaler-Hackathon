@@ -614,3 +614,57 @@ button.kpi:hover {
     font-size: 0.6rem;
   }
 }
+
+/* ---------- Guided interview ---------- */
+.iv-progress {
+  margin: 0 0 6px;
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.iv-bar {
+  height: 6px;
+  border-radius: var(--r-pill);
+  background: var(--surface-sunk);
+  overflow: hidden;
+}
+.iv-bar b {
+  display: block;
+  height: 100%;
+  background: var(--grad-primary, var(--rose-600));
+  transition: width 0.3s;
+}
+.iv-question {
+  margin: 22px 0 8px;
+  font-size: 1.45rem;
+  font-weight: 750;
+  line-height: 1.3;
+}
+.iv-yesno {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 18px 0 6px;
+}
+.iv-yesno button {
+  min-height: 64px;
+  font-size: 1.15rem;
+  justify-content: center;
+}
+.iv-typed {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px;
+  margin: 16px 0 6px;
+}
+.iv-typed label {
+  display: grid;
+  gap: 6px;
+  flex: 1 1 12rem;
+}
+.iv-controls {
+  margin-top: 10px;
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+}

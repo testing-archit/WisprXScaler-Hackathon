@@ -17,6 +17,7 @@ import { workers, latestByPerson, reasons, households, dateKey } from '../regist
 import { planDate } from '../screening.mjs';
 import { icon } from '../icons.mjs';
 import { briefingCard } from './briefing.mjs';
+import { depthText } from '../i18n/depth.mjs';
 
 const recordedBy = (v) => v.worker || person(v.person)?.worker || workers[0];
 function workerVisits() {
@@ -152,6 +153,7 @@ function home() {
     ui('sayTheNameAndVisitDetailsListenBackCorrect') +
     '</p><div class="hero-actions">' +
     action('record', ui('startRecording'), 'mic', 'primary') +
+    action('interview', depthText(state.language, 'ivStart'), 'book', 'textbtn') +
     action('example', ui('tryASample'), 'play', 'textbtn') +
     '</div></div><div class="soundprint" aria-hidden="true">' +
     wave +

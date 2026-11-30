@@ -363,6 +363,7 @@ export function motherPage() {
     (facts.length ? '<p class="facts">' + facts.map((f) => '<span>' + escape(f) + '</span>').join('') + '</p>' : '') +
     '</div></div><div class="actions profile-actions">' +
     action('recordFor', dt('recordForHer'), 'mic', 'primary') +
+    action('interviewFor', dt('ivStartFor'), 'book') +
     action('readProfile', dt('readProfile'), 'sound') +
     (s.latest && reasons(s.latest).length ? action('alertAnm', careText(state.language, 'alertAnm'), 'team') : '') +
     (h.phone ? '<a class="secondary" href="tel:' + escape(h.phone) + '">' + icon('team') + escape(h.phone) + '</a>' : '') +
