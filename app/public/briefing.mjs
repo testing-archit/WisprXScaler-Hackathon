@@ -9,7 +9,7 @@ import { hbncSchedule } from './hbnc.mjs';
 // The ASHA's day in priority order: unresolved urgent cases, overdue
 // follow-ups, follow-ups due today, then home visits due. A woman appears
 // once, under her most pressing item.
-export function briefingParts(visits, now = new Date()) {
+export function briefingParts(visits, now = new Date(), ncd = []) {
   const today = planDate(0, now);
   const seen = new Set();
   const take = (list) =>
@@ -32,12 +32,12 @@ export function briefingParts(visits, now = new Date()) {
       .map((h) => visits.filter((v) => v.person === h.id).sort((a, b) => b.at.localeCompare(a.at))[0]),
   );
   const homes = take(priorityList(visits, 'today', now));
-  return { urgent, overdue, tasks, newborns, homes };
+  return { urgent, overdue, tasks, newborns, homes, ...(ncd.length ? { ncd } : {}) };
 }
 
 const fill = (text, values) => text.replace(/\{(\w+)\}/g, (_, k) => values[k] ?? '');
 
-export function briefingText(parts, { name, lang, nameOf }) {
+export function briefingText(parts, { name, lang, nameOf, needName }) {
   const say = (key, values = {}) => fill(careText(lang, key), values);
   const names = (list) => list.map(nameOf).join(', ');
   const withAction = (list) => list.map((v) => nameOf(v) + ', ' + v.followUp.action).join('. ');
@@ -50,6 +50,8 @@ export function briefingText(parts, { name, lang, nameOf }) {
     lines.push(say('briefTasks', { n: parts.tasks.length, list: withAction(parts.tasks) }));
   if (parts.newborns?.length)
     lines.push(say('briefNewborns', { n: parts.newborns.length, list: names(parts.newborns) }));
+  if (parts.ncd?.length)
+    lines.push(say('briefNcd', { n: parts.ncd.length, list: parts.ncd.map((x) => nameOf(x) + ', ' + (needName ? needName(x.need) : x.need)).join('. ') }));
   if (parts.homes.length)
     lines.push(say('briefVisits', { n: parts.homes.length, list: names(parts.homes) }));
   if (lines.length === 1) lines.push(say('briefClear'));

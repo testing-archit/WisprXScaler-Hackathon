@@ -55,15 +55,44 @@ const assert = require('node:assert/strict');
       (await (await fetch('/api/cbac', { headers: { 'X-Register': localStorage.getItem('saathi-space') } })).json()).filter((e) => e.person === 'home-1'),
     );
     assert.deepEqual(saved.map((e) => [e.age, e.waist, e.tobacco, e.inactive, e.familyHistory, e.signs.join()]), [[45, 92, 'daily', true, true, 'cough']]);
+    await page.locator('#cbacSection', { hasText: 'TB test' }).waitFor();
+    // The sputum sample, then a screening result, each read back and confirmed.
+    await page.evaluate(() => window.__heard.push('Rekha ka balgam bhej diya', 'haan'));
+    await page.locator('#cbacSection [data-act="cbacListen"]').click();
+    await page.locator('#toast', { hasText: 'Sputum sample recorded' }).waitFor({ timeout: 30000 });
+    await page.locator('#cbacSection', { hasText: 'Screen at NCD day' }).waitFor();
+    await page.evaluate(() => window.__heard.push('Rekha NCD jaanch, BP ek sau pachaas by chhiyanve, sugar do sau das', 'haan'));
+    await page.locator('#cbacSection [data-act="cbacListen"]').click();
+    await page.locator('#toast', { hasText: 'Screening result recorded' }).waitFor({ timeout: 30000 });
+    await page.locator('#cbacSection', { hasText: 'BP 150/96, high. Sugar 210, high.' }).waitFor();
+    await page.locator('#cbacSection', { hasText: 'Confirm at PHC' }).waitFor();
+    // A "no" saves nothing.
+    await page.evaluate(() => window.__heard.push('Rekha ne BP ki dawa li', 'nahi'));
+    await page.locator('#cbacSection [data-act="cbacListen"]').click();
+    await page.locator('#toast', { hasText: 'Not saved' }).waitFor({ timeout: 30000 });
+    await page.evaluate(() => window.__heard.push('Rekha ne BP ki dawa li', 'haan'));
+    await page.locator('#cbacSection [data-act="cbacListen"]').click();
+    await page.locator('#toast', { hasText: 'Medicine recorded' }).waitFor({ timeout: 30000 });
+    await page.locator('#cbacSection', { hasText: 'BP medicine, last' }).waitFor();
+    const kinds = await page.evaluate(async () =>
+      (await (await fetch('/api/cbac', { headers: { 'X-Register': localStorage.getItem('saathi-space') } })).json())
+        .filter((e) => e.person === 'home-1')
+        .map((e) => e.kind || 'checklist')
+        .sort(),
+    );
+    assert.deepEqual(kinds, ['checklist', 'medicine', 'screening', 'sputum']);
     // It heads the CBAC register, and the ANM hears it in her summary.
     await click('visits');
     await page.locator('[data-act="registerView"][data-view="cbac"]').click();
-    assert.match(await page.locator('#rowlist .visitrow').first().innerText(), /Rekha/);
+    const download = page.waitForEvent('download');
+    await click('ncdCsv');
+    const csv = require('node:fs').readFileSync(await (await download).path(), 'utf8');
+    assert.match(csv, /"Rekha Devi".*"150\/96","210"/);
     await click('supervisor');
     await click('anmSummary');
-    await page.locator('#anmVoiceStatus', { hasText: /NCD or TB follow-up from their checklist: .*Rekha/ }).waitFor();
+    await page.locator('#anmVoiceStatus', { hasText: /NCD or TB follow-up: .*Pooja/ }).waitFor();
     assert.deepEqual(errors, []);
-    console.log('PASS: CBAC spoken, scored, read back, confirmed, listed first and in the ANM summary');
+    console.log('PASS: CBAC, sputum, screening and medicine by voice; a no saves nothing; NCD export; ANM summary');
   } finally {
     await browser.close();
   }

@@ -7,6 +7,41 @@ import { normalize } from './i18n/numbers.mjs';
 // text, to be reviewed by a clinician before use.
 export const answers = [
   {
+    id: 'cbacWho',
+    keys: ['cbac', 'सीबैक', 'ncd', 'एनसीडी', 'kise bharna', 'किसे भरना', 'tees saal', '30 saal', 'तीस साल', 'checklist', 'jaanch suchi', 'जाँच सूची'],
+    hi: 'सीबैक जाँच सूची 30 साल या उससे ज़्यादा उम्र के हर महिला और पुरुष की साल में एक बार भरें। स्कोर 4 से ज़्यादा हो तो उन्हें एनसीडी जाँच के दिन पहले बुलाएँ। भाग बी का कोई भी लक्षण हो, जैसे दो हफ़्ते से ज़्यादा खांसी, तो स्कोर कुछ भी हो, रेफ़र करें।',
+    en: 'Fill the CBAC checklist once a year for every woman and man aged 30 or over. If the score is above 4, call them first on the NCD screening day. Any part B sign, such as a cough for more than two weeks, means referral whatever the score.',
+    source: 'NP-NCD population based screening; CBAC form',
+  },
+  {
+    id: 'bpLifestyle',
+    keys: ['namak', 'नमक', 'salt', 'bp kaise kam', 'बीपी कैसे कम', 'parhez', 'परहेज़', 'bp ki dawa', 'बीपी की दवा', 'lifestyle'],
+    hi: 'बीपी की दवा रोज़ एक ही समय पर लें, ठीक लगने पर भी बंद न करें। खाने में नमक कम करें, अचार, पापड़ और नमकीन कम खाएँ। रोज़ 30 मिनट तेज़ चलें। तंबाकू और शराब छोड़ें। हर महीने बीपी जाँच कराएँ और दवा खत्म होने से पहले ले आएँ।',
+    en: 'Take BP medicine at the same time every day and do not stop when feeling well. Eat less salt, pickle, papad and namkeen. Walk briskly 30 minutes a day. Stop tobacco and alcohol. Get BP checked every month and collect medicine before it runs out.',
+    source: 'NP-NCD hypertension management; NCD ASHA module',
+  },
+  {
+    id: 'sugarSigns',
+    keys: ['sugar', 'शुगर', 'diabetes', 'मधुमेह', 'madhumeh', 'sugar ki bimari', 'शुगर की बीमारी', 'sugar ki dawa', 'शुगर की दवा'],
+    hi: 'बार-बार पेशाब, ज़्यादा प्यास या भूख, वज़न कम होना, घाव का देर से भरना और धुंधला दिखना शुगर के लक्षण हो सकते हैं। जाँच में शुगर ज़्यादा आए तो पीएचसी पर पक्की जाँच कराएँ। दवा रोज़ लें, मीठा और मैदा कम करें, रोज़ चलें, और पैरों के घाव पर नज़र रखें।',
+    en: 'Passing urine often, more thirst or hunger, weight loss, slow-healing wounds and blurred vision can be signs of diabetes. If screening shows high sugar, get it confirmed at the PHC. Take medicine daily, eat less sugar and maida, walk every day, and watch for foot wounds.',
+    source: 'NP-NCD diabetes management; NCD ASHA module',
+  },
+  {
+    id: 'tobaccoQuit',
+    keys: ['tambaku', 'तंबाकू', 'tobacco', 'gutkha', 'गुटखा', 'bidi', 'बीड़ी', 'cigarette', 'सिगरेट', 'chhodna', 'छोड़ना', 'nasha', 'नशा'],
+    hi: 'तंबाकू छोड़ने की सलाह हर मुलाकात में दें। छोड़ने की एक तारीख तय करवाएँ, घर से तंबाकू हटवाएँ, और तलब हो तो पानी, सौंफ़ या इलायची लें। मुँह में न भरने वाला छाला या सफ़ेद-लाल दाग हो तो मुँह के कैंसर की जाँच के लिए भेजें। मुफ़्त मदद के लिए राष्ट्रीय तंबाकू छोड़ो हेल्पलाइन पर बात करवाएँ।',
+    en: 'Advise quitting tobacco at every visit. Help set a quit date, remove tobacco from the house, and suggest water, saunf or cardamom for cravings. A mouth ulcer that does not heal or a white or red patch needs an oral cancer check. Connect them to the national tobacco quitline for free help.',
+    source: 'National Tobacco Control Programme; NCD ASHA module',
+  },
+  {
+    id: 'tbSigns',
+    keys: ['tb', 'टीबी', 'tuberculosis', 'khansi', 'खांसी', 'khaansi', 'balgam', 'बलगम', 'kshay', 'क्षय'],
+    hi: 'दो हफ़्ते से ज़्यादा खांसी, बलगम में खून, दो हफ़्ते से ज़्यादा बुखार, वज़न कम होना या रात को पसीना टीबी के लक्षण हैं। बलगम का सैंपल नज़दीकी टीबी जाँच केंद्र भेजें। घर में किसी को टीबी हो तो घर के सभी लोगों की जाँच करवाएँ। टीबी की जाँच और इलाज मुफ़्त है।',
+    en: 'A cough for more than two weeks, blood in sputum, fever for more than two weeks, weight loss or night sweats are signs of TB. Send a sputum sample to the nearest TB testing centre. If someone at home has TB, get everyone in the household checked. TB testing and treatment are free.',
+    source: 'National TB Elimination Programme; CBAC form part B',
+  },
+  {
     id: 'bpHigh',
     keys: ['bp', 'blood pressure', 'बीपी', 'ब्लड प्रेशर', 'raktchap', 'रक्तचाप', 'bp zyada', 'high bp', '140', '150', '160', 'बीपी ज़्यादा'],
     hi: 'बीपी 140/90 या उससे ज़्यादा हो तो उसी दिन दोबारा जाँचें और एक दिन के अंदर चिकित्सा अधिकारी को दिखाएँ। बीपी 160/110 या उससे ज़्यादा हो, या साथ में तेज़ सिरदर्द, धुंधला दिखना, सूजन या दौरा हो, तो तुरंत 108 बुलाकर अस्पताल भेजें।',

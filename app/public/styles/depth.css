@@ -1,6 +1,9 @@
 /* ---------- Mother profile, trends, charts, timeline ---------- */
 .seg {
   display: inline-flex;
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
   gap: 4px;
   padding: 4px;
   margin: 0 0 16px;
@@ -9,6 +12,8 @@
   border: 1px solid var(--line);
 }
 .seg button {
+  flex: none;
+  white-space: nowrap;
   min-height: 44px;
   padding: 8px 18px;
   border-radius: var(--r-pill);

@@ -5,7 +5,8 @@ import { careText } from './i18n/care.mjs';
 import { planDate } from './screening.mjs';
 import { openTasks } from './tasks.mjs';
 import { stockStatus } from './stock.mjs';
-import { cbacScore, latestCbac } from './cbac.mjs';
+import { ncdActions } from './cbac.mjs';
+import { households } from './register.mjs';
 
 // What an ANM can ask of her review queue by voice, in Hindi, Hinglish and English.
 const asks = {
@@ -134,12 +135,7 @@ export function summaryParts(visits, stock, workers, now = new Date(), cbac = []
     overdue: tasks.filter((v) => v.followUp.due < today),
     dueToday: tasks.filter((v) => v.followUp.due === today),
     lowStock,
-    ncd: [...new Set(cbac.map((e) => e.person))]
-      .map((p) => latestCbac(cbac, p))
-      .filter((e) => {
-        const r = cbacScore(e);
-        return r.refer || r.atRisk;
-      }),
+    ncd: ncdActions(cbac, households, now).map(({ h, st }) => ({ person: h.id, need: st.need })),
   };
 }
 

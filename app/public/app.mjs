@@ -50,7 +50,7 @@ import { voiceNoteToWav } from './voice/voice-note.mjs';
 import { openAsk, askByVoice } from './screens/ask.mjs';
 import { openStock, stockByVoice } from './screens/stock.mjs';
 import { fpByVoice } from './screens/fp.mjs';
-import { cbacByVoice } from './screens/cbac.mjs';
+import { cbacByVoice, downloadNcd } from './screens/cbac.mjs';
 import { growthByVoice } from './screens/growth.mjs';
 import { answers, answerText } from './ask.mjs';
 import { depthText } from './i18n/depth.mjs';
@@ -291,6 +291,9 @@ document.addEventListener('click', async (e) => {
         break;
       case 'growthListen':
         await growthByVoice();
+        break;
+      case 'ncdCsv':
+        downloadNcd();
         break;
       case 'cbacListen':
         await cbacByVoice();

@@ -1,5 +1,5 @@
 import { normalize, spokenNumber } from './i18n/numbers.mjs';
-import { findPeople } from './extract.mjs';
+import { findPeople, extract } from './extract.mjs';
 
 // The Community Based Assessment Checklist (CBAC) an ASHA fills for adults
 // aged 30 and over under the NCD programme. Part A scores risk of diabetes,
@@ -19,7 +19,7 @@ export const partA = {
   familyHistory: (v) => (v == null ? null : v ? 2 : 0),
 };
 
-export const signs = ['cough', 'bloodSputum', 'fever', 'weightLoss', 'nightSweats', 'breastLump', 'mouthUlcer', 'bleedingAfterMenopause'];
+export const signs = ['cough', 'bloodSputum', 'fever', 'weightLoss', 'nightSweats', 'breathless', 'familyTb', 'pastTb', 'breastLump', 'mouthUlcer', 'bleedingAfterMenopause'];
 
 export function cbacScore(entry) {
   const parts = Object.fromEntries(Object.entries(partA).map(([k, f]) => [k, f(entry[k] ?? null)]));
@@ -27,6 +27,7 @@ export function cbacScore(entry) {
   const score = Object.values(parts).reduce((n, v) => n + (v || 0), 0);
   const found = (entry.signs || []).filter((s) => signs.includes(s));
   const tb = found.some((s) => ['cough', 'bloodSputum', 'fever', 'weightLoss', 'nightSweats'].includes(s));
+  const tracing = found.includes('familyTb');
   return {
     parts,
     score,
@@ -35,6 +36,7 @@ export function cbacScore(entry) {
     signs: found,
     refer: found.length > 0,
     tb,
+    tracing,
   };
 }
 
@@ -62,6 +64,9 @@ const signWords = {
   breastLump: ['stan mein gaanth', 'breast lump', 'gaanth', 'स्तन में गांठ', 'गांठ'],
   mouthUlcer: ['muh mein chhala', 'munh mein chhale', 'mouth ulcer', 'मुंह में छाला', 'मुँह में छाले'],
   bleedingAfterMenopause: ['mahavari band hone ke baad khoon', 'bleeding after menopause', 'माहवारी बंद होने के बाद खून'],
+  breathless: ['saans phoolna', 'saans phoolti', 'saans ki takleef', 'breathless', 'shortness of breath', 'सांस फूलना', 'साँस फूलती'],
+  familyTb: ['ghar mein tb', 'parivar mein tb', 'family mein tb', 'family tb', 'घर में टीबी', 'परिवार में टीबी'],
+  pastTb: ['pehle tb', 'pehle tb tha', 'past tb', 'tb ka ilaaj', 'पहले टीबी', 'टीबी का इलाज'],
 };
 
 const pad = (s) => ' ' + s + ' ';
@@ -118,7 +123,7 @@ export function parseCbac(input) {
       entry.tobacco = hasAny(c, words.sometimes) ? 'sometimes' : hasAny(c, words.no) ? 'never' : 'daily';
     if (hasAny(c, words.alcohol)) entry.alcohol = !hasAny(c, words.no);
     if (hasAny(c, words.activity)) entry.inactive = hasAny(c, words.no);
-    if (hasAny(c, words.family) || (hasAny(c, words.familyCondition) && !hasAny(c, words.age)))
+    if (!hasAny(c, ['tb', 'टीबी']) && (hasAny(c, words.family) || (hasAny(c, words.familyCondition) && !hasAny(c, words.age))))
       if (hasAny(c, words.familyCondition) || hasAny(c, words.no)) entry.familyHistory = !hasAny(c, words.no);
     for (const [sign, list] of Object.entries(signWords))
       if (hasAny(c, list) && !hasAny(c, words.no) && !entry.signs.includes(sign)) entry.signs.push(sign);
@@ -131,8 +136,27 @@ export function parseCbac(input) {
 
 export function validCbacEvent(e, workers, households) {
   const num = (v, lo, hi) => v == null || (Number.isFinite(v) && v >= lo && v <= hi);
-  return (
+  const base =
     e &&
+    typeof e.id === 'string' &&
+    /^[a-z0-9-]{8,64}$/i.test(e.id) &&
+    e.confirmed === true &&
+    workers.includes(e.worker) &&
+    households.some((h) => h.id === e.person) &&
+    Number.isFinite(Date.parse(e.at));
+  if (e?.kind === 'sputum') return !!base;
+  if (e?.kind === 'medicine') return !!(base && ['bp', 'sugar'].includes(e.condition));
+  if (e?.kind === 'screening')
+    return !!(
+      base &&
+      num(e.systolic, 60, 260) &&
+      num(e.diastolic, 30, 160) &&
+      (e.systolic == null) === (e.diastolic == null) &&
+      num(e.sugar, 20, 600) &&
+      (e.systolic != null || e.sugar != null)
+    );
+  return (
+    e?.kind == null &&
     typeof e.id === 'string' &&
     /^[a-z0-9-]{8,64}$/i.test(e.id) &&
     e.confirmed === true &&
@@ -148,7 +172,31 @@ export function validCbacEvent(e, workers, households) {
   );
 }
 
-export const cleanCbac = (e) => ({
+export const cleanCbac = (e) =>
+  e.kind === 'sputum' || e.kind === 'medicine'
+    ? {
+        id: e.id,
+        kind: e.kind,
+        person: e.person,
+        worker: e.worker,
+        at: new Date(e.at).toISOString(),
+        ...(e.kind === 'medicine' ? { condition: e.condition } : {}),
+        confirmed: true,
+      }
+    : e.kind === 'screening'
+    ? {
+        id: e.id,
+        kind: 'screening',
+        person: e.person,
+        worker: e.worker,
+        at: new Date(e.at).toISOString(),
+        systolic: e.systolic ?? null,
+        diastolic: e.diastolic ?? null,
+        sugar: e.sugar ?? null,
+        confirmed: true,
+      }
+    : cleanChecklist(e);
+const cleanChecklist = (e) => ({
   id: e.id,
   person: e.person,
   worker: e.worker,
@@ -163,8 +211,108 @@ export const cleanCbac = (e) => ({
   confirmed: true,
 });
 
-export const latestCbac = (events, personId) =>
-  events.filter((e) => e.person === personId).sort((a, b) => a.at.localeCompare(b.at)).at(-1) || null;
+const latest = (events, personId, kind) =>
+  events
+    .filter((e) => e.person === personId && (kind === 'checklist' ? e.kind == null : e.kind === kind))
+    .sort((a, b) => a.at.localeCompare(b.at))
+    .at(-1) || null;
+export const latestCbac = (events, personId) => latest(events, personId, 'checklist');
+export const latestScreening = (events, personId) => latest(events, personId, 'screening');
+export const latestOf = latest;
+
+const sputumWords = ['balgam', 'sputum', 'बलगम'];
+const sentWords = ['bhej diya', 'bhej di', 'bheja', 'sent', 'de diya', 'jama', 'भेज दिया', 'भेज दी', 'भेजा', 'जमा'];
+const medWords = ['dawa', 'dawai', 'goli', 'medicine', 'tablet', 'दवा', 'दवाई', 'गोली'];
+const tookWords = ['li', 'le li', 'le rahi', 'kha li', 'kha rahi', 'mil gayi', 'took', 'taken', 'taking', 'ली', 'ले ली', 'ले रही', 'खा ली', 'खा रही', 'मिल गई'];
+const bpWords = ['bp', 'blood pressure', 'बीपी'];
+
+// "Rani ka balgam bhej diya": a sputum sample sent for a TB test.
+// "Kamla ne BP ki dawa li": this month's BP or sugar medicine taken.
+export function parseNcdEvent(input) {
+  const text = normalize(input);
+  const people = findPeople(input);
+  const who = people.length === 1 ? people[0].id : null;
+  if (hasAny(text, sputumWords) && hasAny(text, sentWords) && !hasAny(text, ['khoon', 'खून'])) return { kind: 'sputum', person: who };
+  if (hasAny(text, medWords) && hasAny(text, tookWords) && !hasAny(text, ['iron', 'आयरन', 'calcium', 'कैल्शियम'])) {
+    const condition = hasAny(text, sugarWords) ? 'sugar' : hasAny(text, bpWords) ? 'bp' : null;
+    if (condition) return { kind: 'medicine', condition, person: who };
+  }
+  return null;
+}
+
+// Screening results at the sub-centre or by the ASHA's own machine: a BP of
+// 140/90 or more, or a random blood sugar of 140 mg/dL or more, needs
+// confirmation at the PHC; 180/110 or more needs care today. Demo thresholds
+// from the national NCD screening guidance, to be checked by a clinician.
+export function screeningResult(s) {
+  if (!s) return null;
+  const bp =
+    s.systolic == null ? null : s.systolic >= 180 || s.diastolic >= 110 ? 'urgent' : s.systolic >= 140 || s.diastolic >= 90 ? 'high' : 'normal';
+  const sugar = s.sugar == null ? null : s.sugar >= 140 ? 'high' : 'normal';
+  return { bp, sugar, urgent: bp === 'urgent', confirm: bp === 'high' || sugar === 'high' };
+}
+
+const sugarWords = ['sugar', 'shugar', 'glucose', 'rbs', 'शुगर', 'शक्कर', 'ग्लूकोज़', 'ग्लूकोज'];
+const familyCue = ['parivar', 'ghar mein', 'family', 'mata', 'pita', 'परिवार', 'घर में', 'माता', 'पिता'];
+
+// "Rekha NCD jaanch, BP ek sau pachaas by chhiyanve, sugar do sau das".
+// Only a sentence that names the checklist and carries a BP pair or a sugar
+// number is a screening result.
+export function parseScreening(input) {
+  if (!cbacIntent(input)) return null;
+  const found = extract(input, [], 'hi');
+  let sugar = null;
+  for (const c of clauses(input)) {
+    if (hasAny(c, familyCue)) continue;
+    const n = numberNear(c, sugarWords);
+    if (n != null && n >= 20 && n <= 600) sugar = n;
+  }
+  const systolic = found.systolic ?? null;
+  const diastolic = systolic == null ? null : found.diastolic ?? null;
+  if (systolic == null && sugar == null) return null;
+  if (systolic != null && diastolic == null) return null;
+  const people = findPeople(input);
+  return { kind: 'screening', systolic, diastolic, sugar, person: people.length === 1 ? people[0].id : null };
+}
+
+const YEAR = 365 * 86400000;
+export const needOrder = ['urgentBp', 'referTb', 'refill', 'confirmPhc', 'screen', 'cbacDue'];
+
+// What this adult needs next: care today for a very high BP, a TB test, a
+// PHC confirmation of a high reading, screening after a risky checklist, or
+// a checklist (none yet, or over a year old) once she is 30.
+export function ncdStatus(events, household, now = new Date()) {
+  const checklist = latestCbac(events, household.id);
+  const screening = latestScreening(events, household.id);
+  const score = checklist ? cbacScore(checklist) : null;
+  const result = screeningResult(screening);
+  const screenedAfter = screening && (!checklist || screening.at >= checklist.at);
+  const sputum = latest(events, household.id, 'sputum');
+  const sputumSent = !!(sputum && checklist && sputum.at >= checklist.at);
+  const medicine = ['bp', 'sugar']
+    .map((condition) => events.filter((e) => e.person === household.id && e.kind === 'medicine' && e.condition === condition).sort((a, b) => a.at.localeCompare(b.at)).at(-1))
+    .filter(Boolean);
+  const refillLate = medicine.filter((m) => now - Date.parse(m.at) > 30 * 86400000).map((m) => m.condition);
+  let need = null;
+  if (result?.urgent) need = 'urgentBp';
+  else if (score?.tb && !sputumSent) need = 'referTb';
+  else if (refillLate.length) need = 'refill';
+  else if (result?.confirm && !medicine.length) need = 'confirmPhc';
+  else if (score && (score.atRisk || score.refer) && !screenedAfter) need = 'screen';
+  else if ((household.age ?? checklist?.age ?? 0) >= 30 && (!checklist || now - Date.parse(checklist.at) > YEAR)) need = 'cbacDue';
+  return { checklist, screening, score, result, sputumSent, medicine, refillLate, need };
+}
+
+// The adults who need action, most pressing first. A due checklist alone is
+// routine work and is left to the register.
+export function ncdActions(events, households, now = new Date()) {
+  const ids = new Set(events.map((e) => e.person));
+  return households
+    .filter((h) => ids.has(h.id))
+    .map((h) => ({ h, st: ncdStatus(events, h, now) }))
+    .filter(({ st }) => st.need && st.need !== 'cbacDue')
+    .sort((a, b) => needOrder.indexOf(a.st.need) - needOrder.indexOf(b.st.need));
+}
 
 // Fictional checklists for the older practice women: one at risk, one with a
 // TB cough to refer, one low risk.
@@ -185,4 +333,34 @@ export function seedCbac(households, now = new Date()) {
     age: h.age,
     confirmed: true,
   }));
+}
+
+// A sub-centre screening for the first seeded woman: BP high, sugar normal.
+export function seedScreening(households, now = new Date()) {
+  const first = seedCbac(households, now)[0];
+  if (!first) return [];
+  return [
+    {
+      id: 'seed-ncd-' + first.person,
+      kind: 'screening',
+      person: first.person,
+      worker: first.worker,
+      at: new Date(now.getTime() - 86400000).toISOString(),
+      systolic: 152,
+      diastolic: 96,
+      sugar: 118,
+      confirmed: true,
+    },
+    ...seedCbac(households, now)
+      .slice(2, 3)
+      .map((e) => ({
+        id: 'seed-med-' + e.person,
+        kind: 'medicine',
+        condition: 'bp',
+        person: e.person,
+        worker: e.worker,
+        at: new Date(now.getTime() - 40 * 86400000).toISOString(),
+        confirmed: true,
+      })),
+  ];
 }

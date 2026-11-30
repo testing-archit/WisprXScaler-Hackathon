@@ -93,7 +93,8 @@ function register() {
           '"></div><div id="rowlist">' +
           cbacList() +
           '</div>',
-        action('cbacListen', depthText(state.language, 'cbacRecord'), 'mic', 'rowlink'),
+        action('cbacListen', depthText(state.language, 'cbacRecord'), 'mic', 'rowlink') +
+          action('ncdCsv', depthText(state.language, 'ncdExport'), 'download', 'rowlink'),
       )
     );
   if (women)

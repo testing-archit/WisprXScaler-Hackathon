@@ -1,7 +1,9 @@
 import { briefingParts, briefingText, briefingKey } from '../briefing.mjs';
 import { careText } from '../i18n/care.mjs';
 import { state, escape, action, label, person, ui } from '../state.mjs';
-import { workers } from '../register.mjs';
+import { workers, households } from '../register.mjs';
+import { ncdActions } from '../cbac.mjs';
+import { depthText } from '../i18n/depth.mjs';
 import { speak } from '../audio.mjs';
 import { workerVisits } from './home.mjs';
 import { icon } from '../icons.mjs';
@@ -9,9 +11,11 @@ import { icon } from '../icons.mjs';
 const ct = (key) => careText(state.language, key);
 const worker = () => state.worker || workers[0];
 const nameOf = (v) => label(person(v.person));
+const ncdFor = () =>
+  ncdActions(state.cbac || [], households.filter((h) => h.worker === worker())).map(({ h, st }) => ({ person: h.id, need: st.need }));
 
 export function briefingCard({ visitsToday = 0, awaitingReview = 0 } = {}) {
-  const parts = briefingParts(workerVisits());
+  const parts = briefingParts(workerVisits(), new Date(), ncdFor());
   const tile = (n, text, cls = '') =>
     '<div class="today-tile ' + cls + '"><strong>' + n + '</strong><small>' + text + '</small></div>';
   const first = [...parts.urgent, ...parts.overdue].slice(0, 3);
@@ -51,7 +55,7 @@ export function playBriefing() {
   const lang = state.dictation;
   const name = worker().split(' ')[0];
   localStorage.setItem(briefingKey(worker()), '1');
-  speak(briefingText(briefingParts(workerVisits()), { name, lang, nameOf }), lang);
+  speak(briefingText(briefingParts(workerVisits(), new Date(), ncdFor()), { name, lang, nameOf, needName: (n) => depthText(lang, 'ncdNeed_' + n) }), lang);
 }
 
 // Audio needs a user gesture, so the day's first tap on the home screen plays

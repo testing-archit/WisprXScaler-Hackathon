@@ -11,7 +11,7 @@ import { careRegister } from './care.mjs';
 import { seedHistory } from './public/seed-history.mjs';
 import { seedStock, validStockEvent } from './public/stock.mjs';
 import { seedFp, validFpEvent } from './public/fp.mjs';
-import { seedCbac, validCbacEvent, cleanCbac } from './public/cbac.mjs';
+import { seedCbac, seedScreening, validCbacEvent, cleanCbac } from './public/cbac.mjs';
 import { seedChildren, newbornChildren, validGrowthEvent } from './public/growth.mjs';
 const dataDir = process.env.DATA_DIR || fileURLToPath(new URL('./data/', import.meta.url));
 await mkdir(dataDir, { recursive: true });
@@ -62,7 +62,7 @@ function addHistory(space) {
   if (!db.prepare("SELECT 1 FROM fp WHERE space=? AND id LIKE 'seed-%'").get(space))
     for (const e of seedFp(households)) insertFp.run(space, e.id, JSON.stringify(e));
   if (!db.prepare("SELECT 1 FROM cbac WHERE space=? AND id LIKE 'seed-%'").get(space))
-    for (const e of seedCbac(households)) insertCbac.run(space, e.id, JSON.stringify(e));
+    for (const e of [...seedCbac(households), ...seedScreening(households)]) insertCbac.run(space, e.id, JSON.stringify(e));
   if (!db.prepare("SELECT 1 FROM stock WHERE space=? AND id LIKE 'seed-%'").get(space))
     for (const e of seedStock(workers, households)) insertStock.run(space, e.id, JSON.stringify(e));
   if (db.prepare("SELECT 1 FROM visits WHERE space=? AND id LIKE 'hist-%'").get(space)) return;

@@ -221,4 +221,4 @@ function saveCSV(rows, filename) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-export { readPlan, detail, downloadCSV, downloadRCH };
+export { readPlan, detail, downloadCSV, downloadRCH, saveCSV };

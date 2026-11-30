@@ -42,7 +42,7 @@ import { openAsk } from '../screens/ask.mjs';
 import { parseStock } from '../stock.mjs';
 import { handleStockWords } from '../screens/stock.mjs';
 import { parseFp } from '../fp.mjs';
-import { cbacIntent } from '../cbac.mjs';
+import { cbacIntent, parseNcdEvent } from '../cbac.mjs';
 import { handleCbacWords } from '../screens/cbac.mjs';
 import { handleFpWords } from '../screens/fp.mjs';
 import { parseWeighing } from '../growth.mjs';
@@ -156,7 +156,17 @@ async function processWords(words, correction = false, autoRead = true) {
     }
   }
   // "Kamla CBAC, umar paintalis…": an NCD checklist, named by its keyword.
-  if (!correction && cbacIntent(words) && (await handleCbacWords(words, state.page === 'mother' ? state.activeMother : null))) return;
+  // "Rani ka balgam bhej diya", "Kamla ne BP ki dawa li": NCD follow-up. A
+  // sentence with a BP reading stays a visit.
+  const ncdEvent =
+    !correction && parseNcdEvent(words) && !Object.keys(extract(words, [], state.dictation)).some((k) => ['systolic', 'month', 'hb'].includes(k));
+  if (
+    !correction &&
+    !askIntent(words) &&
+    (cbacIntent(words) || ncdEvent) &&
+    (await handleCbacWords(words, state.page === 'mother' ? state.activeMother : null))
+  )
+    return;
   const question = !correction && askIntent(words);
   if (question) {
     openAsk(question);
