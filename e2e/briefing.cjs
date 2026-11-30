@@ -11,7 +11,7 @@ const assert = require('node:assert/strict');
     const page = await ctx.newPage();
     const errors = [];
     page.on('pageerror', (e) => errors.push(e.message));
-    await page.goto('http://localhost:3000');
+    await page.goto(process.env.BASE || 'http://localhost:3000');
     await page.locator('.welcome-choices summary').click();
     await page.locator('.welcome-menu input').fill('English');
     await page.locator('[data-language=en]').click();
@@ -29,9 +29,13 @@ const assert = require('node:assert/strict');
     await page.waitForTimeout(500);
     assert.equal(await text.count(), 0);
     // On request by voice.
+    // As from the microphone: the listening sheet is open when the words arrive,
+    // and it must close so the home screen is usable while the plan is read.
+    await page.evaluate(() => document.getElementById('sheet').showModal());
     await page.evaluate(async () => (await import('/voice/flow.mjs')).processWords('Aaj ka plan batao'));
     await text.waitFor();
     assert.match(await text.innerText(), /^Namaste Sunita/);
+    assert.equal(await page.evaluate(() => document.getElementById('sheet').open), false);
     assert.deepEqual(errors, []);
     console.log('PASS: briefing card, first-tap readback once a day, spoken request');
   } finally {

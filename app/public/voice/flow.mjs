@@ -232,12 +232,15 @@ async function processWords(words, correction = false, autoRead = true) {
     return;
   }
   if (!correction && briefingIntent(words)) {
+    // Close the listening sheet first, or "Transcribing" stays over the home screen.
+    closeSheet();
     playBriefing();
     return;
   }
   if (!correction) {
     const intent = taskIntent(words);
     if (intent === 'list') {
+      closeSheet();
       speakTasks();
       return;
     }
