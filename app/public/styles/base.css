@@ -430,3 +430,8 @@ h3 {
 }
 
 /* ---------- Hero: sunburst card ---------- */
+.labels-toggle[aria-pressed='true'] {
+  background: var(--rose-100, #fbe3ec);
+  color: var(--rose-700, #9f2456);
+  box-shadow: inset 0 0 0 2px currentColor;
+}

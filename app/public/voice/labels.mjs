@@ -1,7 +1,11 @@
 import { speak } from '../audio.mjs';
 import { state, ui } from '../state.mjs';
 import { icon } from '../icons.mjs';
+// Tap-to-hear buttons beside every label help workers who read slowly, but they
+// double the clutter for everyone else, so they are a setting in the top bar.
+export const labelsAloud = () => localStorage.getItem('saathi-labels-aloud') === '1';
 export function attachReaders(root) {
+  if (!root || !labelsAloud()) return;
   for (const label of root.querySelectorAll(
     'h1,h2,h3,label,summary,.metric small,button[data-act],a[href^="tel:"],.status,.topname',
   )) {

@@ -229,12 +229,12 @@ button.iconbtn {
   .nav .spoken-action > .read-label { min-height: 48px; }
 }
 @media (max-width: 660px) {
-  .nav .spoken-action { flex: 1; }
-  #sidebar { height: 107px; }
-  .hero-actions [data-act='record'] { bottom: 119px; }
-  .workspace { padding-bottom: 195px; }
-  #topbar { height: auto; flex-wrap: wrap; gap: 0; padding: 4px 10px; }
-  .topright { flex-wrap: wrap; gap: 2px; }
+  /* Only when spoken labels are on: the dock grows to fit them. */
+  .labels-aloud .nav .spoken-action { flex: 1; }
+  .labels-aloud #sidebar { height: 107px; }
+  .labels-aloud .workspace { padding-bottom: 195px; }
+  .labels-aloud #topbar { height: auto; flex-wrap: wrap; gap: 0; padding: 4px 10px; }
+  .labels-aloud .topright { flex-wrap: wrap; gap: 2px; }
 }
 .nav .spoken-action > button[data-act] {
   width: 100%;

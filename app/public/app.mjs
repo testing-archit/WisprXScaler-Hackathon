@@ -1,4 +1,4 @@
-import { attachReaders } from './voice/labels.mjs';
+import { attachReaders, labelsAloud } from './voice/labels.mjs';
 import { screenCommand } from './voice/screen-command.mjs';
 import { showTranslation } from './screens/translation.mjs';
 import { sampleVisit } from './demo-data.mjs';
@@ -106,6 +106,11 @@ document.addEventListener('click', async (e) => {
         await processWords(state.dictation === 'hi'
           ? 'सुनीता देवी, सातवां महीना, बीपी एक सौ चालीस बाय नब्बे, पैरों में सूजन, आयरन की गोली नहीं ले रही।'
           : 'Sunita Devi, seventh month, BP 140 by 90, swelling in feet, not taking iron tablets.', false, false);
+        break;
+      case 'labelsAloud':
+        localStorage.setItem('saathi-labels-aloud', labelsAloud() ? '0' : '1');
+        render();
+        if (state.stage) attachReaders($('sheetBody'));
         break;
       case 'alertAnm':
         openAlert(state.visits.find((v) => v.id === state.activeVisit));

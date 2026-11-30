@@ -1,4 +1,4 @@
-import { attachReaders } from '../voice/labels.mjs';
+import { attachReaders, labelsAloud } from '../voice/labels.mjs';
 import {
   state,
   $,
@@ -25,6 +25,7 @@ function render() {
     attachReaders($('rowlist'));
     return;
   }
+  document.documentElement.classList.toggle('labels-aloud', labelsAloud());
   document.documentElement.lang = locale();
   document.querySelector('.skip').textContent = ui('backToRegister');
   document.title = 'ASHA Saathi · ' + ui('fieldRegister');
@@ -79,6 +80,15 @@ function render() {
         : ui('offline')) +
     '</span>' +
     (state.page !== 'home' ? action('command', ui('voiceInput'), 'mic', 'tool') : '') +
+    '<button type="button" class="tool labels-toggle" data-act="labelsAloud" aria-pressed="' +
+    labelsAloud() +
+    '" title="' +
+    escape(ui('readAloud')) +
+    '">' +
+    icon('sound') +
+    '<span class="sr">' +
+    ui('readAloud') +
+    '</span></button>' +
     action('language', escape(languagePack(state.language).name), 'globe', 'tool') +
     action('help', '<span class="sr">' + ui('voiceGuide') + '</span>', 'help', 'tool guide') +
     '</div>';
