@@ -31,7 +31,20 @@ The ASHA and ANM views are roles in a shared synthetic workspace. Production mod
 
 - **ANM assigns by speaking.** On an acknowledged visit, choose **Speak the task** and say the action and when it is due, for example “Kal tak BP dobara check karo” or “Recheck Hb in three days”. The app understands today, tomorrow, the day after, “N din mein” and next week, using the Asia/Kolkata calendar. It asks “By when?” if no date was heard, reads the task back, and assigns it only after a yes (“haan” also works in English).
 - **ASHA closes by speaking.** From the home microphone, “Mere kaam batao” reads out her open follow-ups. “Anita ka kaam ho gaya” finds that task, reads it back and closes it after a yes. With no name and several open tasks, it asks whose task. A phrase that also carries measurements or signs is still treated as a visit.
+- **Offline closing.** A task closed with no network is saved on the phone, marked “Saved on device”, and sent with its closing time on the next sync. Browser speech recognition needs the network, so offline the app asks her to tap **Mark task complete** instead of answering yes aloud.
 - **One severity everywhere.** The screening card takes the higher of its own demo-v1 level and the register rules that drive the 108 screen, so the two never disagree. Stored evaluations record version 1.1.
+
+### Morning briefing
+
+The ASHA home screen opens with **Today’s briefing**: urgent cases awaiting handover, overdue follow-ups, and what is due today. Browsers allow audio only after a tap, so her first tap on the home screen each day reads it aloud, in priority order and naming each woman once. **Hear today’s plan** or “Aaj ka plan batao” replays it. Overdue follow-ups are highlighted in the plan.
+
+### ANM voice queue
+
+**Ask the queue** on the supervisor screen answers aloud and on screen. “Kitne high risk hain” gives the urgent, awaiting-review and flagged-today counts. “Kaun urgent hai” lists urgent cases with village, reasons and ASHA. “Anita dekh liya” opens that woman's most pressing open case, reads it back and records the acknowledgement after a yes, through the same offline queue as the button. A shared name gets a question back.
+
+### Alert the ANM on WhatsApp or SMS
+
+A flagged visit has **Send to ANM**, also reached by saying “Anita ka ANM ko bhejo”. It prepares a message in the ASHA's language with the woman, village, BP, Hb, month, reasons and what to do, reads it aloud, and offers **Open in WhatsApp** and **Open in SMS**. No API or key is involved: the ASHA presses send in WhatsApp or SMS herself. The ANM number is kept on the device and shared with the 108 screen; a 10-digit Indian mobile gains the 91 code.
 
 ### RCH entry export
 
@@ -137,6 +150,6 @@ npm ci
 npm test
 ```
 
-The test creates a temporary browser context, confirms the practice case offline, reloads the register, reconnects, then acknowledges, assigns and completes a follow-up. A second check, `voice-tasks.cjs`, replaces the microphone with scripted speech: the ANM dictates and confirms a task, the RCH sheet is downloaded and checked, and the ASHA hears her task list and closes the task by voice. Real microphone accuracy and device voices require a separate device test.
+The test creates a temporary browser context, confirms the practice case offline, reloads the register, reconnects, then acknowledges, assigns and completes a follow-up. `npm test` also runs four more checks that replace the microphone with scripted speech: `voice-tasks.cjs` (spoken task assignment, RCH sheet, spoken task list, offline closing), `briefing.cjs` (first-tap and spoken briefing, once a day), `anm-voice.cjs` (queue counts, urgent list, acknowledgement by name) and `anm-alert.cjs` (alert by tap and voice, WhatsApp and SMS links). Real microphone accuracy and device voices require a separate device test.
 
 To exercise spoken onboarding with real model inference and a prerecorded Hindi microphone input, run `node language.cjs` from `e2e/` while Compose is running. This also checks the permission-denied path and manual Konkani selection.
