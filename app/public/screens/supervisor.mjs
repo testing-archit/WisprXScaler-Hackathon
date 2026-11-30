@@ -104,28 +104,28 @@ function supervisor() {
     ['noReferral', ...stages].map((k) => [k, ui(k)]),
   );
   const week = offsetDate(-((new Date().getDay() + 6) % 7));
-  const summary = workers
-    .map((worker) => {
-      const visits = state.visits.filter((v) => recordedBy(v) === worker);
-      return (
-        '<p><b>' +
-        escape(worker) +
-        '</b> · ' +
-        ui('visitsWeek') +
-        ' ' +
-        visits.filter((v) => dateKey(new Date(v.at)) >= week).length +
-        ' · ' +
-        ui('flags') +
-        ' ' +
-        visits.filter((v) => reasons(v).length && !v.reviewed).length +
-        ' · ' +
-        ui('pendingSync') +
-        ' ' +
-        visits.filter((v) => v.pending).length +
-        '</p>'
-      );
-    })
-    .join('');
+  // One compact row per ASHA: this week's visits, open flags, and records still on her phone.
+  const summary =
+    '<div class="worker-summary">' +
+    workers
+      .map((worker) => {
+        const visits = state.visits.filter((v) => recordedBy(v) === worker);
+        const open = visits.filter((v) => reasons(v).length && !v.reviewed).length;
+        const pending = visits.filter((v) => v.pending).length;
+        const cell = (n, text, cls = '') =>
+          '<span class="' + cls + '"><b>' + n + '</b>' + text + '</span>';
+        return (
+          '<div class="worker-row"><strong>' +
+          escape(worker) +
+          '</strong>' +
+          cell(visits.filter((v) => dateKey(new Date(v.at)) >= week).length, ui('visitsWeek')) +
+          cell(open, ui('flags'), open ? 'alert' : '') +
+          cell(pending, ui('pendingSync')) +
+          '</div>'
+        );
+      })
+      .join('') +
+    '</div>';
   return (
     heading(ui('supervisorReview')) +
     '<section class="panel anm-voice">' +

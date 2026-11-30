@@ -175,9 +175,10 @@
 }
 .panel-head {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 8px 12px;
   margin-bottom: 10px;
 }
 .panel-head h2 {
@@ -462,6 +463,48 @@ button.quick svg {
   }
 }
 
+/* ---------- Supervisor: filters, worker summary, case sheet ---------- */
+@media (max-width: 660px) {
+  .panel .filters {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .panel .filters select,
+  .panel .filters input {
+    width: 100%;
+    min-width: 0;
+  }
+  .panel .filters > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+.worker-summary {
+  display: grid;
+  gap: 8px;
+}
+.worker-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr));
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: var(--paper, #f8f8fc);
+}
+.worker-row span {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.78rem;
+  color: var(--muted);
+  line-height: 1.2;
+}
+.worker-row span b {
+  font-size: 1.15rem;
+  color: var(--ink);
+}
+.worker-row span.alert b {
+  color: var(--review, #b13a1e);
+}
 .case-actions {
   margin: 4px 0 16px;
 }
@@ -485,4 +528,12 @@ button.quick svg {
   color: white;
   font-weight: 700;
   text-decoration: none;
+}
+@media (max-width: 660px) {
+  .worker-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .worker-row strong {
+    grid-column: 1 / -1;
+  }
 }
