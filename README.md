@@ -27,6 +27,16 @@ This increment extends the existing browser/SQLite app so the judges can exercis
 
 The ASHA and ANM views are roles in a shared synthetic workspace. Production mode is disabled. The spec's separate Expo client, PostgreSQL service, authenticated catchment permissions, clinical referral timeline and BHASHINI provider are future milestones. Additional workflow labels are in Hindi and English with English fallback.
 
+### Follow-ups by voice
+
+- **ANM assigns by speaking.** On an acknowledged visit, choose **Speak the task** and say the action and when it is due, for example “Kal tak BP dobara check karo” or “Recheck Hb in three days”. The app understands today, tomorrow, the day after, “N din mein” and next week, using the Asia/Kolkata calendar. It asks “By when?” if no date was heard, reads the task back, and assigns it only after a yes (“haan” also works in English).
+- **ASHA closes by speaking.** From the home microphone, “Mere kaam batao” reads out her open follow-ups. “Anita ka kaam ho gaya” finds that task, reads it back and closes it after a yes. With no name and several open tasks, it asks whose task. A phrase that also carries measurements or signs is still treated as a visit.
+- **One severity everywhere.** The screening card takes the higher of its own demo-v1 level and the register rules that drive the 108 screen, so the two never disagree. Stored evaluations record version 1.1.
+
+### RCH entry export
+
+**Export for RCH entry** on the supervisor screen downloads one row per confirmed antenatal visit. Columns follow the order of RCH portal ANC entry: woman, husband, mobile, LMP, EDD, ANC number, ANC date, pregnancy weeks, weight, BP, Hb, IFA, Td, danger signs, high-risk flag with reasons, referral and follow-up. Dates are DD-MM-YYYY. It is a sheet for manual entry, not a portal integration. Check the column order against your state's current RCH template. Demo records have no RCH ID.
+
 ## Try a complete visit
 
 1. Choose Hindi and tap the microphone. Allow microphone access on localhost or HTTPS. Say “Rekha Devi, saatvan mahina, BP ek sau atthais by chaurasi, Hb saade nau.” Check for month **7**, BP **128/84** and Hb **9.5**.
@@ -127,6 +137,6 @@ npm ci
 npm test
 ```
 
-The test creates a temporary browser context, confirms the practice case offline, reloads the register, reconnects, then acknowledges, assigns and completes a follow-up. Real microphone accuracy and device voices require a separate device test.
+The test creates a temporary browser context, confirms the practice case offline, reloads the register, reconnects, then acknowledges, assigns and completes a follow-up. A second check, `voice-tasks.cjs`, replaces the microphone with scripted speech: the ANM dictates and confirms a task, the RCH sheet is downloaded and checked, and the ASHA hears her task list and closes the task by voice. Real microphone accuracy and device voices require a separate device test.
 
 To exercise spoken onboarding with real model inference and a prerecorded Hindi microphone input, run `node language.cjs` from `e2e/` while Compose is running. This also checks the permission-denied path and manual Konkani selection.
