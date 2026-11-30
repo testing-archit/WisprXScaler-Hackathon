@@ -461,3 +461,28 @@ button.quick svg {
     grid-column: span 3;
   }
 }
+
+.case-actions {
+  margin: 4px 0 16px;
+}
+.contact-block {
+  margin-top: 16px;
+  padding: 14px;
+  border-radius: 16px;
+  background: var(--paper, #f8f8fc);
+  display: grid;
+  gap: 10px;
+}
+.contact-block label {
+  display: grid;
+  gap: 6px;
+}
+.contact-block #callWorker:not(:empty) {
+  justify-self: start;
+  padding: 12px 18px;
+  border-radius: var(--r-pill, 999px);
+  background: var(--grad-primary);
+  color: white;
+  font-weight: 700;
+  text-decoration: none;
+}

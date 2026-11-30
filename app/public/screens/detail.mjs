@@ -47,6 +47,29 @@ function detail(id) {
       when(v.at) +
       (v.engine ? ' · ' + (v.engine === 'Practice transcript' ? ct('fixtureSource') : escape(v.engine)) : '') +
       '</p>' +
+      // Why it matters and what to do come first; the record and contact details follow.
+      screeningCard(v, true) +
+      flagsHtml(reasons(v)) +
+      '<div class="actions case-actions">' +
+      (state.page === 'supervisor' && reasons(v).length && !v.reviewed
+        ? action('markReviewed', ui('acknowledge'), 'check', 'primary')
+        : '') +
+      (state.page !== 'supervisor' && reasons(v).length
+        ? action('alertAnm', ct('alertAnm'), 'team', 'primary')
+        : '') +
+      (reasons(v).length ? action('referral', ui('referralSlip'), 'book') : '') +
+      action('readDetail', ui('readBack'), 'sound') +
+      '</div>' +
+      handover(v, reasons(v).length) +
+      '<div class="snapshot fieldgrid">' +
+      data
+        .map(
+          ([k, val]) =>
+            '<div class="field">' + escape(k) + '<b>' + escape(val || '—') + '</b></div>',
+        )
+        .join('') +
+      '</div>' +
+      scheduleHtml(v) +
       (v.transcript
         ? '<h3>' +
           ui('original') +
@@ -58,31 +81,12 @@ function detail(id) {
             : '')
         : '') +
       (state.page === 'supervisor'
-        ? '<div id="caseAudio"></div><label>' +
+        ? '<section class="contact-block"><div id="caseAudio"></div><label>' +
           ui('callWorker') +
-          '<input type="tel" id="workerPhone"></label><a id="callWorker"></a>'
-        : '') +
-      scheduleHtml(v) +
-      screeningCard(v, true) +
-      handover(v, reasons(v).length) +
-      flagsHtml(reasons(v)) +
-      '<div class="snapshot fieldgrid">' +
-      data
-        .map(
-          ([k, val]) =>
-            '<div class="field">' + escape(k) + '<b>' + escape(val || '—') + '</b></div>',
-        )
-        .join('') +
-      '</div><div class="actions">' +
-      (reasons(v).length ? action('referral', ui('referralSlip'), 'book') : '') +
-      (state.page !== 'supervisor' && reasons(v).length
-        ? action('alertAnm', ct('alertAnm'), 'team')
-        : '') +
-      action('readDetail', ui('readBack'), 'sound') +
-      (state.page === 'supervisor' && reasons(v).length && !v.reviewed
-        ? action('markReviewed', ui('acknowledge'), 'check', 'primary')
-        : '') +
-      '</div>',
+          ' · ' +
+          escape(recordedBy(v)) +
+          '<input type="tel" id="workerPhone" autocomplete="tel"></label><a id="callWorker"></a></section>'
+        : ''),
     'detail',
   );
   if (state.page === 'supervisor') {
