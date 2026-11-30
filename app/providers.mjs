@@ -26,7 +26,12 @@ export async function sarvamTranscript(audio, lang) {
   if (!transcript?.trim()) throw Object.assign(Error('Unclear speech'), { status: 422 });
   return { text: transcript.trim(), engine: 'Sarvam', detected: language_code?.split('-')[0] };
 }
+// Recent clips, so repeated prompts and questions play at once and are not
+// billed again. Keyed by language and exact text; oldest dropped first.
+const spoken = new Map();
 export async function sarvamReadback(text, lang) {
+  const key = lang + '|' + text;
+  if (spoken.has(key)) return spoken.get(key);
   const { audios } = await sarvam(
     'text-to-speech',
     {
@@ -34,12 +39,22 @@ export async function sarvamReadback(text, lang) {
       language_code: lang + '-IN',
       model: 'bulbul:v3',
       speaker: 'priya',
+      // Numbers, dates and English words are normalised before synthesis, so
+      // "140/90" and "Hb 9.5" are read the way a person would say them.
+      enable_preprocessing: true,
+      // A little warmer than the default delivery, at an unhurried pace.
+      temperature: 0.7,
+      pace: 0.95,
+      speech_sample_rate: 24000,
       output_audio_codec: 'wav',
     },
     true,
   );
   if (!audios?.[0]) throw Error('Missing audio');
-  return Buffer.from(audios[0], 'base64');
+  const wav = Buffer.from(audios[0], 'base64');
+  spoken.set(key, wav);
+  if (spoken.size > 300) spoken.delete(spoken.keys().next().value);
+  return wav;
 }
 const measurements = ['age', 'month', 'weight', 'hb', 'systolic', 'diastolic'];
 export function verifySuggestions(transcript, entries, code = 'hi') {
