@@ -5,6 +5,7 @@ import { careText } from './i18n/care.mjs';
 import { planDate } from './screening.mjs';
 import { openTasks } from './tasks.mjs';
 import { stockStatus } from './stock.mjs';
+import { cbacScore, latestCbac } from './cbac.mjs';
 
 // What an ANM can ask of her review queue by voice, in Hindi, Hinglish and English.
 const asks = {
@@ -119,7 +120,7 @@ export function queueText(kind, q, { lang, describe }) {
 // The ANM's day across her ASHAs: cases awaiting review (urgent first),
 // what was flagged today, follow-ups that are overdue or due today, and
 // which ASHAs are running low on supplies.
-export function summaryParts(visits, stock, workers, now = new Date()) {
+export function summaryParts(visits, stock, workers, now = new Date(), cbac = []) {
   const q = queue(visits, now);
   const today = planDate(0, now);
   const tasks = openTasks(visits);
@@ -133,6 +134,12 @@ export function summaryParts(visits, stock, workers, now = new Date()) {
     overdue: tasks.filter((v) => v.followUp.due < today),
     dueToday: tasks.filter((v) => v.followUp.due === today),
     lowStock,
+    ncd: [...new Set(cbac.map((e) => e.person))]
+      .map((p) => latestCbac(cbac, p))
+      .filter((e) => {
+        const r = cbacScore(e);
+        return r.refer || r.atRisk;
+      }),
   };
 }
 
@@ -146,6 +153,7 @@ export function summaryText(parts, { lang, nameOf, itemName }) {
   if (parts.flaggedToday.length) lines.push(say('anmSumToday', { n: parts.flaggedToday.length }));
   if (parts.overdue.length) lines.push(say('anmSumOverdue', { n: parts.overdue.length, list: names(parts.overdue) }));
   if (parts.dueToday.length) lines.push(say('anmSumDue', { n: parts.dueToday.length }));
+  if (parts.ncd?.length) lines.push(say('anmSumNcd', { n: parts.ncd.length, list: names(parts.ncd) }));
   if (parts.lowStock.length)
     lines.push(
       say('anmSumStock', {

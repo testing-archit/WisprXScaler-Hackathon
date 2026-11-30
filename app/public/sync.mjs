@@ -54,6 +54,13 @@ async function loadRegister() {
     ...((await get(idkey('fpCache'))) || []).filter((e) => !fpSeen.has(e.id)),
     ...fpQueue.map((e) => ({ ...e, pending: true })),
   ];
+  // CBAC checklists: the server's register plus entries still on the device.
+  const cbacQueue = await items(idkey('cbac'));
+  const cbacSeen = new Set(cbacQueue.map((e) => e.id));
+  state.cbac = [
+    ...((await get(idkey('cbacCache'))) || []).filter((e) => !cbacSeen.has(e.id)),
+    ...cbacQueue.map((e) => ({ ...e, pending: true })),
+  ];
   // Stock: the server's ledger plus entries still on the device.
   const stockQueue = await items(idkey('stock'));
   const stockSeen = new Set(stockQueue.map((e) => e.id));
@@ -131,6 +138,11 @@ async function syncRegister(force) {
         await remove(idkey('fp', e.id));
       }
       await put(idkey('fpCache'), await api('fp'));
+      for (const e of await items(idkey('cbac'))) {
+        await api('cbac', { method: 'POST', body: JSON.stringify(e) });
+        await remove(idkey('cbac', e.id));
+      }
+      await put(idkey('cbacCache'), await api('cbac'));
       for (const e of await items(idkey('growth'))) {
         await api('growth', { method: 'POST', body: JSON.stringify(e) });
         await remove(idkey('growth', e.id));

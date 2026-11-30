@@ -92,6 +92,7 @@ const strings = {
   anmSumToday: ['{n} flagged today.', 'आज {n} चिह्नित।'],
   anmSumOverdue: ['{n} follow-ups overdue: {list}.', '{n} फ़ॉलो-अप देर से: {list}।'],
   anmSumDue: ['{n} follow-ups due today.', 'आज {n} फ़ॉलो-अप करने हैं।'],
+  anmSumNcd: ['{n} adults need NCD or TB follow-up from their checklist: {list}.', '{n} वयस्कों को जाँच सूची से एनसीडी या टीबी जाँच चाहिए: {list}।'],
   anmSumStock: ['Low stock: {list}.', 'स्टॉक कम: {list}।'],
   anmSumAnd: ['and', 'और'],
   anmSumClear: ['Nothing is waiting for you today.', 'आज आपके लिए कुछ बाकी नहीं है।'],

@@ -7,6 +7,7 @@ import { heading, pendingPanel, panel, option, rows, workerVisits, due } from '.
 import { taskPanels, ct } from './care.mjs';
 import { womenList } from './mother.mjs';
 import { fpList } from './fp.mjs';
+import { cbacList } from './cbac.mjs';
 import { childrenList } from './growth.mjs';
 import { analyticsView } from './analytics.mjs';
 import { depthText } from '../i18n/depth.mjs';
@@ -32,6 +33,7 @@ function register() {
     tab('women', depthText(state.language, 'women')) +
     tab('visits', depthText(state.language, 'visitsTab')) +
     tab('fp', depthText(state.language, 'fpTab')) +
+    tab('cbac', depthText(state.language, 'cbacTab')) +
     tab('children', depthText(state.language, 'childrenTab')) +
     '</div>';
   if (state.registerView === 'children')
@@ -72,6 +74,26 @@ function register() {
           fpList() +
           '</div>',
         action('fpListen', depthText(state.language, 'fpRecord'), 'mic', 'rowlink'),
+      )
+    );
+  if (state.registerView === 'cbac')
+    return (
+      heading(ui('visitRegister'), ui('confirmedEntriesFromYourHouseholdVisits')) +
+      tabs +
+      panel(
+        depthText(state.language, 'cbacTitle'),
+        '<p class="sub">' +
+          escape(depthText(state.language, 'cbacHint')) +
+          '</p><div class="filters"><input id="search" aria-label="' +
+          escape(depthText(state.language, 'searchWomen')) +
+          '" placeholder="' +
+          escape(depthText(state.language, 'searchWomen')) +
+          '" value="' +
+          escape(state.search) +
+          '"></div><div id="rowlist">' +
+          cbacList() +
+          '</div>',
+        action('cbacListen', depthText(state.language, 'cbacRecord'), 'mic', 'rowlink'),
       )
     );
   if (women)
@@ -120,6 +142,7 @@ function register() {
 function filteredRows() {
   if (state.page === 'visits' && (state.registerView || 'women') === 'women') return womenList();
   if (state.page === 'visits' && state.registerView === 'fp') return fpList();
+  if (state.page === 'visits' && state.registerView === 'cbac') return cbacList();
   if (state.page === 'visits' && state.registerView === 'children') return childrenList();
   return rows(
     workerVisits().filter((v) => {

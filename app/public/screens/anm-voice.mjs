@@ -38,7 +38,7 @@ export function describe(v) {
 }
 
 export function readSummary() {
-  const parts = summaryParts(state.visits, state.stock || [], workers);
+  const parts = summaryParts(state.visits, state.stock || [], workers, new Date(), state.cbac || []);
   return say(
     summaryText(parts, {
       lang: state.language,

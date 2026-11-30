@@ -57,6 +57,8 @@ A flagged visit has **Send to ANM**, also reached by saying “Anita ka ANM ko b
 - **Family planning register.** Methods, follow-ups and what each woman needs, entered by voice and shown on her profile. Entries queue offline.
 - **Under-five growth register.** Spoken weighing is checked against the WHO weight-for-age standards and drawn on growth charts with reference curves.
 - Hindi number words are understood whatever language the app is set to.
+- **NCD checklist (CBAC) by voice.** “Kamla CBAC, umar paintalis, kamar baanve, roz tambaku, kasrat nahi, parivar mein sugar, do hafte se khansi” fills the CBAC items, scores part A (above 4 means screen first) and flags part B signs such as a TB cough for referral. Unsaid items stay empty and are named in the readback. Nothing saves without a yes. It appears on the profile, in a CBAC register tab and in the ANM summary.
+- **ANM daily summary.** **Hear today’s summary** on the supervisor screen, or “Aaj ki report”, reads out urgent cases awaiting review, other flags, today’s flags, overdue and due follow-ups, CBAC referrals and which ASHAs are low on stock.
 
 ## Try a complete visit
 
@@ -130,7 +132,7 @@ Run the test suite with Node 24 from the repository root.
 node --test app/test/*.mjs
 ```
 
-**2,537 tests passed.** Coverage includes native and Roman number variants, mixed-language visits, extraction for all sample languages, rule boundaries, corrections, registration, dose dates, storage validation, API isolation, retry idempotence and persistence.
+**2,546 tests passed.** Coverage includes native and Roman number variants, mixed-language visits, extraction for all sample languages, rule boundaries, corrections, registration, dose dates, storage validation, API isolation, retry idempotence and persistence.
 
 To reproduce the no-key build check from a local checkout, use a fresh target directory and unused port.
 

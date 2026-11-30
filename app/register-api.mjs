@@ -11,6 +11,7 @@ import { careRegister } from './care.mjs';
 import { seedHistory } from './public/seed-history.mjs';
 import { seedStock, validStockEvent } from './public/stock.mjs';
 import { seedFp, validFpEvent } from './public/fp.mjs';
+import { seedCbac, validCbacEvent, cleanCbac } from './public/cbac.mjs';
 import { seedChildren, newbornChildren, validGrowthEvent } from './public/growth.mjs';
 const dataDir = process.env.DATA_DIR || fileURLToPath(new URL('./data/', import.meta.url));
 await mkdir(dataDir, { recursive: true });
@@ -40,6 +41,8 @@ db.exec('CREATE TABLE IF NOT EXISTS stock(space TEXT,id TEXT,payload TEXT,PRIMAR
 const insertStock = db.prepare('INSERT OR IGNORE INTO stock VALUES(?,?,?)');
 db.exec('CREATE TABLE IF NOT EXISTS fp(space TEXT,id TEXT,payload TEXT,PRIMARY KEY(space,id))');
 const insertFp = db.prepare('INSERT OR IGNORE INTO fp VALUES(?,?,?)');
+db.exec('CREATE TABLE IF NOT EXISTS cbac(space TEXT,id TEXT,payload TEXT,PRIMARY KEY(space,id))');
+const insertCbac = db.prepare('INSERT OR IGNORE INTO cbac VALUES(?,?,?)');
 db.exec('CREATE TABLE IF NOT EXISTS growth(space TEXT,id TEXT,payload TEXT,PRIMARY KEY(space,id))');
 const insertGrowth = db.prepare('INSERT OR IGNORE INTO growth VALUES(?,?,?)');
 const growthRows = (space) =>
@@ -58,6 +61,8 @@ function addHistory(space) {
   }
   if (!db.prepare("SELECT 1 FROM fp WHERE space=? AND id LIKE 'seed-%'").get(space))
     for (const e of seedFp(households)) insertFp.run(space, e.id, JSON.stringify(e));
+  if (!db.prepare("SELECT 1 FROM cbac WHERE space=? AND id LIKE 'seed-%'").get(space))
+    for (const e of seedCbac(households)) insertCbac.run(space, e.id, JSON.stringify(e));
   if (!db.prepare("SELECT 1 FROM stock WHERE space=? AND id LIKE 'seed-%'").get(space))
     for (const e of seedStock(workers, households)) insertStock.run(space, e.id, JSON.stringify(e));
   if (db.prepare("SELECT 1 FROM visits WHERE space=? AND id LIKE 'hist-%'").get(space)) return;
@@ -279,6 +284,28 @@ export async function registerApi(req, res, url, space) {
       db.prepare('SELECT payload FROM fp WHERE space=? AND id=?').get(space, safe.id)?.payload !== payload
     )
       throw fail(409, 'Family planning entry ID already used.');
+    return json(res, 200, { saved: true });
+  }
+  if (url.pathname === '/api/cbac' && req.method === 'GET')
+    return json(
+      res,
+      200,
+      db.prepare('SELECT payload FROM cbac WHERE space=?').all(space).map((r) => JSON.parse(r.payload)),
+    );
+  if (url.pathname === '/api/cbac' && req.method === 'POST') {
+    let e;
+    try {
+      e = JSON.parse(await body(req, 2048));
+    } catch {
+      throw fail(400, 'Invalid CBAC entry.');
+    }
+    if (!validCbacEvent(e, workers, [...households, ...householdRows(space)])) throw fail(422, 'Check the CBAC entry.');
+    const payload = JSON.stringify(cleanCbac(e));
+    if (
+      !insertCbac.run(space, e.id, payload).changes &&
+      db.prepare('SELECT payload FROM cbac WHERE space=? AND id=?').get(space, e.id)?.payload !== payload
+    )
+      throw fail(409, 'CBAC entry ID already used.');
     return json(res, 200, { saved: true });
   }
   if (url.pathname === '/api/stock' && req.method === 'GET')

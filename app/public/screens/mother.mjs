@@ -12,6 +12,7 @@ import { lineChart } from './chart.mjs';
 import { hbncSchedule, babyAgeDays } from '../hbnc.mjs';
 import { counselLog } from './counsel.mjs';
 import { fpSection } from './fp.mjs';
+import { cbacSection } from './cbac.mjs';
 import { childrenSection } from './growth.mjs';
 
 const dt = (key, values) => depthText(state.language, key, values);
@@ -445,6 +446,7 @@ export function motherPage() {
     riskSection(s) +
     scheduleSection(s) +
     fpSection(h) +
+    cbacSection(h) +
     childrenSection(h.id) +
     trendCharts(s) +
     timeline(s)
