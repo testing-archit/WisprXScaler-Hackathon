@@ -2,6 +2,7 @@ import {
   evaluateVisit,
   assignedTasks,
   unresolvedUrgent,
+  planDate,
 } from '../screening.mjs';
 import { careText } from '../i18n/care.mjs';
 import {
@@ -115,13 +116,16 @@ export function taskPanels() {
         ? tasks
             .map(
               (v) =>
-                '<button class="visitrow" data-act="detail" data-id="' +
+                '<button class="visitrow' +
+                (v.followUp.due < planDate() ? ' overdue-row' : '') +
+                '" data-act="detail" data-id="' +
                 escape(v.id) +
                 '"><span class="grow"><strong>' +
                 escape(label(person(v.person))) +
                 '</strong><small>' +
                 escape(v.followUp.action) +
                 '</small></span><time>' +
+                (v.followUp.due < planDate() ? ct('overdue') + ' · ' : '') +
                 dayText(v.followUp.due) +
                 '</time></button>',
             )
