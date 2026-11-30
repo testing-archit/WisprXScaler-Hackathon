@@ -124,4 +124,8 @@ if (typeof document !== 'undefined') {
   document.addEventListener('focusin', (e) => show(e.target));
   document.addEventListener('pointerout', hide);
   document.addEventListener('focusout', hide);
+  // A tap opens the drill-down or a profile; a stale tooltip must not stay behind.
+  const hideAll = () => tip && (tip.hidden = true);
+  document.addEventListener('click', hideAll);
+  window.addEventListener('scroll', hideAll, { passive: true });
 }

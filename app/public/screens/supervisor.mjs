@@ -6,6 +6,7 @@ import { ui, escape, state, action, person, translations, why } from '../state.m
 import { heading, pendingPanel, panel, option, rows, workerVisits, due } from './home.mjs';
 import { taskPanels, ct } from './care.mjs';
 import { womenList } from './mother.mjs';
+import { analyticsView } from './analytics.mjs';
 import { depthText } from '../i18n/depth.mjs';
 import { reasons } from '../register.mjs';
 
@@ -103,6 +104,21 @@ function follow() {
   );
 }
 function supervisor() {
+  const view = state.supView || 'queue';
+  const tab = (key, text) =>
+    '<button type="button" role="tab" data-act="supView" data-view="' +
+    key +
+    '" aria-selected="' +
+    (view === key) +
+    '">' +
+    escape(text) +
+    '</button>';
+  const tabs =
+    '<div class="seg" role="tablist">' +
+    tab('queue', depthText(state.language, 'queueTab')) +
+    tab('analytics', depthText(state.language, 'analyticsTab')) +
+    '</div>';
+  if (view === 'analytics') return heading(ui('supervisorReview')) + tabs + analyticsView();
   const flags = state.visits.filter(
     (v) =>
       (!state.villageFilter || person(v.person).village === state.villageFilter) &&
@@ -166,6 +182,7 @@ function supervisor() {
     '</div>';
   return (
     heading(ui('supervisorReview')) +
+    tabs +
     '<section class="panel anm-voice">' +
     action('anmVoice', ct('anmAsk'), 'mic', 'primary') +
     '<p class="sub" id="anmVoiceStatus" role="status" aria-live="polite">' +

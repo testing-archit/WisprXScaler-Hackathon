@@ -242,6 +242,19 @@ document.addEventListener('click', async (e) => {
       case 'detail':
         detail(button.dataset.id);
         break;
+      case 'supView':
+        state.supView = button.dataset.view;
+        render();
+        break;
+      case 'drill':
+        state.anDrill = { kind: button.dataset.kind, value: button.dataset.value };
+        render();
+        $('drillPanel')?.scrollIntoView({ block: 'start', behavior: 'smooth' });
+        break;
+      case 'clearDrill':
+        state.anDrill = null;
+        render();
+        break;
       case 'registerView':
         state.registerView = button.dataset.view;
         state.search = '';
@@ -398,6 +411,10 @@ document.addEventListener('change', (e) => {
       break;
     case 'dateFilter':
       state.dateFilter = value;
+      break;
+    case 'anWorker':
+      state.anWorker = value;
+      state.anDrill = null;
       break;
     case 'villageFilter':
     case 'workerFilter':
