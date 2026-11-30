@@ -4,6 +4,7 @@ import { state, escape, label, person, dayText, action } from '../state.mjs';
 import { households, workers } from '../register.mjs';
 import { icon } from '../icons.mjs';
 import { severityChip } from './mother.mjs';
+import { stockItems, stockStatus } from '../stock.mjs';
 
 const dt = (key, values) => depthText(state.language, key, values);
 
@@ -207,6 +208,47 @@ export function analyticsView() {
     escape(dt('workersTable')) +
     '</h2></div>' +
     table +
-    '</section>'
+    '</section>' +
+    stockTable()
+  );
+}
+
+// Each ASHA's supplies: what is left, with low and empty stock marked.
+function stockTable() {
+  const items = Object.keys(stockItems);
+  const shown = state.anWorker ? [state.anWorker] : workers;
+  return (
+    '<section class="panel"><div class="panel-head"><h2>' +
+    escape(dt('stockByAsha')) +
+    '</h2></div><div class="table-wrap"><table class="perf"><thead><tr><th>' +
+    escape(dt('thWorker')) +
+    '</th>' +
+    items.map((i) => '<th>' + escape(dt('stock_' + i)) + '</th>').join('') +
+    '</tr></thead><tbody>' +
+    shown
+      .map((w) => {
+        const rows = stockStatus(state.stock || [], w);
+        return (
+          '<tr><th>' +
+          escape(w) +
+          '</th>' +
+          rows
+            .map(
+              (r) =>
+                '<td class="' +
+                (r.low ? 'alert' : '') +
+                '" title="' +
+                escape(r.daysLeft != null ? dt('daysLeft', { n: r.daysLeft }) : dt('noUse')) +
+                '">' +
+                r.balance +
+                (r.out ? ' · ' + escape(dt('outStock')) : r.low ? ' · ' + escape(dt('lowStock')) : '') +
+                '</td>',
+            )
+            .join('') +
+          '</tr>'
+        );
+      })
+      .join('') +
+    '</tbody></table></div></section>'
   );
 }

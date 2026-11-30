@@ -39,6 +39,8 @@ import { openCounsel } from '../screens/counsel.mjs';
 import { startIntent } from '../interview.mjs';
 import { askIntent } from '../ask.mjs';
 import { openAsk } from '../screens/ask.mjs';
+import { parseStock } from '../stock.mjs';
+import { handleStockWords } from '../screens/stock.mjs';
 import { startInterview } from '../screens/interview.mjs';
 import { openMother, readProfile } from '../screens/mother.mjs';
 import { render } from '../screens/frame.mjs';
@@ -152,6 +154,15 @@ async function processWords(words, correction = false, autoRead = true) {
     openAsk(question);
     return;
   }
+  // "Rekha ko 30 iron ki goli di": a stock entry, unless the sentence also
+  // carries visit measurements, in which case it is a visit.
+  if (
+    !correction &&
+    parseStock(words, state.dictation) &&
+    !Object.keys(extract(words, [], state.dictation)).some((k) => !['person', 'iron', 'symptoms'].includes(k)) &&
+    (await handleStockWords(words))
+  )
+    return;
   if (!correction && startIntent(words)) {
     endMedia();
     state.draft = null;

@@ -48,6 +48,7 @@ import { startInterview, interviewTap } from './screens/interview.mjs';
 import { openCounsel, playAll, playOne } from './screens/counsel.mjs';
 import { voiceNoteToWav } from './voice/voice-note.mjs';
 import { openAsk, askByVoice } from './screens/ask.mjs';
+import { openStock, stockByVoice } from './screens/stock.mjs';
 import { answers, answerText } from './ask.mjs';
 import { depthText } from './i18n/depth.mjs';
 import { reasons } from './register.mjs';
@@ -274,6 +275,12 @@ document.addEventListener('click', async (e) => {
         break;
       case 'readProfile':
         readProfile();
+        break;
+      case 'stock':
+        openStock();
+        break;
+      case 'stockListen':
+        await stockByVoice();
         break;
       case 'ask':
         openAsk();

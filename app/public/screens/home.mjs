@@ -165,6 +165,7 @@ function home() {
     action('registerWoman', ui('registerWoman'), 'heart', 'quick') +
     action('earnings', ui('incentives'), 'book', 'quick') +
     action('ask', depthText(state.language, 'askTitle'), 'help', 'quick') +
+    action('stock', depthText(state.language, 'stockTitle'), 'book', 'quick') +
     '</div>' +
     pendingPanel() +
     '<div class="columns">' +

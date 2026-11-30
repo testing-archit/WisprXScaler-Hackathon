@@ -745,3 +745,48 @@ button.kpi:hover {
 .quick-actions {
   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
 }
+
+/* ---------- Medicine stock ---------- */
+.stock-rows {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0 18px;
+}
+.stock-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: var(--r-sm);
+  background: var(--surface-sunk);
+}
+.stock-row.low {
+  background: var(--reviewbg);
+}
+.stock-row small {
+  display: block;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+.stock-row b {
+  font-size: 1.3rem;
+  text-align: end;
+}
+.stock-row b small {
+  display: inline;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+.stock-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 10px;
+  align-items: end;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.stock-form label {
+  display: grid;
+  gap: 6px;
+}
