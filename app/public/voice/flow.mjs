@@ -8,6 +8,8 @@ import { highestSeverity } from '../rules.config.mjs';
 import { extractType } from '../visit-types.mjs';
 import { extraDisplay, extraLabel } from '../screens/visit-type.mjs';
 import { fieldSentences, correctionField, fillAnswer } from './readback.mjs';
+import { naturalConfirm } from './natural.mjs';
+import { prefetchSpeech } from '../audio.mjs';
 import { gather, review, guide, setup, newDraft, formIssue } from '../screens/visit.mjs';
 import {
   state,
@@ -74,12 +76,14 @@ function readDraft(listenAfter = false, selected = null) {
         ? 'bp'
         : null);
   const implausible = validate(draft) || (draft.hb >= 25 ? 'hb' : null);
-  let prompt = translated(code, 'confirmPrompt');
+  let prompt = naturalConfirm(code) || translated(code, 'confirmPrompt');
   if (listenAfter && missing) {
     state.awaitingField = missing;
     prompt = fieldQuestion(missing);
   } else if (implausible && !['empty', 'person'].includes(implausible))
     prompt = translated(code, 'implausible');
+  // Fetch every clip at once so the read-back plays without gaps between fields.
+  prefetchSpeech([...fields.map((f) => f.text), prompt], code);
   function next(index) {
     if (token !== state.session || state.stage !== 'review') return;
     document

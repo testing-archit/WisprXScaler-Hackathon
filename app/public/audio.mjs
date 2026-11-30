@@ -1,4 +1,5 @@
 import { languagePack, translated } from './i18n/catalog.mjs';
+import { speakable } from './voice/natural.mjs';
 function encodeWav(parts) {
   const samples = parts.reduce((sum, part) => sum + part.length, 0);
   const buffer = new ArrayBuffer(44 + samples * 2),
@@ -122,9 +123,60 @@ let cloudReadback = false;
 export function configureReadback(enabled) {
   cloudReadback = enabled;
 }
-export async function speak(text, lang, done) {
+const useCloud = (lang) =>
+  cloudReadback &&
+  navigator.onLine &&
+  languagePack(lang).sarvamVoice &&
+  localStorage.getItem('saathi-local') !== '1';
+
+// Synthesised clips by language and text. The read-back asks for all of its
+// sentences at once, so they play back to back instead of waiting on the
+// network between fields, and repeated phrases are reused.
+const clips = new Map();
+function cloudClip(text, lang) {
+  const key = lang + '|' + text;
+  if (!clips.has(key)) {
+    const pending = fetch('/api/readback?lang=' + lang + '&local=0', {
+      method: 'POST',
+      headers: { 'X-Register': localStorage.getItem('saathi-space') },
+      body: text,
+      signal: AbortSignal.timeout(15000),
+    }).then((res) => {
+      if (!res.ok) throw Error('Device readback');
+      return res.blob();
+    });
+    pending.catch(() => clips.delete(key));
+    clips.set(key, pending);
+    if (clips.size > 120) clips.delete(clips.keys().next().value);
+  }
+  return clips.get(key);
+}
+export function prefetchSpeech(texts, lang) {
+  if (!useCloud(lang)) return;
+  for (const text of texts) if (text) cloudClip(speakable(text, lang), lang).catch(() => {});
+}
+
+// The most natural device voice for a language: network and neural voices
+// first, then enhanced or premium ones, then any match.
+function bestVoice(lang) {
+  const locale = languagePack(lang).browserCode.toLowerCase();
+  const tag = (v) => v.lang.toLowerCase().replace('_', '-');
+  const voices = (window.speechSynthesis?.getVoices() || []).filter(
+    (v) => tag(v).split('-')[0] === locale.split('-')[0],
+  );
+  const score = (v) =>
+    (/natural|neural|online|google|wavenet|premium|enhanced|siri/i.test(v.name) ? 4 : 0) +
+    (v.localService === false ? 2 : 0) +
+    (tag(v) === locale ? 1 : 0) -
+    (/compact|eloquence|espeak/i.test(v.name) ? 5 : 0);
+  return voices.sort((a, b) => score(b) - score(a))[0];
+}
+
+export async function speak(rawText, lang, done) {
   stopReading();
   const token = speechRun;
+  // Heard text spells out symbols and short forms; the screen keeps the original.
+  const text = speakable(rawText, lang);
   const finish = () => {
     if (token === speechRun) {
       stopReading();
@@ -132,28 +184,9 @@ export async function speak(text, lang, done) {
     }
   };
   document.getElementById('readbackText')?.remove();
-  if (
-    cloudReadback &&
-    navigator.onLine &&
-    languagePack(lang).sarvamVoice &&
-    localStorage.getItem('saathi-local') !== '1'
-  ) {
+  if (useCloud(lang)) {
     try {
-      request = new AbortController();
-      const res = await fetch(
-        '/api/readback?lang=' +
-          lang +
-          '&local=' +
-          (localStorage.getItem('saathi-local') === '1' ? '1' : '0'),
-        {
-          method: 'POST',
-          headers: { 'X-Register': localStorage.getItem('saathi-space') },
-          body: text,
-          signal: AbortSignal.any([request.signal, AbortSignal.timeout(15000)]),
-        },
-      );
-      if (!res.ok) throw Error('Device readback');
-      const blob = await res.blob();
+      const blob = await cloudClip(text, lang);
       if (token !== speechRun) return;
       audioUrl = URL.createObjectURL(blob);
       playback = new Audio(audioUrl);
@@ -170,19 +203,15 @@ export async function speak(text, lang, done) {
     box.id = 'readbackText';
     box.className = 'voice-readback';
     box.setAttribute('role', 'status');
-    box.textContent = text + ' · ' + translated(lang, 'largeReadback');
+    box.textContent = rawText + ' · ' + translated(lang, 'largeReadback');
     (
       document.querySelector('dialog[open] #sheetBody') ||
       document.querySelector('dialog[open]') ||
       document.getElementById('main')
     ).prepend(box);
-    if (done) setTimeout(finish, Math.max(1400, Math.min(4500, text.length * 70)));
+    if (done) setTimeout(finish, Math.max(1400, Math.min(4500, rawText.length * 70)));
   }
-  const locale = languagePack(lang).browserCode.toLowerCase();
-  const voices = window.speechSynthesis?.getVoices() || [];
-  const voice =
-    voices.find((v) => v.lang.toLowerCase().replace('_', '-') === locale) ||
-    voices.find((v) => v.lang.toLowerCase().split(/[-_]/)[0] === locale.split('-')[0]);
+  const voice = bestVoice(lang);
   if (!voice) {
     showText();
     return;
@@ -191,7 +220,8 @@ export async function speak(text, lang, done) {
   utterance.lang = languagePack(lang).browserCode;
   utterance.voice = voice;
   utterance.onerror = showText;
-  utterance.rate = 0.94;
+  utterance.rate = 1;
+  utterance.pitch = 1;
   utterance.onend = finish;
   speechSynthesis.speak(utterance);
 }
