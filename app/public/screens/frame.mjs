@@ -112,7 +112,7 @@ function sheet(title, body, name) {
     '<div class="sheethead"><h2 id="sheetTitle">' +
     title +
     '</h2>' +
-    (!['listen', 'busy'].includes(name)
+    (!['listen', 'busy', 'live'].includes(name)
       ? action('command', '<span class="sr">' + ui('voiceInput') + '</span>', 'mic', 'tool')
       : '') +
     action('close', '<span class="sr">' + ui('close') + '</span>', 'close', 'iconbtn') +

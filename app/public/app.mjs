@@ -1,3 +1,4 @@
+import { startLive } from './voice/live.mjs';
 import { attachReaders, labelsAloud } from './voice/labels.mjs';
 import { screenCommand } from './voice/screen-command.mjs';
 import { showTranslation } from './screens/translation.mjs';
@@ -73,6 +74,9 @@ document.addEventListener('click', async (e) => {
         break;
       case 'language':
         openLanguagePicker();
+        break;
+      case 'live':
+        startLive();
         break;
       case 'signOut':
         // No accounts in the demo: forget the chosen role and language, keep the practice register.

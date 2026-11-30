@@ -11,6 +11,7 @@ import {
   sarvamReadback,
   translateTranscript,
   suggest,
+  liveToken,
 } from './providers.mjs';
 import { registerApi } from './register-api.mjs';
 import { uuid, fail, json, body, checkAudio } from './http.mjs';
@@ -132,6 +133,16 @@ const server = http.createServer(async (req, res) => {
             languagePack(to).speechCode,
           ),
         });
+      }
+      if (url.pathname === '/api/live' && req.method === 'POST') {
+        if (!available.gemini) throw fail(503, 'Gemini Live is unavailable.');
+        const context = (await body(req, 8000)).toString('utf8');
+        const language = languagePack(url.searchParams.get('lang')).name;
+        try {
+          return json(res, 200, await liveToken(context, language));
+        } catch {
+          throw fail(503, 'Gemini Live is unavailable right now.');
+        }
       }
       if (url.pathname === '/api/suggest' && req.method === 'POST') {
         if (!available.gemini) throw fail(503, 'Gemini is unavailable.');

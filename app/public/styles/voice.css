@@ -363,3 +363,12 @@ button.iconbtn {
   .welcome-hindi { margin-top: 8px; font-size: 1rem; }
   .welcome-steps, .welcome-note { display: none; }
 }
+
+/* Talk to Saathi · Live */
+.live-btn { border: 1px solid var(--rose-300) !important; }
+.live-log { max-height: min(46vh, 380px); overflow-y: auto; display: grid; gap: 8px; margin: 12px 0; padding: 12px; border-radius: 14px; background: var(--rose-50); }
+.live-log:empty::before { content: '…'; color: var(--muted); }
+.live-log p { margin: 0; padding: 8px 12px; border-radius: 12px; line-height: 1.45; max-width: 88%; }
+.live-log p.me { justify-self: end; background: white; border: 1px solid var(--line); }
+.live-log p.saathi { justify-self: start; background: var(--rose-100); }
+#sheetBody .src { color: var(--muted); font-size: .8rem; margin-top: 10px; }

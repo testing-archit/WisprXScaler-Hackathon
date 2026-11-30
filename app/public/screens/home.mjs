@@ -1,3 +1,4 @@
+import { languagePack } from '../i18n/catalog.mjs';
 import { demoWorkers } from '../demo-data.mjs';
 import { priorityList } from '../planner.mjs';
 import {
@@ -153,6 +154,9 @@ function home() {
     ui('sayTheNameAndVisitDetailsListenBackCorrect') +
     '</p><div class="hero-actions">' +
     action('record', ui('startRecording'), 'mic', 'primary') +
+    (state.providers?.gemini
+      ? action('live', languagePack(state.language).code === 'hi' ? 'साथी से बात करें · Live' : 'Talk to Saathi · Live', 'sound', 'textbtn live-btn')
+      : '') +
     action('interview', depthText(state.language, 'ivStart'), 'book', 'textbtn') +
     action('voiceNote', depthText(state.language, 'voiceNote'), 'mic', 'textbtn') +
     '<input type="file" id="voiceNoteFile" hidden accept="audio/*,.opus,.ogg,.oga,.m4a,.mp3,.aac,.wav,.webm">' +
