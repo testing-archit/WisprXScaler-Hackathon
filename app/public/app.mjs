@@ -298,7 +298,11 @@ document.addEventListener('click', async (e) => {
       case 'ivSkip':
       case 'ivRepeat':
       case 'ivStop':
-        interviewTap('', { ivYes: 'yes', ivNo: 'no', ivSkip: 'skip', ivRepeat: 'repeat', ivStop: 'stop' }[act]);
+      case 'ivResume':
+        interviewTap(
+          '',
+          { ivYes: 'yes', ivNo: 'no', ivSkip: 'skip', ivRepeat: 'repeat', ivStop: 'finish', ivResume: 'resume' }[act],
+        );
         break;
       case 'recordFor':
         // The new draft starts with her chosen, so the ASHA need not say the name.

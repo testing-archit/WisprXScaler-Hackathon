@@ -42,6 +42,8 @@ const assert = require('node:assert/strict');
         '140 by 90',
         'banana', // unclear: asked again
         '9.5',
+        'ruko', // pause on the weight question
+        'aage chalo', // and carry on
         '55 kilo',
         'no', // bleeding
         'no', // headache
@@ -80,7 +82,7 @@ const assert = require('node:assert/strict');
     assert.equal(saved.iron, false);
     assert.deepEqual(saved.symptoms, ['swelling']);
     assert.deepEqual(errors, []);
-    console.log('PASS: guided interview by voice and tap, unclear answer re-asked, read-back and spoken confirmation');
+    console.log('PASS: guided interview by voice and tap, unclear answer re-asked, pause and resume by voice, read-back and spoken confirmation');
   } finally {
     await browser.close();
   }

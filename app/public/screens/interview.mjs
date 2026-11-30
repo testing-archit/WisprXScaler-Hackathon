@@ -1,4 +1,4 @@
-import { interviewSteps, answerStep, applyAnswer, implausible } from '../interview.mjs';
+import { interviewSteps, answerStep, applyAnswer, implausible, resumeIntent } from '../interview.mjs';
 import { depthText } from '../i18n/depth.mjs';
 import { state, escape, action, label, person, $, toast } from '../state.mjs';
 import { sheet } from './frame.mjs';
@@ -41,7 +41,10 @@ function resultFor(step, { words, cmd }) {
   if (cmd) return { action: cmd };
   return answerStep(step, words, state.dictation);
 }
-function nextAnswer() {
+// Listens for one answer. Silence is met with a spoken nudge and another listen,
+// twice, so the ASHA never has to touch the phone; after that, the buttons and
+// the box still answer.
+function nextAnswer(token) {
   if (early) {
     const answer = early;
     early = null;
@@ -53,18 +56,38 @@ function nextAnswer() {
       state.stopMic?.(true);
       resolve(answer);
     };
-    listenOnce().then(
-      (words) => tapped && ((tapped = null), resolve({ words, cmd: null })),
-      () => {
-        // Without recognition (offline, no permission) the buttons and the box still answer.
-        const status = $('ivStatus');
-        if (status) status.textContent = dt('ivType');
-      },
-    );
+    const attempt = (left) =>
+      listenOnce().then(
+        (words) => tapped && ((tapped = null), resolve({ words, cmd: null })),
+        async () => {
+          if (!tapped || token !== state.session) return;
+          if (left > 0 && navigator.onLine) {
+            await say(dt('ivNudge'));
+            if (tapped && token === state.session) attempt(left - 1);
+            return;
+          }
+          const status = $('ivStatus');
+          if (status) status.textContent = dt('ivType');
+        },
+      );
+    attempt(2);
   });
 }
 
-function draw(step, k, n, heard = '') {
+// "Ruko" holds the interview on the current question until she says to go on.
+async function pause(token, step, k, n) {
+  draw(step, k, n, '', true);
+  await say(dt('ivPaused'));
+  for (;;) {
+    if (token !== state.session) return 'gone';
+    const answer = await nextAnswer(token);
+    if (answer.cmd === 'resume' || (!answer.cmd && resumeIntent(answer.words))) return 'resume';
+    if (answer.cmd === 'finish' || (!answer.cmd && answerStep(step, answer.words, state.dictation).action === 'finish'))
+      return 'finish';
+  }
+}
+
+function draw(step, k, n, heard = '', paused = false) {
   const draft = state.draft;
   const who = draft.person ? label(person(draft.person)) : '';
   sheet(
@@ -76,8 +99,9 @@ function draw(step, k, n, heard = '') {
       '%"></b></div><p class="iv-question" id="ivQuestion">' +
       escape(dt('q' + step)) +
       '</p><p class="sub" id="ivStatus" role="status" aria-live="polite">' +
-      escape(heard ? dt('ivHeard', { text: heard }) : dt('ivListening')) +
+      escape(paused ? dt('ivPaused') : heard ? dt('ivHeard', { text: heard }) : dt('ivListening')) +
       '</p>' +
+      (paused ? '<div class="actions">' + action('ivResume', dt('ivResume'), 'play', 'primary') + '</div>' : '') +
       (yesNo(step)
         ? '<div class="actions iv-yesno">' +
           action('ivYes', dt('ivYes'), 'check', 'primary') +
@@ -94,7 +118,9 @@ function draw(step, k, n, heard = '') {
       action('ivSkip', dt('ivSkip'), 'arrow', 'textbtn') +
       action('ivRepeat', dt('ivRepeat'), 'sound', 'textbtn') +
       action('ivStop', dt('ivStop'), 'check', 'textbtn') +
-      '</div></div>',
+      '</div><p class="hint iv-hint">' +
+      escape(dt('ivHandsFree')) +
+      '</p></div>',
     'interview',
   );
 }
@@ -114,11 +140,18 @@ export async function startInterview() {
       draw(step, i + 1, steps.length, heard);
       await say(dt('q' + step));
       if (token !== state.session) return;
-      const answer = await nextAnswer();
+      const answer = await nextAnswer(token);
       if (token !== state.session) return;
       heard = answer.cmd ? '' : answer.words;
       const result = resultFor(step, answer);
-      if (result.action === 'stop') return finish(token);
+      if (result.action === 'finish') return finish(token);
+      if (result.action === 'pause') {
+        const next = await pause(token, step, i + 1, steps.length);
+        if (next === 'gone') return;
+        if (next === 'finish') return finish(token);
+        heard = '';
+        continue;
+      }
       if (result.action === 'repeat') continue;
       if (result.action === 'skip') break;
       if (result.action === 'back' && i > 0) {
@@ -130,10 +163,12 @@ export async function startInterview() {
         await say(dt('ivUnclear'));
         continue;
       }
+      // A stray command (a Resume tap when not paused) just asks again.
+      if (!result.changes) continue;
       if (implausible(step, result.changes)) {
         const value = Object.values(result.changes).join(' / ');
         await say(dt('ivCheck', { value }));
-        const check = resultFor('iron', await nextAnswer());
+        const check = resultFor('iron', await nextAnswer(token));
         if (token !== state.session) return;
         if (check.changes?.iron !== true) continue;
       }
