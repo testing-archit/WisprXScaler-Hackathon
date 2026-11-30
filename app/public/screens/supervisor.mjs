@@ -128,6 +128,11 @@ function supervisor() {
     .join('');
   return (
     heading(ui('supervisorReview')) +
+    '<section class="panel anm-voice">' +
+    action('anmVoice', ct('anmAsk'), 'mic', 'primary') +
+    '<p class="sub" id="anmVoiceStatus" role="status" aria-live="polite">' +
+    ct('anmHint') +
+    '</p></section>' +
     panel(
       ui('flaggedVisits'),
       '<div class="filters">' +

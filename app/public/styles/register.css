@@ -349,3 +349,13 @@ input[type='radio'] {
   color: var(--review, #963f35);
   font-weight: 700;
 }
+.panel.anm-voice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.panel.anm-voice .sub {
+  flex: 1 1 16rem;
+  margin: 0;
+}

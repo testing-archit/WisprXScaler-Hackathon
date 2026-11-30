@@ -41,6 +41,7 @@ import { get, remove, put } from './storage.mjs';
 import { filteredRows } from './screens/supervisor.mjs';
 import { screeningCard, updateTask, speakTask } from './screens/care.mjs';
 import { playBriefing, briefOnFirstTap } from './screens/briefing.mjs';
+import { askQueue } from './screens/anm-voice.mjs';
 import { reasons } from './register.mjs';
 
 document.addEventListener('pointerdown', briefOnFirstTap, true);
@@ -104,6 +105,14 @@ document.addEventListener('click', async (e) => {
         await processWords(state.dictation === 'hi'
           ? 'सुनीता देवी, सातवां महीना, बीपी एक सौ चालीस बाय नब्बे, पैरों में सूजन, आयरन की गोली नहीं ले रही।'
           : 'Sunita Devi, seventh month, BP 140 by 90, swelling in feet, not taking iron tablets.', false, false);
+        break;
+      case 'anmVoice':
+        button.disabled = true;
+        try {
+          await askQueue();
+        } finally {
+          button.disabled = false;
+        }
         break;
       case 'briefing':
         playBriefing();
