@@ -4,7 +4,7 @@ import { recordedBy } from './home.mjs';
 import { workers, households, offsetDate, dateKey } from '../register.mjs';
 import { ui, escape, state, action, person, translations, why } from '../state.mjs';
 import { heading, pendingPanel, panel, option, rows, workerVisits, due } from './home.mjs';
-import { taskPanels } from './care.mjs';
+import { taskPanels, ct } from './care.mjs';
 import { reasons } from '../register.mjs';
 
 function register() {
@@ -155,7 +155,8 @@ function supervisor() {
         '</select></div>' +
         rows(flags, 'supervisor'),
       action('share', ui('pairADevice'), 'copy', 'rowlink') +
-        action('csv', ui('exportCsv'), 'download', 'rowlink'),
+        action('csv', ui('exportCsv'), 'download', 'rowlink') +
+        action('rch', ct('exportRch'), 'download', 'rowlink'),
     ) +
     panel(ui('workerSummary'), summary)
   );

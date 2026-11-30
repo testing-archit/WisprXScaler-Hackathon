@@ -68,6 +68,7 @@ const strings = {
   dueUnclear: ['The date was not clear. Choose it below.', 'तारीख साफ़ नहीं सुनाई दी। नीचे चुनें।'],
   confirmAssign: ['Assign this to the ASHA? Say yes or no.', 'क्या यह काम आशा को सौंपें? हाँ या नहीं बोलिए।'],
   taskNotAssigned: ['Not assigned. You can edit the fields below.', 'काम नहीं सौंपा गया। नीचे बदल सकते हैं।'],
+  exportRch: ['Export for RCH entry', 'आरसीएच प्रविष्टि के लिए निर्यात'],
   offlinePlan: [
     'Showing the saved plan. Connect to check for new assignments.',
     'सुरक्षित योजना दिखाई जा रही है। नए कार्यों के लिए कनेक्ट करें।',

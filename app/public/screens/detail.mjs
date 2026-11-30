@@ -22,6 +22,7 @@ import { recordedBy, due, workerVisits } from './home.mjs';
 import { reasons, signs, dateKey } from '../register.mjs';
 import { translated } from '../i18n/catalog.mjs';
 import { speak } from '../audio.mjs';
+import { rchHeaders, rchRows } from '../rch-export.mjs';
 
 function detail(id) {
   const v = state.visits.find((v) => v.id === id);
@@ -168,7 +169,17 @@ function downloadCSV() {
       v.referral,
     ];
   });
-  const csv = [headers, ...data]
+  saveCSV([headers, ...data], 'asha-visit-register-' + dateKey() + '.csv');
+}
+function downloadRCH() {
+  const visits = state.page === 'supervisor' ? state.visits : workerVisits();
+  saveCSV(
+    [rchHeaders, ...rchRows(visits, person, recordedBy, why)],
+    'rch-anc-entry-' + dateKey() + '.csv',
+  );
+}
+function saveCSV(rows, filename) {
+  const csv = rows
     .map((r) =>
       r
         .map(
@@ -185,9 +196,9 @@ function downloadCSV() {
   const url = URL.createObjectURL(new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8' }));
   const a = document.createElement('a');
   a.href = url;
-  a.download = 'asha-visit-register-' + dateKey() + '.csv';
+  a.download = filename;
   a.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-export { readPlan, detail, downloadCSV };
+export { readPlan, detail, downloadCSV, downloadRCH };

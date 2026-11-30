@@ -35,7 +35,7 @@ import {
 import { playSample, startListening, resumeClip, handleAudio } from './voice/capture.mjs';
 import { processWords, saveVisit, readDraft } from './voice/flow.mjs';
 import { api, sync, loadRegister } from './sync.mjs';
-import { detail, readPlan, downloadCSV } from './screens/detail.mjs';
+import { detail, readPlan, downloadCSV, downloadRCH } from './screens/detail.mjs';
 import { speak, stopReading } from './audio.mjs';
 import { get, remove, put } from './storage.mjs';
 import { filteredRows } from './screens/supervisor.mjs';
@@ -233,6 +233,9 @@ document.addEventListener('click', async (e) => {
         break;
       case 'csv':
         downloadCSV();
+        break;
+      case 'rch':
+        downloadRCH();
         break;
       case 'resume':
         await resumeClip(button.dataset.id);
