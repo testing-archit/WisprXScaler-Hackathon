@@ -52,3 +52,42 @@ test('queue lists urgent first and an acknowledgement finds one open case', () =
     'ambiguous',
   );
 });
+
+import { summaryParts, summaryText } from '../public/anm-voice.mjs';
+
+test('the ANM daily summary is asked for in Hindi, Hinglish and English', () => {
+  for (const words of ['Aaj ki report', 'aaj ki report sunao', 'आज की रिपोर्ट', 'Daily summary', "Today's summary"])
+    assert.equal(anmIntent(words), 'summary', words);
+  assert.equal(anmIntent('Anita dekh liya'), 'ack');
+});
+
+test('the ANM daily summary covers review, follow-ups and low stock', () => {
+  const visits = [
+    visit('hb', 'home-1', { hb: 6.5 }),
+    visit('bp', 'home-2', { systolic: 148, diastolic: 94 }),
+    visit('late', 'home-3', { followUp: { action: 'Recheck BP', due: '2026-11-28' } }),
+    visit('due', 'home-4', { followUp: { action: 'Recheck Hb', due: '2026-11-30' } }),
+    visit('done', 'home-5', { followUp: { action: 'Visit', due: '2026-11-20', completedAt: '2026-11-21T04:00:00Z' } }),
+  ];
+  const stock = [{ worker: 'Meena', item: 'ifa', kind: 'received', qty: 5, at: '2026-11-01T04:00:00Z' }];
+  const parts = summaryParts(visits, stock, ['Meena', 'Sita'], now);
+  assert.deepEqual(parts.urgent.map((v) => v.id), ['hb']);
+  assert.equal(parts.open.length, 2);
+  assert.deepEqual(parts.overdue.map((v) => v.id), ['late']);
+  assert.deepEqual(parts.dueToday.map((v) => v.id), ['due']);
+  assert.equal(parts.lowStock.length, 1);
+  assert.equal(parts.lowStock[0].worker, 'Meena');
+  const text = summaryText(parts, { lang: 'en', nameOf: (v) => v.person, itemName: (i) => i.toUpperCase() });
+  assert.match(text, /1 urgent, awaiting your review: home-1\./);
+  assert.match(text, /1 more flagged visits/);
+  assert.match(text, /1 follow-ups overdue: home-3\./);
+  assert.match(text, /1 follow-ups due today\./);
+  assert.match(text, /Low stock: Meena, IFA/);
+  const hindi = summaryText(parts, { lang: 'hi', nameOf: (v) => v.person, itemName: (i) => i });
+  assert.match(hindi, /आपकी आशाओं की आज की रिपोर्ट/);
+});
+
+test('an empty day says nothing is waiting', () => {
+  const text = summaryText(summaryParts([], [], ['Meena'], now), { lang: 'en', nameOf: String, itemName: String });
+  assert.equal(text, 'Today’s summary for your ASHAs. Nothing is waiting for you today.');
+});

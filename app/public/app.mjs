@@ -41,7 +41,7 @@ import { get, remove, put } from './storage.mjs';
 import { filteredRows } from './screens/supervisor.mjs';
 import { screeningCard, updateTask, speakTask } from './screens/care.mjs';
 import { playBriefing, briefOnFirstTap } from './screens/briefing.mjs';
-import { askQueue } from './screens/anm-voice.mjs';
+import { askQueue, readSummary } from './screens/anm-voice.mjs';
 import { openAlert } from './screens/anm-alert.mjs';
 import { openMother, readProfile, visitsOf } from './screens/mother.mjs';
 import { startInterview, interviewTap } from './screens/interview.mjs';
@@ -129,6 +129,14 @@ document.addEventListener('click', async (e) => {
             ? visitsOf(state.activeMother).filter((v) => reasons(v).length).at(-1)
             : state.visits.find((v) => v.id === state.activeVisit),
         );
+        break;
+      case 'anmSummary':
+        button.disabled = true;
+        try {
+          await readSummary();
+        } finally {
+          button.disabled = false;
+        }
         break;
       case 'anmVoice':
         button.disabled = true;

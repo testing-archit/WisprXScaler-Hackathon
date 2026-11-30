@@ -1,4 +1,6 @@
-import { anmIntent, queue, ackTarget, queueText } from '../anm-voice.mjs';
+import { anmIntent, queue, ackTarget, queueText, summaryParts, summaryText } from '../anm-voice.mjs';
+import { workers } from '../register.mjs';
+import { depthText } from '../i18n/depth.mjs';
 import { careText } from '../i18n/care.mjs';
 import { findFlags, ruleLabel } from '../rules.config.mjs';
 import { state, label, person, idkey, toast, ui, $ } from '../state.mjs';
@@ -35,6 +37,17 @@ export function describe(v) {
   );
 }
 
+export function readSummary() {
+  const parts = summaryParts(state.visits, state.stock || [], workers);
+  return say(
+    summaryText(parts, {
+      lang: state.language,
+      nameOf: (v) => label(person(v.person)),
+      itemName: (item) => depthText(state.language, 'stock_' + item),
+    }),
+  );
+}
+
 export async function askQueue() {
   if ($('anmVoiceStatus')) $('anmVoiceStatus').textContent = ct('anmListening');
   await answerQueue(await listenOnce());
@@ -42,6 +55,10 @@ export async function askQueue() {
 
 export async function answerQueue(words) {
   const kind = anmIntent(words);
+  if (kind === 'summary') {
+    await readSummary();
+    return;
+  }
   if (kind === 'urgent' || kind === 'count') {
     await say(queueText(kind, queue(state.visits), { lang: state.language, describe }));
     return;

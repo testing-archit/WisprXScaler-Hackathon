@@ -3,9 +3,25 @@ import { findPeople } from './extract.mjs';
 import { findFlags, highestSeverity, severityRank } from './rules.config.mjs';
 import { careText } from './i18n/care.mjs';
 import { planDate } from './screening.mjs';
+import { openTasks } from './tasks.mjs';
+import { stockStatus } from './stock.mjs';
 
 // What an ANM can ask of her review queue by voice, in Hindi, Hinglish and English.
 const asks = {
+  summary: [
+    'aaj ki report',
+    'aaj ka summary',
+    'aaj ka saar',
+    'din ki report',
+    'daily summary',
+    'todays summary',
+    'today summary',
+    'summary sunao',
+    'report sunao',
+    'आज की रिपोर्ट',
+    'आज का सारांश',
+    'रिपोर्ट सुनाओ',
+  ],
   ack: [
     'dekh liya',
     'dekh li',
@@ -48,9 +64,10 @@ const has = (text, list) =>
   list.some((p) => (' ' + text + ' ').includes(' ' + normalize(p) + ' '));
 
 export function anmIntent(words) {
-  const text = normalize(words);
+  const text = normalize(words).replace(/[’']/g, '');
   // A name with "dekh liya" is an acknowledgement; check it before the questions.
   if (has(text, asks.ack)) return 'ack';
+  if (has(text, asks.summary.map((p) => p.replace(/[’']/g, '')))) return 'summary';
   if (has(text, asks.urgent)) return 'urgent';
   if (has(text, asks.count)) return 'count';
   return null;
@@ -97,4 +114,44 @@ export function queueText(kind, q, { lang, describe }) {
     });
   if (!q.urgent.length) return say('anmNoUrgent');
   return say('anmUrgent', { n: q.urgent.length }) + ' ' + q.urgent.map(describe).join('. ') + '.';
+}
+
+// The ANM's day across her ASHAs: cases awaiting review (urgent first),
+// what was flagged today, follow-ups that are overdue or due today, and
+// which ASHAs are running low on supplies.
+export function summaryParts(visits, stock, workers, now = new Date()) {
+  const q = queue(visits, now);
+  const today = planDate(0, now);
+  const tasks = openTasks(visits);
+  const lowStock = workers
+    .map((worker) => ({ worker, items: stockStatus(stock, worker, now).filter((r) => r.low && stock.some((e) => e.worker === worker && e.item === r.item)).map((r) => r.item) }))
+    .filter((w) => w.items.length);
+  return {
+    urgent: q.urgent,
+    open: q.open,
+    flaggedToday: q.flaggedToday,
+    overdue: tasks.filter((v) => v.followUp.due < today),
+    dueToday: tasks.filter((v) => v.followUp.due === today),
+    lowStock,
+  };
+}
+
+export function summaryText(parts, { lang, nameOf, itemName }) {
+  const say = (key, values = {}) => fill(careText(lang, key), values);
+  const names = (list) => [...new Set(list.map(nameOf))].join(', ');
+  const lines = [say('anmSumHello')];
+  if (parts.urgent.length) lines.push(say('anmSumUrgent', { n: parts.urgent.length, list: names(parts.urgent) }));
+  const routine = parts.open.length - parts.urgent.length;
+  if (routine > 0) lines.push(say('anmSumOpen', { n: routine }));
+  if (parts.flaggedToday.length) lines.push(say('anmSumToday', { n: parts.flaggedToday.length }));
+  if (parts.overdue.length) lines.push(say('anmSumOverdue', { n: parts.overdue.length, list: names(parts.overdue) }));
+  if (parts.dueToday.length) lines.push(say('anmSumDue', { n: parts.dueToday.length }));
+  if (parts.lowStock.length)
+    lines.push(
+      say('anmSumStock', {
+        list: parts.lowStock.map((w) => w.worker + ', ' + w.items.map(itemName).join(' ' + say('anmSumAnd') + ' ')).join('; '),
+      }),
+    );
+  if (lines.length === 1) lines.push(say('anmSumClear'));
+  return lines.join(' ');
 }
