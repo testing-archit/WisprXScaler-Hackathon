@@ -8,12 +8,18 @@
     <link rel="manifest" href="/app.webmanifest" />
     <link rel="icon" href="/icon-192.png" />
     <link rel="preload" href="/dm-sans.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/styles/base.css" media="print" onload="this.media='all'" />
+    <link rel="stylesheet" href="/styles/register.css" media="print" onload="this.media='all'" />
+    <link rel="stylesheet" href="/styles/forms.css" media="print" onload="this.media='all'" />
+    <link rel="stylesheet" href="/styles/responsive.css" media="print" onload="this.media='all'" />
+    <link rel="stylesheet" href="/styles/voice.css" media="print" onload="this.media='all'" />
+    <link rel="stylesheet" href="/styles/depth.css" media="print" onload="this.media='all'" />
+    <noscript><link rel="stylesheet" href="/style.css" /></noscript>
     <!-- MODULE_PRELOADS -->
     <style>
       #boot { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 24px;
         background: radial-gradient(120% 80% at 10% 0%, #fde8f1 0%, #fff6fa 45%, #fffaf5 100%);
-        font-family: 'DM Sans', system-ui, sans-serif; color: #2b2231; text-align: center; }
+        font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; color: #2b2231; text-align: center; }
       #boot .mark { width: 64px; height: 64px; margin: 0 auto 18px; border-radius: 20px; display: grid; place-items: center;
         background: linear-gradient(180deg, #d9457d, #c2306a); color: #fff; box-shadow: 0 14px 30px -12px #c2306a99; }
       #boot .mark svg { width: 30px; height: 30px; }

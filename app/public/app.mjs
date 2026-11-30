@@ -542,6 +542,14 @@ document.addEventListener('visibilitychange', () => {
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
 await loadRegister();
 render();
+// The stylesheets load without blocking the splash; wait for them before showing the app.
+await Promise.all(
+  [...document.querySelectorAll('link[rel=stylesheet]')].map((link) =>
+    link.sheet ? null : new Promise((done) => {
+      link.addEventListener('load', done, { once: true });
+      link.addEventListener('error', done, { once: true });
+    })),
+);
 document.getElementById('boot')?.remove();
 if (!localStorage.getItem(preference()))
   openLanguagePicker({
