@@ -55,7 +55,7 @@ export function playBriefing() {
 }
 
 // Audio needs a user gesture, so the day's first tap on the home screen plays
-// the briefing. Taps that start recording are left alone.
+// the briefing. Taps on buttons and fields are left alone.
 export function briefOnFirstTap(event) {
   if (
     state.page !== 'home' ||
@@ -66,7 +66,9 @@ export function briefOnFirstTap(event) {
     return;
   if (
     event.target.closest?.(
-      '[data-act="record"], [data-act="example"], [data-act="briefing"], input, select, textarea',
+      // Any control: the briefing's text shifts the page, which would move the
+      // button out from under the finger before the click lands.
+      'button, a, [data-act], input, select, textarea, summary, label',
     )
   )
     return;
