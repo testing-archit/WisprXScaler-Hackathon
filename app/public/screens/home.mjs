@@ -13,7 +13,8 @@ import {
   locale,
   action,
 } from '../state.mjs';
-import { workers, offsetDate, latestByPerson, reasons, households, dateKey } from '../register.mjs';
+import { workers, latestByPerson, reasons, households, dateKey } from '../register.mjs';
+import { planDate } from '../screening.mjs';
 import { icon } from '../icons.mjs';
 
 const recordedBy = (v) => v.worker || person(v.person)?.worker || workers[0];

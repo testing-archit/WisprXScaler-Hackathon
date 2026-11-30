@@ -4,6 +4,7 @@ import { listenOnce } from './one-shot.mjs';
 import { commandFor } from './commands.mjs';
 import { sampleVisit } from '../demo-data.mjs';
 import { browserOriginal } from './original.mjs';
+import { newId } from '../identity.mjs';
 import { recognize, recognitionConstructor } from './browser.mjs';
 import { sheet, endMedia, render } from '../screens/frame.mjs';
 import { icon } from '../icons.mjs';
@@ -196,7 +197,7 @@ function recover(msg, correction) {
   );
 }
 async function handleAudio(blob, correction, token, useLocal = localOnly()) {
-  const id = state.originAudio || crypto.randomUUID();
+  const id = state.originAudio || newId();
   const clip = {
     id,
     at: new Date().toISOString(),

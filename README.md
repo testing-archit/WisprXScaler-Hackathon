@@ -1,6 +1,6 @@
 # ASHA Saathi
 
-An ASHA can speak a maternal or newborn home visit, hear each extracted field, correct one measurement and confirm the record. An ANM can open the same visit in a different language, hear the original recording when available, review the rule that flagged it and track a referral. The practice register starts with five fictional ASHAs and 30 households across Bihar, Maharashtra, Tamil Nadu, West Bengal and Odisha. Three seeded visits are flagged, including one urgent case.
+An ASHA can speak a maternal or newborn home visit, hear each extracted field, correct one measurement and confirm the record. An ANM can open the same visit in a different language, hear the original recording when available, review the rule that flagged it, acknowledge it, track a referral and assign a follow-up back to the ASHA. The practice register starts with five fictional ASHAs and 30 households across Bihar, Maharashtra, Tamil Nadu, West Bengal and Odisha. Three seeded visits are flagged, including one urgent case.
 
 ## Start the app
 
@@ -10,7 +10,22 @@ From the repository root, with Docker Compose 2.24 or newer installed, run
 docker compose up
 ```
 
-Open **http://localhost:3000**, choose your language and select **Try a sample** or **Start recording**. No account or API keys are required. The default image has no speech packages to install, source code to compile or model to download. Docker needs internet on the first pull of the Node base image. For a native start, use Node 24 and run `node app/server.mjs`.
+Open **http://localhost:3000**. Select **Speak to start** and say a short sentence, or open **Browse languages** to search by English or native name. Then select **Try a sample** or **Start recording**. No account or API keys are required. The default image has no speech packages to install or source code to compile. Docker needs internet on the first pull of the Node base image. For a native start, use Node 24 and run `node app/server.mjs`.
+
+Compose also starts an internal whisper.cpp service using the supplied Linux ARM64/x86-64 executable. First use downloads and verifies the pinned 190 MB model into a separate named volume. Later local transcription uses the cached weights.
+
+## Five-minute key-free demo
+
+1. Choose **English (India)** or **हिन्दी**, then **Try a sample → Use a practice transcript**. The Sunita Devi fixture includes seven months, BP 140/90, foot swelling and missed iron tablets. Pick the correct Sunita by village.
+2. Review the measurements and confirm. For an offline run, load the app once, switch the browser offline, confirm, then reload. Open the saved visit to see its screening and delivery state. Reconnect to deliver the same visit ID.
+3. Open **Supervisor**, choose a display language, and open the Sunita entry. Acknowledge it with **Mark reviewed**. Enter a next action and today's date and choose **Assign to ASHA**.
+4. Open **Follow-ups**. The assigned task links back to the original visit and can be marked complete. The urgent handover list spans both day filters. The scheduling calendar uses Asia/Kolkata.
+
+### Implementation scope
+
+This increment extends the existing browser/SQLite app so the judges can exercise the workflow with one container. The shared demo-v1 evaluator records the confirmed input ID, rule version, triggers and missing fields. The server computes the evaluation independently. Positive symptoms, degree of bleeding and site of swelling can be confirmed in the form. Legacy review flags for Hb and other reported concerns remain visible. An acknowledgement records receipt. A completed follow-up records the assigned work. Neither establishes a clinical outcome.
+
+The ASHA and ANM views are roles in a shared synthetic workspace. Production mode is disabled. The spec's separate Expo client, PostgreSQL service, authenticated catchment permissions, clinical referral timeline and BHASHINI provider are future milestones. Additional workflow labels are in Hindi and English with English fallback.
 
 ## Try a complete visit
 
@@ -30,6 +45,8 @@ Open **http://localhost:3000**, choose your language and select **Try a sample**
 
 ## Languages and speech
 
+On first use, the microphone captures up to eight seconds and detects the spoken language with the configured speech engine. A match opens the register. All 30 language and dialect choices are also available in the searchable menu. Dialects can be recognized as their parent language; the language control in the register lets you switch. Device readback voice availability is independent of display language selection. The supervisor chooses a separate display language. Confirmed visits keep the original transcript. The supervisor can request a Sarvam translation when the server has a key.
+
 The first screen lists language names in their own scripts and offers spoken previews. ASHA and supervisor choices are independent. Odia uses `od-IN` with Sarvam and `or-IN` with browsers. Browser voice and recognition availability depend on the platform.
 
 | Language or dialect | Sarvam speech recognition | Readback | Bundled demo |
@@ -39,15 +56,11 @@ The first screen lists language names in their own scripts and offers spoken pre
 | Bhojpuri, Awadhi, Magahi, Chhattisgarhi, Rajasthani/Marwari, Haryanvi | Hindi speech with dialect aliases | Hindi | Hindi sample |
 | Tulu | Kannada speech with dialect aliases | Kannada | Kannada sample |
 
-Sarvam Saaras accepts code-mixed speech. The app splits up to three minutes of audio into short WAV requests at low-energy boundaries. With no key, it tries browser recognition, then the optional offline recogniser, then transcript entry. Browser recognition can require the browser vendor’s online service. Spoken readback uses Bulbul for supported languages, then a matching device voice, then large text. A new language pack supplies its own strings, speech codes, numbers, field words, commands and readback templates. The server discovers these files automatically. [Language packs](app/public/lang/) · [Saaras speech recognition](https://docs.sarvam.ai/api-reference/speech-to-text/transcribe) · [Bulbul speech synthesis](https://docs.sarvam.ai/api-reference/text-to-speech/convert) · [Number data attribution](https://github.com/AI4Bharat/indic-numtowords)
+Sarvam Saaras accepts code-mixed speech. The app splits up to three minutes of audio into short WAV requests at low-energy boundaries. With no key, it tries browser recognition, then the bundled offline recogniser, then transcript entry. Browser recognition can require the browser vendor’s online service. Spoken readback uses Bulbul for supported languages, then a matching device voice, then large text. A new language pack supplies its own strings, speech codes, numbers, field words, commands and readback templates. The server discovers these files automatically. [Language packs](app/public/lang/) · [Saaras speech recognition](https://docs.sarvam.ai/api-reference/speech-to-text/transcribe) · [Bulbul speech synthesis](https://docs.sarvam.ai/api-reference/text-to-speech/convert) · [Number data attribution](https://github.com/AI4Bharat/indic-numtowords)
 
-### Optional services
+### Offline speech and cloud keys
 
-```sh
-docker compose --profile offline-speech up
-```
-
-The optional service uses the supplied ARM64 or x86-64 whisper.cpp binary. First use downloads a checksum-verified model of approximately 190 MB. A named Docker volume retains it. Language coverage and recognition quality depend on the model.
+`docker compose up` starts the offline speech service alongside the app. It uses the supplied ARM64 or x86-64 whisper.cpp binary. First use downloads a checksum-verified model of approximately 190 MB. A named Docker volume retains it. Language coverage and recognition quality depend on the model.
 
 Copy `.env.example` to the git-ignored `.env` to enable cloud features. Keys are read server-side. Selecting local speech on the visit setup disables cloud speech and optional Gemini extraction for that visit. Sarvam translation on the supervisor screen requires a connection the first time. Successful translations are cached on that device.
 
@@ -103,3 +116,17 @@ curl --fail --retry 10 --retry-all-errors --retry-delay 1 http://127.0.0.1:39752
 Open **http://127.0.0.1:39752**, select Hindi and wait for the home microphone. On the development Mac with Docker Desktop and the Node base image already present, the clean build, startup and browser check took about six seconds. An uncached base-image pull adds network-dependent time.
 
 Chrome recognition was exercised with prerecorded Hindi, Tamil and Bengali audio delivered through the microphone input. Each produced BP 128/84, Hb 9.5 and pregnancy month 7. One alternate Tamil pronunciation was heard as “five” and BP correctly stayed empty. The repeatable correction test injected recognition events and verified that only BP changed. Checks at 360×640 and 412×915 found 18 px base text, 48 px or larger home button targets and no horizontal overflow. An offline reload and confirmed visit synced exactly once after reconnecting. A separate live Sarvam check transcribed a three-minute fictional WAV and translated a Hindi phrase to Bengali. These checks used recorded or simulated speech and have yet to be repeated with ASHAs in the field.
+
+The server uses Node's built-in HTTP and SQLite modules. The client is a service-worker-backed web app with IndexedDB and an AudioWorklet microphone recorder. The optional provider adapters are in `app/providers.mjs`. The [pitch deck](submissions/round2/ASHA-Saathi-pitch.pdf) and [recorded demo](submissions/round2/ASHA-Saathi-demo.mp4) are included.
+
+With Google Chrome installed and the Compose app running, run the browser acceptance check:
+
+```sh
+cd e2e
+npm ci
+npm test
+```
+
+The test creates a temporary browser context, confirms the practice case offline, reloads the register, reconnects, then acknowledges, assigns and completes a follow-up. Real microphone accuracy and device voices require a separate device test.
+
+To exercise spoken onboarding with real model inference and a prerecorded Hindi microphone input, run `node language.cjs` from `e2e/` while Compose is running. This also checks the permission-denied path and manual Konkani selection.

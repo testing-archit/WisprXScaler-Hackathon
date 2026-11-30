@@ -1,4 +1,6 @@
 import { ruleLabel } from './rules.config.mjs';
+import { careText, careSigns } from './i18n/care.mjs';
+import { newId } from './identity.mjs';
 import { households, reasons } from './register.mjs';
 import { choices, translated, languagePack, formatText } from './i18n/catalog.mjs';
 import { render } from './screens/frame.mjs';
@@ -18,7 +20,7 @@ const shared = fragment.get('register');
 const space =
   shared && /^[a-f\d]{8}-(?:[a-f\d]{4}-){3}[a-f\d]{12}$/i.test(shared)
     ? shared
-    : localStorage.getItem('saathi-space') || crypto.randomUUID();
+    : localStorage.getItem('saathi-space') || newId();
 localStorage.setItem('saathi-space', space);
 state.page = shared ? 'supervisor' : 'home';
 if (shared) history.replaceState(null, '', location.pathname);
@@ -89,6 +91,7 @@ const translations = {
   stillbirth: 'previousStillbirth',
 };
 const why = (key) =>
+  (careSigns.includes(key) && careText(state.language, key)) ||
   ruleLabel(key, state.language) ||
   languagePack(state.language).symptoms[key]?.split('|')[0] ||
   key;
@@ -107,7 +110,7 @@ const summary = (v, lang = state.language) => {
       sentences.push(formatText(pack.readback[key], v));
   }
   for (const key of v.symptoms || [])
-    sentences.push(translated(lang, translations[key]) || pack.symptoms[key]?.split('|')[0]);
+    sentences.push(careSigns.includes(key) ? careText(lang, key) : translated(lang, translations[key]) || pack.symptoms[key]?.split('|')[0]);
   if (typeof v.iron === 'boolean')
     sentences.push(translated(lang, v.iron ? 'takingIron' : 'noIron'));
   return sentences.filter(Boolean).join('. ') + '.';

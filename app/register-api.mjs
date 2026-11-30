@@ -7,6 +7,7 @@ import { validRegistration, gestation } from './public/registration.mjs';
 import { choices } from './public/i18n/catalog.mjs';
 import { workers, households, fields, seedVisits, validate, reasons } from './public/register.mjs';
 import { uuid, fail, json, body, checkAudio } from './http.mjs';
+import { careRegister } from './care.mjs';
 const dataDir = process.env.DATA_DIR || fileURLToPath(new URL('./data/', import.meta.url));
 await mkdir(dataDir, { recursive: true });
 const db = new DatabaseSync(path.join(dataDir, 'register.sqlite'));
@@ -29,14 +30,13 @@ db.exec(
 );
 const hasAudio = db.prepare('SELECT 1 FROM audio WHERE space=? AND visitId=?');
 const statusFor = db.prepare('SELECT stage FROM referrals WHERE space=? AND visitId=?');
-const insert = db.prepare('INSERT OR IGNORE INTO visits(space,id,payload) VALUES(?,?,?)');
-const select = db.prepare('SELECT payload,reviewed FROM visits WHERE space=?');
+const care = careRegister(db);
 function openRegister(space) {
   if (db.prepare('SELECT 1 FROM spaces WHERE id=?').get(space)) return;
   db.exec('BEGIN IMMEDIATE');
   try {
     db.prepare('INSERT INTO spaces(id) VALUES(?)').run(space);
-    for (const visit of seedVisits()) insert.run(space, visit.id, JSON.stringify(visit));
+    for (const visit of seedVisits()) care.save(space, visit);
     db.exec('COMMIT');
   } catch (err) {
     db.exec('ROLLBACK');
@@ -147,11 +147,9 @@ export async function registerApi(req, res, url, space) {
     return json(
       res,
       200,
-      select.all(space).map((r) => {
-        const v = JSON.parse(r.payload);
+      care.list(space).map((v) => {
         return {
           ...v,
-          reviewed: !!r.reviewed,
           hasAudio: !!hasAudio.get(space, v.id),
           referral: stages[statusFor.get(space, v.id)?.stage],
         };
@@ -193,15 +191,30 @@ export async function registerApi(req, res, url, space) {
       visit.transcript = data.transcript;
       visit.language = data.language;
     }
-    if (['Browser', 'Sarvam', 'Offline Whisper'].includes(data.engine)) visit.engine = data.engine;
+    if (['Browser', 'Sarvam', 'Offline Whisper', 'Practice transcript'].includes(data.engine))
+      visit.engine = data.engine;
     const payload = JSON.stringify(visit);
     if (
-      !insert.run(space, visit.id, payload).changes &&
+      !care.save(space, visit).changes &&
       db.prepare('SELECT payload FROM visits WHERE space=? AND id=?').get(space, visit.id)
         ?.payload !== payload
     )
       throw fail(409, 'Visit ID already belongs to a different record.');
     return json(res, 200, { saved: true });
+  }
+  if (url.pathname === '/api/follow-up' && req.method === 'POST') {
+    let task;
+    try {
+      task = JSON.parse(await body(req, 3000));
+    } catch {
+      throw fail(400, 'Invalid task.');
+    }
+    care.assign(space, url.searchParams.get('id'), task);
+    return json(res, 200, { assigned: true });
+  }
+  if (url.pathname === '/api/follow-up/complete' && req.method === 'POST') {
+    care.complete(space, url.searchParams.get('id'));
+    return json(res, 200, { completed: true });
   }
   if (url.pathname === '/api/review' && req.method === 'POST') {
     const id = url.searchParams.get('id');

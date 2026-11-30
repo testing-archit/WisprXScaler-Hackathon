@@ -5,12 +5,12 @@
 }
 @media (max-width: 1100px) {
   #sidebar {
-    width: 198px;
+    width: 204px;
     padding-left: 12px;
     padding-right: 12px;
   }
   .workspace {
-    margin-left: 198px;
+    margin-left: 204px;
   }
   main {
     padding-inline: 24px;
@@ -20,22 +20,23 @@
     gap: 13px;
   }
   .panel {
-    padding: 16px;
+    padding: 18px 16px 10px;
   }
   .metric {
-    gap: 8px;
+    gap: 9px;
+    padding: 14px;
   }
   .brand {
-    font-size: 21px;
+    font-size: 20px;
   }
 }
 @media (max-width: 850px) {
   #sidebar {
-    width: 76px;
+    width: 80px;
     align-items: center;
   }
   .workspace {
-    margin-left: 76px;
+    margin-left: 80px;
   }
   .brand {
     padding: 0;
@@ -49,9 +50,13 @@
   .nav button,
   .help {
     justify-content: center;
+    padding: 13px;
   }
   .profile {
     justify-content: center;
+    padding: 6px;
+    background: none;
+    box-shadow: none;
   }
   .columns {
     grid-template-columns: minmax(0, 1.35fr) minmax(205px, 1fr);
@@ -59,16 +64,18 @@
 }
 @media (max-width: 660px) {
   body {
-    padding-bottom: 70px;
+    padding-bottom: 92px;
   }
+  /* Floating dock */
   #sidebar {
-    inset: auto 0 0;
+    inset: auto 10px calc(10px + env(safe-area-inset-bottom)) 10px;
     width: auto;
-    height: 65px;
-    padding: 4px 2px;
-    background: white;
-    border: 0;
-    border-top: 1px solid var(--line);
+    height: 70px;
+    padding: 6px;
+    background: rgba(255, 255, 255, 0.82);
+    border: 1px solid rgba(255, 255, 255, 0.95);
+    border-radius: var(--r-pill);
+    box-shadow: var(--shadow-float);
     display: block;
   }
   .workspace {
@@ -80,8 +87,9 @@
   }
   .nav {
     display: flex;
-    gap: 1px;
+    gap: 2px;
     margin: 0;
+    height: 100%;
     justify-content: space-around;
   }
   .nav button,
@@ -96,19 +104,17 @@
     padding: 6px 1px;
     border: 0;
     font-size: 11px;
-    min-height: 50px;
+    min-height: 56px;
+    border-radius: var(--r-pill);
   }
   .nav button span {
     display: block;
-  }
-  .nav button.active {
-    background: #f1edf9;
   }
   .nav .division {
     display: contents;
   }
   #topbar {
-    height: 55px;
+    height: 58px;
     padding: 0 15px;
   }
   .topname {
@@ -116,39 +122,41 @@
   }
   .mobilebrand {
     display: inline-flex;
-    gap: 7px;
+    gap: 8px;
     align-items: center;
-    font-weight: 740;
+    font-weight: 700;
+    letter-spacing: -0.3px;
   }
   .mobilebrand .brandmark {
-    width: 28px;
-    height: 29px;
-    border-radius: 9px 9px 9px 3px;
+    width: 30px;
+    height: 30px;
   }
   .mobilebrand .brandmark svg {
-    width: 20px;
-    height: 20px;
+    width: 17px;
+    height: 17px;
   }
   .topright {
-    gap: 8px;
+    gap: 6px;
   }
   .tool {
     font-size: 12px;
+    padding: 7px 10px;
   }
   .status {
     font-size: 11px;
+    padding: 5px 9px;
   }
   main {
-    padding: 21px 15px 16px;
+    padding: 18px 15px 16px;
   }
   .heading {
-    margin-bottom: 17px;
+    margin-bottom: 16px;
     align-items: flex-start;
     flex-wrap: wrap;
     gap: 6px;
   }
   .heading h1 {
-    font-size: 32px;
+    font-size: 30px;
   }
   .date {
     font-size: 12px;
@@ -157,21 +165,27 @@
     font-size: 14px;
   }
   .hero {
-    padding: 23px 17px;
-    min-height: 184px;
-    border-radius: 15px;
+    padding: 24px 18px;
+    min-height: 188px;
+    border-radius: var(--r-md);
+    background: repeating-conic-gradient(
+        from 0deg at 85% 30%,
+        rgba(255, 255, 255, 0.32) 0deg 6deg,
+        transparent 6deg 16deg
+      ),
+      radial-gradient(circle at 85% 30%, #fff7fb 0%, #f9cfe0 45%, #f4b8d0 100%);
   }
   .hero h2 {
-    font-size: 29px;
+    font-size: 27px;
   }
   .hero p {
     font-size: 13px;
-    max-width: 76%;
+    max-width: 82%;
     margin-bottom: 15px;
   }
   .soundprint {
     left: 66%;
-    opacity: 0.36;
+    opacity: 0.4;
   }
   .hero-actions {
     gap: 10px;
@@ -181,16 +195,23 @@
     font-size: 13px;
   }
   .metrics {
-    padding: 11px 2px;
-    margin: 10px 0 17px;
+    gap: 8px;
+    margin: 0 0 14px;
   }
   .metric {
-    gap: 5px;
-    padding: 0 7px;
+    flex-direction: column;
     align-items: flex-start;
+    gap: 6px;
+    padding: 12px;
+    border-radius: var(--r-sm);
   }
   .metric-icon {
-    display: none;
+    width: 32px;
+    height: 32px;
+  }
+  .metric-icon svg {
+    width: 16px;
+    height: 16px;
   }
   .metric strong {
     font-size: 23px;
@@ -200,12 +221,16 @@
   }
   .columns {
     display: block;
+    margin-top: 14px;
   }
   .panel {
-    padding: 16px;
+    padding: 16px 16px 8px;
+    border-radius: var(--r-md);
   }
   .visitrow {
-    padding: 11px 0;
+    padding: 10px 10px;
+    margin: 0 -10px;
+    width: calc(100% + 20px);
     gap: 8px;
   }
   .panel-head {
@@ -215,13 +240,16 @@
     font-size: 11px;
   }
   #sheetBody {
-    padding: 18px;
+    padding: 20px 18px;
+  }
+  dialog {
+    border-radius: 26px;
   }
   .sheethead h2 {
     font-size: 23px;
   }
   #toast {
-    bottom: 75px;
+    bottom: 96px;
   }
   .fieldgrid {
     gap: 8px;
@@ -231,6 +259,7 @@
   * {
     scroll-behavior: auto !important;
     animation: none !important;
+    transition: none !important;
   }
 }
 .sr {

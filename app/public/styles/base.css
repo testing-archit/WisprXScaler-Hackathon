@@ -4,31 +4,98 @@
   font-weight: 100 900;
   font-display: swap;
 }
+
+/* ==========================================================================
+   ASHA Saathi design system · "Blush"
+   Soft blush canvas, frosted white cards, raspberry pill actions,
+   a sky-blue orb for anything voice/AI. Status colours stay distinct
+   from the brand pink so a flagged visit never reads as decoration.
+   ========================================================================== */
 :root {
-  --ink: #25243b;
-  --muted: #606479;
-  --purple: #514180;
-  --deep: #352753;
-  --lav: #eae6fa;
-  --line: #e1e2ea;
-  --paper: #f8f8fc;
+  /* Brand: rose */
+  --rose-50: #fff6fa;
+  --rose-100: #fde8f1;
+  --rose-200: #f9d2e2;
+  --rose-300: #f2abc6;
+  --rose-400: #e7779f;
+  --rose-500: #d94a80;
+  --rose-600: #c2306a; /* white text ≥ 5.3:1 */
+  --rose-700: #9f2456;
+
+  /* Voice / AI accent: sky */
+  --sky-100: #e6f0ff;
+  --sky-400: #5b9dff;
+  --sky-500: #3b82f6;
+  --sky-700: #1d4fd8;
+
+  /* Neutrals (warm, slightly pink) */
+  --ink: #2b2231;
+  --muted: #6d6474;
+  --line: #f0e1e8;
+  --line-strong: #e6cfda;
+  --paper: #fdf3f7;
   --white: #fff;
-  --coral: #fcad91;
-  --review: #963f35;
-  --reviewbg: #ffebe4;
-  --green: #19634f;
-  --greenbg: #def1e7;
+  --surface: rgba(255, 255, 255, 0.86);
+  --surface-solid: #fff;
+  --surface-sunk: #fbf1f5;
+
+  /* Status: never pink */
+  --review: #b13a1e;
+  --reviewbg: #fff0e6;
+  --green: #1b6a4f;
+  --greenbg: #e2f4ea;
+  --amber: #8f520f;
+
+  /* Legacy aliases used by older rules */
+  --purple: var(--rose-600);
+  --deep: var(--rose-600);
+  --lav: var(--rose-100);
+  --coral: var(--rose-300);
+
+  /* Shape */
+  --r-xs: 10px;
+  --r-sm: 14px;
+  --r-md: 20px;
+  --r-lg: 26px;
+  --r-pill: 999px;
+
+  /* Elevation */
+  --shadow-card: 0 1px 2px rgba(159, 36, 86, 0.04), 0 18px 40px -22px rgba(159, 36, 86, 0.22);
+  --shadow-raised: 0 10px 24px -10px rgba(194, 48, 106, 0.55);
+  --shadow-float: 0 22px 60px -20px rgba(120, 30, 70, 0.35);
+
+  /* Gradients */
+  --grad-primary: linear-gradient(180deg, #d9457d 0%, var(--rose-600) 100%);
+  --grad-orb: radial-gradient(circle at 32% 28%, #8cc0ff 0%, var(--sky-500) 55%, var(--sky-700) 100%);
+  --grad-canvas: radial-gradient(1200px 700px at 15% -10%, #fbd5e6 0%, transparent 60%),
+    radial-gradient(900px 600px at 100% 10%, #fde3ee 0%, transparent 55%),
+    radial-gradient(900px 700px at 40% 110%, #fff1e4 0%, transparent 60%),
+    linear-gradient(180deg, #fdeef5 0%, #fdf6f9 100%);
+
+  /* Focus */
+  --focus: var(--sky-700);
+
   font-family: 'DM Sans', 'Noto Sans Devanagari', system-ui, sans-serif;
   color: var(--ink);
   background: var(--paper);
   font-size: 18px;
 }
+
 * {
   box-sizing: border-box;
 }
 body {
   margin: 0;
   min-height: 100vh;
+  background: transparent;
+}
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: var(--grad-canvas);
+  pointer-events: none;
 }
 button,
 select,
@@ -63,7 +130,7 @@ select:focus-visible,
 textarea:focus-visible,
 input:focus-visible,
 summary:focus-visible {
-  outline: 3px solid #a36102;
+  outline: 3px solid var(--focus);
   outline-offset: 3px;
 }
 svg {
@@ -82,40 +149,47 @@ svg {
   top: 12px;
   padding: 12px;
   background: white;
+  border-radius: var(--r-xs);
 }
+
+/* ---------- Sidebar ---------- */
 #sidebar {
   position: fixed;
   inset: 0 auto 0 0;
   display: flex;
   flex-direction: column;
-  width: 230px;
-  padding: 30px 17px 20px;
-  background: #f0eff7;
-  border-right: 1px solid #deddea;
+  width: 236px;
+  padding: 28px 16px 20px;
+  background: rgba(255, 255, 255, 0.62);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-right: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 1px 0 0 var(--line);
   z-index: 3;
 }
 .brand {
   display: flex;
   align-items: center;
   gap: 12px;
-  font-weight: 750;
-  font-size: 23px;
-  letter-spacing: -1.15px;
+  font-weight: 700;
+  font-size: 22px;
+  letter-spacing: -0.6px;
   padding: 0 8px;
   text-align: left;
 }
 .brandmark {
-  width: 39px;
-  height: 41px;
+  width: 40px;
+  height: 40px;
   display: inline-grid;
   place-items: center;
-  background: var(--deep);
-  color: #ffbea9;
-  border-radius: 15px 15px 15px 4px;
+  background: var(--grad-primary);
+  color: #fff;
+  border-radius: 50%;
+  box-shadow: var(--shadow-raised);
 }
 .brandmark svg {
-  width: 28px;
-  height: 28px;
+  width: 22px;
+  height: 22px;
 }
 .brand small,
 .profile small {
@@ -128,33 +202,37 @@ svg {
 }
 .nav {
   display: grid;
-  gap: 5px;
-  margin-top: 46px;
+  gap: 6px;
+  margin-top: 42px;
 }
 .nav button,
 .help {
   display: flex;
-  gap: 13px;
+  gap: 12px;
   align-items: center;
-  padding: 13px 15px;
+  padding: 12px 15px;
   text-align: left;
-  font-weight: 580;
+  font-weight: 560;
   font-size: 15px;
-  border-radius: 9px;
-  color: #57576b;
+  border-radius: var(--r-pill);
+  color: #5d5263;
+  transition: background 0.15s, color 0.15s;
 }
 .nav button.active {
-  background: #ded8f1;
-  color: #392860;
+  background: var(--grad-primary);
+  color: #fff;
+  box-shadow: var(--shadow-raised);
 }
-.nav button:hover,
+.nav button:not(.active):hover,
 .help:hover {
-  background: #e6e2f2;
+  background: var(--rose-100);
 }
 .nav .division {
   margin-top: 16px;
-  border-top: 1px solid #d9d7e3;
-  padding-top: 17px;
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+  display: grid;
+  gap: 6px;
 }
 .sidefoot {
   margin-top: auto;
@@ -163,42 +241,50 @@ svg {
   display: flex;
   align-items: center;
   gap: 11px;
-  border-top: 1px solid #d9d7e3;
   margin-top: 13px;
-  padding: 20px 7px 0;
+  padding: 12px;
   font-size: 14px;
+  background: var(--surface-solid);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-card);
 }
 .avatar {
   display: inline-grid;
   place-items: center;
-  width: 39px;
-  height: 39px;
+  width: 40px;
+  height: 40px;
   flex: none;
   border-radius: 50%;
-  background: #e4daf0;
-  color: #60427b;
+  background: var(--rose-100);
+  color: var(--rose-700);
   font-size: 13px;
-  font-weight: 730;
+  font-weight: 700;
 }
 .avatar.a1 {
-  background: #f6dfd6;
-  color: #844a39;
+  background: #fde3d6;
+  color: #8a3f25;
 }
 .avatar.a2 {
-  background: #d6e8e6;
-  color: #395e59;
+  background: #dcefe9;
+  color: #2f5f55;
 }
 .avatar.a3 {
-  background: #dfe5f5;
-  color: #48587d;
+  background: var(--sky-100);
+  color: #34508a;
 }
+
+/* ---------- Top bar ---------- */
 .workspace {
-  margin-left: 230px;
+  margin-left: 236px;
 }
 #topbar {
-  height: 68px;
-  background: white;
-  border-bottom: 1px solid var(--line);
+  height: 70px;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: rgba(253, 243, 247, 0.72);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -223,29 +309,46 @@ svg {
 .topname {
   font-weight: 600;
   font-size: 14px;
+  color: var(--muted);
 }
 .topname svg {
-  color: #77728b;
+  color: var(--rose-500);
 }
 .topright {
-  gap: 14px;
+  gap: 10px;
 }
 .tool,
 .secondary {
-  border: 1px solid #dadae5;
-  background: white;
-  border-radius: 9px;
-  padding: 9px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  background: var(--surface-solid);
+  border-radius: var(--r-pill);
+  padding: 9px 16px;
   font-weight: 600;
   font-size: 14px;
+  box-shadow: var(--shadow-card);
+}
+.secondary {
+  background: #f6eef2;
+  border-color: transparent;
+  box-shadow: none;
+}
+.secondary:hover {
+  background: var(--rose-100);
 }
 .tool {
-  padding: 7px 10px;
+  padding: 8px 13px;
+  white-space: nowrap;
+}
+.tool:hover {
+  color: var(--rose-600);
 }
 .status {
   font-size: 12px;
   color: var(--green);
   font-weight: 650;
+  background: var(--greenbg);
+  padding: 6px 11px;
+  border-radius: var(--r-pill);
 }
 .status i,
 .tag i {
@@ -255,15 +358,21 @@ svg {
   border-radius: 100%;
 }
 .status.pending {
-  color: #96551d;
+  color: var(--amber);
+  background: #fff1df;
 }
 .mobilebrand {
   display: none;
 }
+
+/* ---------- Page ---------- */
 main {
   max-width: 1500px;
   margin: auto;
-  padding: 32px clamp(22px, 4vw, 70px) 48px;
+  padding: 26px clamp(22px, 4vw, 70px) 48px;
+}
+main:focus {
+  outline: none;
 }
 .heading {
   margin-bottom: 24px;
@@ -284,6 +393,7 @@ main {
 .date svg {
   width: 15px;
   height: 15px;
+  color: var(--rose-500);
 }
 h1,
 h2,
@@ -292,15 +402,16 @@ p {
   margin: 0;
 }
 h1 {
-  font-size: clamp(31px, 3.2vw, 48px);
+  font-size: clamp(30px, 3vw, 44px);
   line-height: 1.12;
-  letter-spacing: -1.9px;
-  font-weight: 630;
+  letter-spacing: -1.2px;
+  font-weight: 650;
 }
 h2 {
   font-size: 22px;
-  line-height: 1.18;
-  letter-spacing: -0.8px;
+  line-height: 1.2;
+  letter-spacing: -0.5px;
+  font-weight: 650;
 }
 h3 {
   font-size: 16px;
@@ -314,4 +425,8 @@ h3 {
 .demo-label {
   font-size: 12px;
   color: var(--muted);
+  text-align: center;
+  margin-top: 8px;
 }
+
+/* ---------- Hero: sunburst card ---------- */

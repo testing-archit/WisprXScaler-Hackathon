@@ -59,6 +59,13 @@ test('isolated registers, idempotent sync, acknowledgement and durable restart',
     assert.equal((await request('visits', 'POST', { ...visit, month: 5 })).status, 409);
     assert.equal((await request('review?id=' + visit.id, 'POST', undefined, other)).status, 404);
     assert.equal((await request('review?id=' + visit.id, 'POST')).status, 200);
+    const endpoint = 'follow-up?id=' + visit.id;
+    const task = { action: 'Check in after the visit', due: '2026-11-30' };
+    assert.equal((await request(endpoint, 'POST', { ...task, due: '2026-11-31' })).status, 422);
+    assert.equal((await request(endpoint, 'POST', task, other)).status, 404);
+    for (let attempt = 0; attempt < 2; attempt++)
+      assert.equal((await request(endpoint, 'POST', task)).status, 200);
+    assert.equal((await request(endpoint, 'POST', { ...task, action: 'Another task' })).status, 409);
     const now = new Date().toISOString(),
       row = {
         id: crypto.randomUUID(),
@@ -110,6 +117,12 @@ test('isolated registers, idempotent sync, acknowledgement and durable restart',
     const entries = await (await request('visits')).json();
     assert.equal(entries.length, 31);
     assert.equal(entries.find((v) => v.id === visit.id).referral, 'reached');
+    const entry = entries.find((v) => v.id === visit.id);
+    assert.equal(entry.evaluation.highestSeverity, 'prompt_review');
+    assert.equal(entry.followUp.action, task.action);
+    assert.equal(entry.followUp.completedAt, null);
+    assert.equal((await request('follow-up/complete?id=' + visit.id, 'POST')).status, 200);
+    assert.ok((await (await request('visits')).json()).find((v) => v.id === visit.id).followUp.completedAt);
     assert.equal(entries.find((v) => v.id === visit.id).reviewed, true);
     assert.equal((await (await request('visits', 'GET', undefined, other)).json()).length, 30);
   } finally {

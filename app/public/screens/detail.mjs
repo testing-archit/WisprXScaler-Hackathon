@@ -14,6 +14,8 @@ import {
   summary,
   translations,
 } from '../state.mjs';
+import { screeningCard, handover, ct } from './care.mjs';
+import { assignedTasks, unresolvedUrgent } from '../screening.mjs';
 import { uiField, flagsHtml } from './visit.mjs';
 import { sheet } from './frame.mjs';
 import { recordedBy, due, workerVisits } from './home.mjs';
@@ -42,7 +44,7 @@ function detail(id) {
       escape(p.village) +
       ' · ' +
       when(v.at) +
-      (v.engine ? ' · ' + escape(v.engine) : '') +
+      (v.engine ? ' · ' + (v.engine === 'Practice transcript' ? ct('fixtureSource') : escape(v.engine)) : '') +
       '</p>' +
       (v.transcript
         ? '<h3>' +
@@ -60,6 +62,8 @@ function detail(id) {
           '<input type="tel" id="workerPhone"></label><a id="callWorker"></a>'
         : '') +
       scheduleHtml(v) +
+      screeningCard(v, true) +
+      handover(v, reasons(v).length) +
       flagsHtml(reasons(v)) +
       '<div class="snapshot fieldgrid">' +
       data
@@ -104,7 +108,10 @@ function readPlan() {
   const list = due(state.dateFilter),
     prefix = translated(state.dictation, 'visitPlan') + '. ';
   speak(
-    prefix +
+    [ ...unresolvedUrgent(workerVisits()).map((v) => label(person(v.person)) + '. ' + ct('contactNow')),
+      ...assignedTasks(workerVisits(), state.dateFilter).map((v) =>
+        label(person(v.person)) + '. ' + v.followUp.action + '. ' + v.followUp.due),
+    ].join('. ') + ' ' + prefix +
       (list.length
         ? list.map((v) => summary(v, state.dictation)).join(' ')
         : translated(state.dictation, 'noVisits')),

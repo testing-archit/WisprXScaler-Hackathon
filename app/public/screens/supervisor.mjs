@@ -4,6 +4,7 @@ import { recordedBy } from './home.mjs';
 import { workers, households, offsetDate, dateKey } from '../register.mjs';
 import { ui, escape, state, action, person, translations, why } from '../state.mjs';
 import { heading, pendingPanel, panel, option, rows, workerVisits, due } from './home.mjs';
+import { taskPanels } from './care.mjs';
 import { reasons } from '../register.mjs';
 
 function register() {
@@ -50,7 +51,7 @@ function filteredRows() {
 function follow() {
   return (
     heading(ui('followUps'), ui('householdsWithARecordedReturnDateEntriesNeedingReview')) +
-    panel(
+    taskPanels() + panel(
       ui('visitPlan'),
       '<select id="dateFilter" aria-label="' +
         escape(ui('followUpDate')) +

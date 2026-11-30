@@ -17,15 +17,20 @@ import { normalize, findPeople, extract } from '../extract.mjs';
 import { commandFor } from './commands.mjs';
 import { closeSheet, navigateTo, endMedia } from '../screens/frame.mjs';
 import { readPlan, detail } from '../screens/detail.mjs';
+import { evaluateVisit } from '../screening.mjs';
 import { validate } from '../register.mjs';
 import { confirmLocal } from '../storage.mjs';
 import { sync, api } from '../sync.mjs';
+
+let spokenSnapshot = null;
 
 function readDraft(listenAfter = false, selected = null) {
   gather();
   const token = state.session,
     draft = state.draft,
     code = state.dictation;
+  spokenSnapshot = null;
+  const snapshot = JSON.stringify(draft);
   const fields = fieldSentences(
     draft,
     code,
@@ -71,8 +76,10 @@ function readDraft(listenAfter = false, selected = null) {
       speak(entry.text, code, () => next(index + 1));
     } else
       speak(prompt, code, () => {
-        if (listenAfter && token === state.session && state.stage === 'review')
+        if (listenAfter && token === state.session && state.stage === 'review') {
+          spokenSnapshot = snapshot;
           startListening(true);
+        }
       });
   }
   next(0);
@@ -134,9 +141,16 @@ async function processWords(words, correction = false, autoRead = true) {
     return;
   }
   if (correction && command === 'yes') {
-    saveVisit();
+    if (spokenSnapshot !== JSON.stringify(state.draft) || !state.voiceMode) {
+      review();
+      readDraft(state.voiceMode);
+      return;
+    }
+    spokenSnapshot = null;
+    await saveVisit();
     return;
   }
+  spokenSnapshot = null;
   if (correction && command === 'repeat') {
     review(true);
     return;
@@ -268,6 +282,7 @@ async function saveVisit() {
         transcript: heard,
         language: state.dictation,
         confirmed: true,
+        evaluation: evaluateVisit(values),
       },
       state.originAudio ? idkey('audio', state.originAudio) : null,
     );
@@ -284,7 +299,10 @@ async function saveVisit() {
       state.touring = false;
       navigateTo('supervisor');
       toast(ui('demoFinish'));
-    } else toast(msg);
+    } else {
+      if (state.visits.some((v) => v.id === id)) detail(id);
+      toast(msg);
+    }
     speak(msg, state.language);
   } catch {
     state.message = ui('deviceStorageCouldNotSaveThisVisitKeepIt');

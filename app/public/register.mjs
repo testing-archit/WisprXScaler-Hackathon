@@ -1,6 +1,7 @@
 import { findFlags } from './rules.config.mjs';
 import { validateExtra } from './visit-types.mjs';
 import { demoWorkers, practiceHouseholds } from './demo-data.mjs';
+import { careSigns } from './i18n/care.mjs';
 export const workers = demoWorkers.map((w) => w.name);
 const entries = [
   ['Rekha Devi', 'रेखा देवी', 'Rampur', 0],
@@ -19,6 +20,11 @@ const entries = [
   ['Maya Devi', 'माया देवी', 'Madhopur', 2],
   ['Seema Kumari', 'सीमा कुमारी', 'Madhopur', 2],
 ];
+// Two active namesakes for the practice transcript, which needs a village choice.
+const namesakes = [
+  ['Sunita Devi', 'सुनीता देवी', 'Rampur East', 0],
+  ['Sunita Devi', 'सुनीता देवी', 'Rampur West', 0],
+];
 const previousHomes = entries.map(([name, hi, village, worker], index) => ({
   id: 'home-' + (index + 1),
   name,
@@ -31,6 +37,13 @@ export const households = [
   ...previousHomes
     .filter((old) => !practiceHouseholds.some((p) => p.id === old.id))
     .map((p) => ({ ...p, legacy: true })),
+  ...namesakes.map(([name, hi, village, worker], index) => ({
+    id: 'home-' + (entries.length + index + 1),
+    name,
+    hi,
+    village,
+    worker: workers[worker],
+  })),
 ];
 const seedCount = households.length;
 export function loadHouseholds(additions) {
@@ -49,6 +62,7 @@ export const fields = [
   'next',
 ];
 export const signs = Object.freeze({
+  ...Object.fromEntries(careSigns.map((s) => [s, s])),
   swelling: 'swelling',
   bleeding: 'bleeding',
   headache: 'severeHeadache',
