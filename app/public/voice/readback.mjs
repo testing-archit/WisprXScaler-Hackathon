@@ -1,3 +1,4 @@
+import { naturalSentence } from './natural.mjs';
 import { translated, languagePack, formatText, variants } from '../i18n/catalog.mjs';
 import { normalize, spokenNumber, extract, findPeople } from '../extract.mjs';
 export function fieldSentences(visit, code, names, selected) {
@@ -6,18 +7,20 @@ export function fieldSentences(visit, code, names, selected) {
   function add(key, text) {
     if (!selected || selected.includes(key)) sentences.push({ key, text });
   }
-  if (visit.person) add('person', names.person);
+  // Conversational sentences where the language has them; templates otherwise.
+  const natural = (key) => naturalSentence(key, visit, code, names);
+  if (visit.person) add('person', natural('person') ?? names.person);
   for (const key of ['age', 'month', 'bp', 'hb', 'weight', 'next']) {
     if (
       key === 'bp'
         ? visit.systolic != null && visit.diastolic != null
         : visit[key] != null && visit[key] !== ''
     )
-      add(key, formatText(pack.readback[key], visit));
+      add(key, natural(key) ?? formatText(pack.readback[key], visit));
   }
-  if (visit.symptoms?.length) add('symptoms', names.symptoms);
+  if (visit.symptoms?.length) add('symptoms', natural('symptoms') ?? names.symptoms);
   if (typeof visit.iron === 'boolean')
-    add('iron', translated(code, visit.iron ? 'takingIron' : 'noIron'));
+    add('iron', natural('iron') ?? translated(code, visit.iron ? 'takingIron' : 'noIron'));
   return sentences;
 }
 export function correctionField(text, code) {
