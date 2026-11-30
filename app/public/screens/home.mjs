@@ -164,6 +164,7 @@ function home() {
     '<div class="quick-actions">' +
     action('registerWoman', ui('registerWoman'), 'heart', 'quick') +
     action('earnings', ui('incentives'), 'book', 'quick') +
+    action('ask', depthText(state.language, 'askTitle'), 'help', 'quick') +
     '</div>' +
     pendingPanel() +
     '<div class="columns">' +

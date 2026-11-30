@@ -706,3 +706,42 @@ button.kpi:hover {
   color: var(--green);
   font-weight: 600;
 }
+
+/* ---------- Ask Saathi ---------- */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 6px 0 4px;
+}
+.chip {
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: var(--r-pill);
+  background: var(--surface-sunk);
+  border: 1px solid var(--line-strong);
+  font-size: 0.92rem;
+  text-align: start;
+}
+.ask-answer {
+  margin: 16px 0;
+  padding: 16px;
+  border-radius: var(--r-md);
+  background: var(--sky-100);
+  border-inline-start: 4px solid var(--sky-500);
+}
+.ask-answer.unknown {
+  background: var(--surface-sunk);
+  border-color: var(--line-strong);
+}
+.ask-answer p {
+  margin: 8px 0;
+  font-size: 1.1rem;
+  line-height: 1.55;
+}
+.ask-answer small {
+  color: var(--muted);
+}
+.quick-actions {
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+}

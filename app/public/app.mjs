@@ -47,6 +47,8 @@ import { openMother, readProfile, visitsOf } from './screens/mother.mjs';
 import { startInterview, interviewTap } from './screens/interview.mjs';
 import { openCounsel, playAll, playOne } from './screens/counsel.mjs';
 import { voiceNoteToWav } from './voice/voice-note.mjs';
+import { openAsk, askByVoice } from './screens/ask.mjs';
+import { answers, answerText } from './ask.mjs';
 import { depthText } from './i18n/depth.mjs';
 import { reasons } from './register.mjs';
 
@@ -273,6 +275,20 @@ document.addEventListener('click', async (e) => {
       case 'readProfile':
         readProfile();
         break;
+      case 'ask':
+        openAsk();
+        break;
+      case 'askListen':
+        await askByVoice();
+        break;
+      case 'askExample':
+        openAsk(button.dataset.q);
+        break;
+      case 'askEntry': {
+        const entry = answers.find((a) => a.id === button.dataset.id);
+        if (entry) speak(answerText(entry, state.dictation), state.dictation);
+        break;
+      }
       case 'voiceNote':
         $('voiceNoteFile')?.click();
         break;

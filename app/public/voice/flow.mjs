@@ -37,6 +37,8 @@ import { briefingIntent } from '../briefing.mjs';
 import { profileTarget, counselIntent } from '../profile-voice.mjs';
 import { openCounsel } from '../screens/counsel.mjs';
 import { startIntent } from '../interview.mjs';
+import { askIntent } from '../ask.mjs';
+import { openAsk } from '../screens/ask.mjs';
 import { startInterview } from '../screens/interview.mjs';
 import { openMother, readProfile } from '../screens/mother.mjs';
 import { render } from '../screens/frame.mjs';
@@ -144,6 +146,11 @@ async function processWords(words, correction = false, autoRead = true) {
       referral(visit, referralStatus, true);
       return;
     }
+  }
+  const question = !correction && askIntent(words);
+  if (question) {
+    openAsk(question);
+    return;
   }
   if (!correction && startIntent(words)) {
     endMedia();
