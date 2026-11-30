@@ -1,0 +1,32 @@
+<template>
+<style>
+
+@font-face { font-family: 'DM Sans'; src: url('assets/fonts/dm-sans.woff2') format('woff2'); font-weight: 100 1000; }
+@font-face { font-family: 'Noto Sans Devanagari'; src: url('assets/fonts/noto-devanagari-500.woff2') format('woff2'); font-weight: 100 900; }
+#root { position: absolute; inset: 0; background: var(--ground); font-family: 'DM Sans', 'Noto Sans Devanagari', sans-serif; color: var(--ink); overflow: hidden; --ground: #f8f8fc; --ink: #2a2840; --muted: #5e5b6e; --accent: #c8305f; --line: #e3dfee; --graphite: #24222e; }
+#im-num { position: absolute; left: 180px; top: 150px; }
+#im-num b { font-size: 190px; font-weight: 600; letter-spacing: -0.04em; line-height: 1; display: block; }
+#im-num span { font-size: 46px; font-weight: 500; display: block; margin-top: 10px; }
+#im-num small { font-size: 28px; color: var(--muted); display: block; margin-top: 10px; }
+#im-pilot { position: absolute; left: 1220px; top: 170px; width: 560px; }
+#im-pilot p.k { font-size: 34px; font-weight: 600; color: var(--accent); margin: 0 0 18px; }
+.goal { font-size: 46px; line-height: 1.2; font-weight: 500; padding: 22px 0; border-top: 2px solid var(--line); margin: 0; }
+#im-wispr { position: absolute; left: 180px; top: 780px; width: 1560px; font-size: 54px; font-weight: 600; border-top: 2px solid var(--line); padding-top: 34px; }
+</style>
+<div id="root" data-composition-id="impact" data-width="1920" data-height="1080">
+  <div id="im-num" class="clip" data-start="0" data-duration="16.071" data-track-index="1"><div id="im-num-in"><b id="im-count">10.40 lakh+</b><span>ASHA workers across India</span><small>Government of India, PIB · as of 31 Dec 2025</small></div></div>
+  <div id="im-pilot" class="clip" data-start="3.1" data-duration="12.971" data-track-index="2"><p class="k" id="im-k">Pilot targets, not yet measured</p><p class="goal" id="im-g1">Every visit recorded in under 2 minutes</p><p class="goal" id="im-g2">Every high-risk case with the ANM within a day</p></div>
+  <div id="im-wispr" class="clip" data-start="10.9" data-duration="5.171" data-track-index="3"><p id="im-w-in" style="margin:0">Built by voice, too — specs dictated with Wispr Flow</p></div>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+tl.fromTo('#im-num-in', { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out' }, 0.3);
+const n = { v: 0 };
+tl.to(n, { v: 10.4, duration: 2.0, ease: 'power2.out', onUpdate: () => { document.getElementById('im-count').textContent = n.v.toFixed(2) + ' lakh+'; } }, 0.3);
+tl.fromTo('#im-k', { opacity: 0 }, { opacity: 1, duration: 0.4 }, 3.2);
+tl.fromTo('#im-g1', { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.47, ease: 'power3.out' }, 4.2);
+tl.fromTo('#im-g2', { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.47, ease: 'power3.out' }, 7.6);
+tl.fromTo('#im-w-in', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.47, ease: 'power3.out' }, 10.95);
+window.__timelines["impact"] = tl;
+</script>
+</template>

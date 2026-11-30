@@ -1,0 +1,24 @@
+<template>
+<style>
+
+@font-face { font-family: 'DM Sans'; src: url('assets/fonts/dm-sans.woff2') format('woff2'); font-weight: 100 1000; }
+@font-face { font-family: 'Noto Sans Devanagari'; src: url('assets/fonts/noto-devanagari-500.woff2') format('woff2'); font-weight: 100 900; }
+#root { position: absolute; inset: 0; background: var(--ground); font-family: 'DM Sans', 'Noto Sans Devanagari', sans-serif; color: var(--ink); overflow: hidden; --ground: #f8f8fc; --ink: #2a2840; --muted: #5e5b6e; --accent: #c8305f; --line: #e3dfee; --graphite: #24222e; }
+#en-mark { position: absolute; left: 50%; top: 210px; width: 220px; height: 220px; margin-left: -110px; border-radius: 52px; overflow: hidden; box-shadow: 0 24px 48px rgba(42,40,64,.22); }
+#en-mark img { width: 100%; height: 100%; display: block; }
+#en-text { position: absolute; left: 0; right: 0; top: 480px; text-align: center; }
+#en-text h1 { font-size: 120px; font-weight: 600; letter-spacing: -0.03em; margin: 0; }
+#en-text p { font-size: 46px; margin: 20px 0 0; font-weight: 500; }
+#en-text small { display: block; font-size: 30px; color: var(--muted); margin-top: 44px; }
+</style>
+<div id="root" data-composition-id="end" data-width="1920" data-height="1080">
+  <div id="en-mark" class="clip" data-start="0" data-duration="6.491" data-track-index="1"><img id="en-icon" src="assets/img/icon-512.png" alt=""></div>
+  <div id="en-text" data-hold class="clip" data-start="0" data-duration="6.491" data-track-index="2"><div id="en-in"><h1>ASHA Saathi</h1><p>Woh bolti hain, register khud bharta hai.</p><small>github.com/testing-archit/WisprXScaler-Hackathon · fictional people and visits</small></div></div>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+tl.fromTo('#en-icon', { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.6, ease: 'power3.out' }, 0.1);
+tl.fromTo('#en-in', { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.5, ease: 'power3.out' }, 0.5);
+window.__timelines["end"] = tl;
+</script>
+</template>

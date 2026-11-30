@@ -1,0 +1,221 @@
+[
+ {
+  "t": 2.79,
+  "what": "home"
+ },
+ {
+  "t": 2.79,
+  "what": "click",
+  "act": "record",
+  "label": "plan"
+ },
+ {
+  "t": 2.96,
+  "what": "clip",
+  "name": "01-plan.wav"
+ },
+ {
+  "t": 7.1,
+  "what": "app",
+  "file": "app-001.audio",
+  "offset": 0.017808
+ },
+ {
+  "t": 24.65,
+  "what": "quiet",
+  "label": "plan read"
+ },
+ {
+  "t": 24.72,
+  "what": "click",
+  "act": "record",
+  "label": "visit"
+ },
+ {
+  "t": 24.77,
+  "what": "clip",
+  "name": "02-visit.wav"
+ },
+ {
+  "t": 32.51,
+  "what": "app",
+  "file": "app-002.audio",
+  "offset": 0.005821
+ },
+ {
+  "t": 32.55,
+  "what": "urgent screen"
+ },
+ {
+  "t": 36.56,
+  "what": "quiet",
+  "label": "urgent read"
+ },
+ {
+  "t": 36.62,
+  "what": "click",
+  "act": "resumeUrgent",
+  "label": "back to visit"
+ },
+ {
+  "t": 38.2,
+  "what": "click",
+  "act": "read",
+  "label": "read back"
+ },
+ {
+  "t": 38.29,
+  "what": "app",
+  "file": "app-003.audio",
+  "offset": 0.008065
+ },
+ {
+  "t": 40.79,
+  "what": "app",
+  "file": "app-004.audio",
+  "offset": 0.00756
+ },
+ {
+  "t": 42.57,
+  "what": "app",
+  "file": "app-005.audio",
+  "offset": 0.011503
+ },
+ {
+  "t": 44.44,
+  "what": "app",
+  "file": "app-006.audio",
+  "offset": 0.012109
+ },
+ {
+  "t": 47.22,
+  "what": "app",
+  "file": "app-007.audio",
+  "offset": 0.012537
+ },
+ {
+  "t": 49.54,
+  "what": "app",
+  "file": "app-008.audio",
+  "offset": 0.012532
+ },
+ {
+  "t": 55.69,
+  "what": "quiet",
+  "label": "read back done"
+ },
+ {
+  "t": 55.69,
+  "what": "click",
+  "act": "correct",
+  "label": "speak correction"
+ },
+ {
+  "t": 55.74,
+  "what": "clip",
+  "name": "03-correction.wav"
+ },
+ {
+  "t": 61.17,
+  "what": "app",
+  "file": "app-009.audio",
+  "offset": 0.006734
+ },
+ {
+  "t": 65.02,
+  "what": "app",
+  "file": "app-010.audio",
+  "offset": 0.013905
+ },
+ {
+  "t": 69.87,
+  "what": "clip",
+  "name": "04-haan.wav"
+ },
+ {
+  "t": 72.36,
+  "what": "quiet",
+  "label": "after correction"
+ },
+ {
+  "t": 72.86,
+  "what": "app",
+  "file": "app-011.audio",
+  "offset": 0.005629
+ },
+ {
+  "t": 80.89,
+  "what": "quiet",
+  "label": "after yes"
+ },
+ {
+  "t": 80.95,
+  "what": "scene",
+  "name": "ncd"
+ },
+ {
+  "t": 80.95,
+  "what": "click",
+  "act": "mother",
+  "label": "open Rekha"
+ },
+ {
+  "t": 85.06,
+  "what": "click",
+  "act": "cbacListen",
+  "label": "add husband"
+ },
+ {
+  "t": 85.11,
+  "what": "clip",
+  "name": "05-member.wav"
+ },
+ {
+  "t": 91.22,
+  "what": "app",
+  "file": "app-012.audio",
+  "offset": 0.007196
+ },
+ {
+  "t": 96.22,
+  "what": "clip",
+  "name": "06-haan.wav"
+ },
+ {
+  "t": 101.98,
+  "what": "quiet",
+  "label": "member added"
+ },
+ {
+  "t": 102.03,
+  "what": "click",
+  "act": "cbacListen",
+  "label": "husband CBAC"
+ },
+ {
+  "t": 102.08,
+  "what": "clip",
+  "name": "07-cbac.wav"
+ },
+ {
+  "t": 111.1,
+  "what": "app",
+  "file": "app-013.audio",
+  "offset": 0.027916
+ },
+ {
+  "t": 130.6,
+  "what": "clip",
+  "name": "08-haan.wav"
+ },
+ {
+  "t": 136.04,
+  "what": "quiet",
+  "label": "cbac saved"
+ },
+ {
+  "t": 137.15,
+  "what": "mixStarted",
+  "offset": 2.94
+ }
+]

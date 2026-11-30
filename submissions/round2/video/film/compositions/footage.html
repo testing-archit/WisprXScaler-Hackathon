@@ -1,0 +1,94 @@
+<template>
+<style>
+
+@font-face { font-family: 'DM Sans'; src: url('assets/fonts/dm-sans.woff2') format('woff2'); font-weight: 100 1000; }
+@font-face { font-family: 'Noto Sans Devanagari'; src: url('assets/fonts/noto-devanagari-500.woff2') format('woff2'); font-weight: 100 900; }
+#root { position: absolute; inset: 0; background: var(--ground); font-family: 'DM Sans', 'Noto Sans Devanagari', sans-serif; color: var(--ink); --ground: #f8f8fc; --ink: #2a2840; --muted: #5e5b6e; --accent: #c8305f; --line: #e3dfee; --graphite: #24222e; }
+#ph-shell { position: absolute; left: 300px; top: 92px; width: 407px; height: 870px; border-radius: 58px; background: var(--graphite); padding: 14px; box-shadow: 0 24px 48px rgba(42,40,64,.28); opacity: 0; }
+#ph-shell::after { content: ''; position: absolute; top: 24px; left: 50%; width: 92px; height: 10px; margin-left: -46px; border-radius: 6px; background: #3a3846; }
+.ph-clip { position: absolute; inset: 14px; border-radius: 44px; overflow: hidden; background: #fff; }
+#ph-cam, #dk-cam { position: absolute; inset: 0; }
+.ph-screen-media { position: absolute; left: 0; top: 0; width: 379px; height: 842px; object-fit: cover; }
+#dk-shell { position: absolute; left: 240px; top: 36px; width: 1440px; height: 860px; border-radius: 18px; background: #fff; box-shadow: 0 24px 48px rgba(42,40,64,.22); overflow: hidden; opacity: 0; }
+.dk-bar { height: 40px; background: #eceaf3; display: flex; align-items: center; gap: 8px; padding: 0 16px; }
+.dk-bar i { width: 12px; height: 12px; border-radius: 50%; background: #d4d0de; display: block; }
+.dk-clip { position: absolute; left: 0; top: 40px; width: 1440px; height: 820px; overflow: hidden; }
+.dk-screen-media { position: absolute; left: 0; top: 0; width: 1440px; height: 900px; object-fit: cover; object-position: top; }
+.label.phone { position: absolute; left: 860px; top: 150px; width: 900px; }
+.label.desk { position: absolute; left: 1700px; top: 60px; width: 0; }
+.label.desk .lab-in { display: none; }
+.when { font-size: 34px; font-weight: 600; color: var(--accent); margin: 0 0 14px; }
+.label h2 { font-size: 72px; line-height: 1.08; font-weight: 600; letter-spacing: -0.015em; margin: 0; max-width: 880px; }
+.note { position: absolute; left: 860px; top: 420px; width: 860px; }
+.note-in { font-size: 36px; line-height: 1.3; font-weight: 500; color: var(--ink); border-left: 6px solid var(--accent); padding: 6px 0 6px 22px; margin: 0; }
+</style>
+<div id="root" data-composition-id="footage" data-width="1920" data-height="1080">
+  <div id="ph-shell"><div class="ph-clip"><div id="ph-cam"><video id="f-cut-1" class="clip media ph-screen-media" data-start="0" data-duration="9.892" data-media-start="2.54" data-track-index="1" src="assets/footage/phone.mp4" muted playsinline></video>
+<video id="f-cut-2" class="clip media ph-screen-media" data-start="9.892" data-duration="11.54" data-media-start="24.42" data-track-index="1" src="assets/footage/phone.mp4" muted playsinline></video>
+<img id="f-hold-3" class="clip media ph-screen-media" data-start="21.432" data-duration="12.831" data-track-index="1" src="assets/img/holds/phone-37.90.png" alt="">
+<video id="f-cut-4" class="clip media ph-screen-media" data-start="34.263" data-duration="9.078" data-media-start="38.3" data-track-index="1" src="assets/footage/phone.mp4" muted playsinline></video>
+<video id="f-cut-5" class="clip media ph-screen-media" data-start="43.341" data-duration="9.673" data-media-start="55.44" data-track-index="1" src="assets/footage/phone.mp4" muted playsinline></video>
+<video id="f-cut-6" class="clip media ph-screen-media" data-start="53.014" data-duration="6.684" data-media-start="69.57" data-track-index="1" src="assets/footage/phone.mp4" muted playsinline></video>
+<img id="f-hold-8" class="clip media ph-screen-media" data-start="68.598" data-duration="7.171" data-track-index="1" src="assets/img/holds/phone-84.66.png" alt="">
+<video id="f-cut-9" class="clip media ph-screen-media" data-start="75.769" data-duration="4.591" data-media-start="84.81" data-track-index="1" src="assets/footage/phone.mp4" muted playsinline></video>
+<video id="f-cut-10" class="clip media ph-screen-media" data-start="80.36" data-duration="7.907" data-media-start="90.913" data-track-index="1" src="assets/footage/phone.mp4" muted playsinline></video>
+<video id="f-cut-11" class="clip media ph-screen-media" data-start="88.267" data-duration="7.191" data-media-start="101.78" data-track-index="1" src="assets/footage/phone.mp4" muted playsinline></video>
+<video id="f-cut-12" class="clip media ph-screen-media" data-start="95.458" data-duration="10.468" data-media-start="125.772" data-track-index="1" src="assets/footage/phone.mp4" muted playsinline></video></div></div></div>
+  <div id="dk-shell"><div class="dk-bar"><i></i><i></i><i></i></div><div class="dk-clip"><div id="dk-cam"><video id="f-cut-7" class="clip media dk-screen-media" data-start="59.698" data-duration="8.9" data-media-start="1.5" data-track-index="1" src="assets/footage/desk.mp4" muted playsinline></video>
+<video id="f-cut-13" class="clip media dk-screen-media" data-start="105.926" data-duration="2.05" data-media-start="11.36" data-track-index="1" src="assets/footage/desk.mp4" muted playsinline></video>
+<video id="f-cut-14" class="clip media dk-screen-media" data-start="107.976" data-duration="9.5" data-media-start="15.582" data-track-index="1" src="assets/footage/desk.mp4" muted playsinline></video>
+<video id="f-cut-15" class="clip media dk-screen-media" data-start="117.476" data-duration="9.091" data-media-start="38.79" data-track-index="1" src="assets/footage/desk.mp4" muted playsinline></video></div></div></div>
+  <div id="f-lab-1" class="clip label phone" data-start="0" data-duration="9.892" data-track-index="2"><div class="lab-in"><p class="when">8:00 am</p><h2>Her plan for the day, by voice</h2></div></div>
+  <div id="f-lab-2" class="clip label phone" data-start="9.892" data-duration="11.54" data-track-index="2"><div class="lab-in"><p class="when">11:30 am · Rekha’s house</p><h2>She speaks the visit</h2></div></div>
+  <div id="f-note-2" class="clip note" data-start="17.976" data-duration="3.456" data-track-index="3"><p class="note-in">Raised BP with swelling: the 108 screen opens at once</p></div>
+  <div id="f-lab-3" class="clip label phone" data-start="21.432" data-duration="12.831" data-track-index="2"><div class="lab-in"><p class="when">Checked before it is saved</p><h2>Every field is read back</h2></div></div>
+  <div id="f-lab-4" class="clip label phone" data-start="34.263" data-duration="9.078" data-track-index="2"><div class="lab-in"><p class="when">Checked before it is saved</p><h2>Every field is read back</h2></div></div>
+  <div id="f-lab-5" class="clip label phone" data-start="43.341" data-duration="9.673" data-track-index="2"><div class="lab-in"><p class="when">One word fixes one field</p><h2>BP 130 → 140, nothing else changes</h2></div></div>
+  <div id="f-lab-6" class="clip label phone" data-start="53.014" data-duration="6.684" data-track-index="2"><div class="lab-in"><p class="when">Saved only after “haan”</p><h2>Rules, not AI, flag the risk</h2></div></div>
+  <div id="f-lab-7" class="clip label desk" data-start="59.698" data-duration="8.9" data-track-index="2"><div class="lab-in"><p class="when">Same day</p><h2>Her ANM sees Rekha flagged</h2></div></div>
+  <div id="f-lab-8" class="clip label phone" data-start="68.598" data-duration="7.171" data-track-index="2"><div class="lab-in"><p class="when">5:30 pm · Same house</p><h2>NCD screening for every adult over 30</h2></div></div>
+  <div id="f-lab-9" class="clip label phone" data-start="75.769" data-duration="4.591" data-track-index="2"><div class="lab-in"><p class="when">5:30 pm · Same house</p><h2>Her husband, added by voice</h2></div></div>
+  <div id="f-lab-10" class="clip label phone" data-start="80.36" data-duration="7.907" data-track-index="2"><div class="lab-in"><p class="when">5:30 pm · Same house</p><h2>Her husband, added by voice</h2></div></div>
+  <div id="f-lab-11" class="clip label phone" data-start="88.267" data-duration="7.191" data-track-index="2"><div class="lab-in"><p class="when">His CBAC checklist</p><h2>Spoken in one sentence, scored by rules</h2></div></div>
+  <div id="f-lab-12" class="clip label phone" data-start="95.458" data-duration="10.468" data-track-index="2"><div class="lab-in"><p class="when">His CBAC checklist</p><h2>Score 8: screen him first</h2></div></div>
+  <div id="f-lab-13" class="clip label desk" data-start="105.926" data-duration="2.05" data-track-index="2"><div class="lab-in"><p class="when">Next morning · ANM</p><h2>“Aaj ki report sunao”</h2></div></div>
+  <div id="f-lab-14" class="clip label desk" data-start="107.976" data-duration="9.5" data-track-index="2"><div class="lab-in"><p class="when">Next morning · ANM</p><h2>Her day, read aloud</h2></div></div>
+  <div id="f-lab-15" class="clip label desk" data-start="117.476" data-duration="9.091" data-track-index="2"><div class="lab-in"><p class="when">Ready for the registers</p><h2>RCH and NCD exports · 30 languages</h2></div></div>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+tl.set('#ph-shell', { opacity: 1 }, 0); tl.set('#dk-shell', { opacity: 0 }, 0);
+tl.fromTo('#f-lab-1 .lab-in', { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.47, ease: 'power3.out' }, 0.1);
+tl.set('#ph-shell', { opacity: 1 }, 9.892); tl.set('#dk-shell', { opacity: 0 }, 9.892);
+tl.fromTo('#f-lab-2 .lab-in', { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.47, ease: 'power3.out' }, 9.992);
+tl.fromTo('#f-note-2 .note-in', { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.4, ease: 'power3.out' }, 18.026);
+tl.set('#ph-shell', { opacity: 1 }, 21.432); tl.set('#dk-shell', { opacity: 0 }, 21.432);
+tl.fromTo('#ph-cam', { scale: 1 }, { scale: 1.32, transformOrigin: '50% 44%', duration: 10.265, ease: 'power2.inOut' }, 21.432); tl.set('#ph-cam', { scale: 1 }, 34.263);
+tl.fromTo('#f-lab-3 .lab-in', { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.47, ease: 'power3.out' }, 21.532);
+tl.set('#ph-shell', { opacity: 1 }, 34.263); tl.set('#dk-shell', { opacity: 0 }, 34.263);
+tl.set('#ph-shell', { opacity: 1 }, 43.341); tl.set('#dk-shell', { opacity: 0 }, 43.341);
+tl.fromTo('#f-lab-5 .lab-in', { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.47, ease: 'power3.out' }, 43.441);
+tl.set('#ph-shell', { opacity: 1 }, 53.014); tl.set('#dk-shell', { opacity: 0 }, 53.014);
+tl.fromTo('#f-lab-6 .lab-in', { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.47, ease: 'power3.out' }, 53.114);
+tl.set('#dk-shell', { opacity: 1 }, 59.698); tl.set('#ph-shell', { opacity: 0 }, 59.698);
+tl.fromTo('#f-lab-7 .lab-in', { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.47, ease: 'power3.out' }, 59.798);
+tl.set('#ph-shell', { opacity: 1 }, 68.598); tl.set('#dk-shell', { opacity: 0 }, 68.598);
+tl.fromTo('#ph-cam', { scale: 1 }, { scale: 1.22, transformOrigin: '50% 20%', duration: 5.737, ease: 'power2.inOut' }, 68.598); tl.set('#ph-cam', { scale: 1 }, 75.769);
+tl.fromTo('#f-lab-8 .lab-in', { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.47, ease: 'power3.out' }, 68.698);
+tl.set('#ph-shell', { opacity: 1 }, 75.769); tl.set('#dk-shell', { opacity: 0 }, 75.769);
+tl.fromTo('#f-lab-9 .lab-in', { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.47, ease: 'power3.out' }, 75.869);
+tl.set('#ph-shell', { opacity: 1 }, 80.36); tl.set('#dk-shell', { opacity: 0 }, 80.36);
+tl.set('#ph-shell', { opacity: 1 }, 88.267); tl.set('#dk-shell', { opacity: 0 }, 88.267);
+tl.fromTo('#f-lab-11 .lab-in', { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.47, ease: 'power3.out' }, 88.367);
+tl.set('#ph-shell', { opacity: 1 }, 95.458); tl.set('#dk-shell', { opacity: 0 }, 95.458);
+tl.fromTo('#f-lab-12 .lab-in', { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.47, ease: 'power3.out' }, 95.558);
+tl.set('#dk-shell', { opacity: 1 }, 105.926); tl.set('#ph-shell', { opacity: 0 }, 105.926);
+tl.fromTo('#f-lab-13 .lab-in', { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.47, ease: 'power3.out' }, 106.026);
+tl.set('#dk-shell', { opacity: 1 }, 107.976); tl.set('#ph-shell', { opacity: 0 }, 107.976);
+tl.fromTo('#f-lab-14 .lab-in', { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.47, ease: 'power3.out' }, 108.076);
+tl.set('#dk-shell', { opacity: 1 }, 117.476); tl.set('#ph-shell', { opacity: 0 }, 117.476);
+tl.fromTo('#f-lab-15 .lab-in', { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.47, ease: 'power3.out' }, 117.576);
+
+window.__timelines["footage"] = tl;
+</script>
+</template>

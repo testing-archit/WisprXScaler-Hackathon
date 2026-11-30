@@ -1,0 +1,23 @@
+<template>
+<style>
+
+@font-face { font-family: 'DM Sans'; src: url('assets/fonts/dm-sans.woff2') format('woff2'); font-weight: 100 1000; }
+@font-face { font-family: 'Noto Sans Devanagari'; src: url('assets/fonts/noto-devanagari-500.woff2') format('woff2'); font-weight: 100 900; }
+#root { position: absolute; inset: 0; background: var(--ground); font-family: 'DM Sans', 'Noto Sans Devanagari', sans-serif; color: var(--ink); overflow: hidden; --ground: #f8f8fc; --ink: #2a2840; --muted: #5e5b6e; --accent: #c8305f; --line: #e3dfee; --graphite: #24222e; }
+#tt-phone { position: absolute; left: 300px; top: 92px; width: 407px; height: 870px; border-radius: 58px; background: var(--graphite); padding: 14px; box-shadow: 0 24px 48px rgba(42,40,64,.28); }
+#tt-phone img { width: 379px; height: 842px; border-radius: 44px; display: block; object-fit: cover; }
+#tt-text { position: absolute; left: 860px; top: 330px; width: 900px; }
+#tt-text h1 { font-size: 140px; line-height: 1; font-weight: 600; letter-spacing: -0.03em; margin: 0; }
+#tt-text p { font-size: 44px; color: var(--muted); margin: 26px 0 0; font-weight: 500; }
+</style>
+<div id="root" data-composition-id="title" data-width="1920" data-height="1080">
+  <div id="tt-phone-clip" class="clip" data-start="0" data-duration="4.691" data-track-index="1"><div id="tt-phone"><img id="tt-shot" src="assets/img/holds/phone-home.png" alt=""></div></div>
+  <div id="tt-text" class="clip" data-start="0" data-duration="4.691" data-track-index="2"><div id="tt-in"><h1>ASHA Saathi</h1><p>Voice-first health records for ASHA workers</p></div></div>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+tl.fromTo('#tt-phone', { y: 1000 }, { y: 0, duration: 0.8, ease: 'power3.out' }, 0);
+tl.fromTo('#tt-in', { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: 0.5, ease: 'power3.out' }, 0.45);
+window.__timelines["title"] = tl;
+</script>
+</template>

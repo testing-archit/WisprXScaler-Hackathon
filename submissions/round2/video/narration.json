@@ -1,0 +1,24 @@
+{
+ "en": {
+  "S1": "Every day, Sunita, an ASHA worker in Bihar, visits five or six homes and writes every reading into a paper register.",
+  "S2": "Later she types the same numbers again. Rekha's BP is 140 over 90, her feet are swollen — but her ANM may only see it weeks later.",
+  "S3": "With ASHA Saathi, Sunita just speaks.",
+  "S5": "Hindi, Hinglish and spoken Indian numbers: what she says becomes 130 over 90. Every field is read back, and nothing is saved until she says yes.",
+  "S6": "Fixed government rules — not AI — flag Rekha as high-risk, and her ANM sees it the same day.",
+  "S7": "That evening, her husband is added by voice, and his NCD checklist is spoken and scored.",
+  "S8": "Her ANM reviews it all, with RCH and NCD registers ready to export, in 30 Indian languages and dialects.",
+  "S9": "India has over ten lakh ASHAs. Our pilot target: every visit recorded in under two minutes, and every high-risk case with the ANM within a day. And we built it by voice, too, with Wispr Flow.",
+  "S10": "ASHA Saathi. She speaks; the register fills itself."
+ },
+ "hinglish": {
+  "S1": "Yeh hain Sunita, Bihar ki ek ASHA worker. Roz paanch-chhe gharon mein jaati hain, aur har reading paper register mein likhti hain.",
+  "S2": "Phir wahi numbers dobara type karti hain. Rekha ka BP 140/90 hai, pairon mein soojan bhi — par ANM ko shayad hafton baad pata chale.",
+  "S3": "ASHA Saathi ke saath, Sunita bas bolti hain.",
+  "S5": "Hindi, Hinglish, bolchaal ke numbers — “ek sau tees by nabbe” ban jaata hai 130/90. Har field padhkar sunaya jaata hai, aur “haan” ke bina kuch save nahi hota.",
+  "S6": "Sarkari niyam — AI nahi — Rekha ko high-risk batate hain, aur ANM ko usi din pata chal jaata hai.",
+  "S7": "Shaam ko, pati Ramesh bolkar jude, aur unki NCD checklist bhi bolkar bhari aur score hui.",
+  "S8": "ANM sab dekhti hain, RCH aur NCD register export ke liye taiyaar — 30 Bharatiya bhashaon aur boliyon mein.",
+  "S9": "Desh mein das lakh se zyada ASHA hain. Pilot ka lakshya: har visit do minute se kam mein, aur har high-risk case ek din ke andar ANM tak. Aur yeh bhi humne bolkar banaya, Wispr Flow se.",
+  "S10": "ASHA Saathi. Woh bolti hain, register khud bharta hai."
+ }
+}

@@ -1,0 +1,82 @@
+[
+ {
+  "t": 1.7,
+  "what": "scene",
+  "name": "anm"
+ },
+ {
+  "t": 1.7,
+  "what": "click",
+  "act": "supervisor",
+  "label": "supervisor"
+ },
+ {
+  "t": 4.33,
+  "what": "click",
+  "act": "detail",
+  "label": "Rekha"
+ },
+ {
+  "t": 7.44,
+  "what": "click",
+  "act": "markReviewed",
+  "label": "reviewed"
+ },
+ {
+  "t": 10.1,
+  "what": "click",
+  "act": "close",
+  "label": "close"
+ },
+ {
+  "t": 11.63,
+  "what": "click",
+  "act": "anmVoice",
+  "label": "aaj ki report"
+ },
+ {
+  "t": 11.66,
+  "what": "clip",
+  "name": "10-report.wav"
+ },
+ {
+  "t": 15.8,
+  "what": "app",
+  "file": "app-014.audio",
+  "offset": 0.017577
+ },
+ {
+  "t": 38.84,
+  "what": "quiet",
+  "label": "report read"
+ },
+ {
+  "t": 38.89,
+  "what": "click",
+  "act": "visits",
+  "label": "register"
+ },
+ {
+  "t": 39.04,
+  "what": "click",
+  "act": "registerView",
+  "label": "cbac tab"
+ },
+ {
+  "t": 41.62,
+  "what": "click",
+  "act": "ncdCsv",
+  "label": "ncd export"
+ },
+ {
+  "t": 43.65,
+  "what": "click",
+  "act": "language",
+  "label": "languages"
+ },
+ {
+  "t": 48.72,
+  "what": "mixStarted",
+  "offset": 11.64
+ }
+]

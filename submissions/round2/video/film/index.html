@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="hi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #f8f8fc; }
+      #bg { position: absolute; inset: 0; background: #f8f8fc; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="174.482" data-width="1920" data-height="1080">
+    <div id="bg"></div>
+    <div id="hook" data-composition-id="hook" data-composition-src="compositions/hook.html" data-start="0" data-duration="20.662" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+    <div id="title" data-composition-id="title" data-composition-src="compositions/title.html" data-start="20.662" data-duration="4.691" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+    <div id="footage" data-composition-id="footage" data-composition-src="compositions/footage.html" data-start="25.353" data-duration="126.567" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+    <div id="impact" data-composition-id="impact" data-composition-src="compositions/impact.html" data-start="151.92" data-duration="16.071" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+    <div id="end" data-composition-id="end" data-composition-src="compositions/end.html" data-start="167.991" data-duration="6.491" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+    <div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="174.482" data-track-index="2" data-track-kind="captions" data-width="1920" data-height="1080"></div>
+    <audio id="au-music" class="clip" data-start="0" data-duration="174.482" data-track-index="9" data-volume="0.13" data-fade-in="1.5" data-fade-out="2.5" src="assets/audio/music.mp3"></audio>
+    <audio id="au-vo-S1" class="clip" data-start="0.4" data-duration="9.091" data-track-index="5" data-volume="1" src="assets/audio/vo/hinglish-S1.wav"></audio>
+    <audio id="au-vo-S2" class="clip" data-start="9.891" data-duration="10.371" data-track-index="5" data-volume="1" src="assets/audio/vo/hinglish-S2.wav"></audio>
+    <audio id="au-vo-S3" class="clip" data-start="21.012" data-duration="3.691" data-track-index="5" data-volume="1" src="assets/audio/vo/hinglish-S3.wav"></audio>
+    <audio id="au-01-plan-254" class="clip" data-start="25.773" data-duration="1.481" data-track-index="6" data-volume="1" src="assets/audio/voice/01-plan.wav"></audio>
+    <audio id="au-app-001-254" class="clip" data-start="29.895" data-duration="5.35" data-track-index="7" data-volume="1" data-fade-out="0.35" src="assets/audio/app/app-001.wav"></audio>
+    <audio id="au-02-visit-352" class="clip" data-start="35.595" data-duration="6.971" data-track-index="6" data-volume="1" src="assets/audio/voice/02-visit.wav"></audio>
+    <audio id="au-app-002-352" class="clip" data-start="43.329" data-duration="2.043" data-track-index="7" data-volume="1" src="assets/audio/app/app-002.wav"></audio>
+    <audio id="au-vo-S5" class="clip" data-start="47.085" data-duration="12.131" data-track-index="5" data-volume="1" src="assets/audio/vo/hinglish-S5.wav"></audio>
+    <audio id="au-app-003-596" class="clip" data-start="59.616" data-duration="2.474" data-media-start="0.018" data-track-index="7" data-volume="1" src="assets/audio/app/app-003.wav"></audio>
+    <audio id="au-app-004-596" class="clip" data-start="62.098" data-duration="1.774" data-track-index="7" data-volume="1" src="assets/audio/app/app-004.wav"></audio>
+    <audio id="au-app-005-596" class="clip" data-start="63.874" data-duration="1.863" data-track-index="7" data-volume="1" src="assets/audio/app/app-005.wav"></audio>
+    <audio id="au-app-006-596" class="clip" data-start="65.744" data-duration="2.77" data-track-index="7" data-volume="1" src="assets/audio/app/app-006.wav"></audio>
+    <audio id="au-03-correction-687" class="clip" data-start="68.994" data-duration="2.821" data-track-index="6" data-volume="1" src="assets/audio/voice/03-correction.wav"></audio>
+    <audio id="au-app-009-687" class="clip" data-start="74.417" data-duration="3.845" data-track-index="7" data-volume="1" src="assets/audio/app/app-009.wav"></audio>
+    <audio id="au-app-010-784" class="clip" data-start="78.367" data-duration="0.264" data-media-start="4.564" data-track-index="7" data-volume="1" src="assets/audio/app/app-010.wav"></audio>
+    <audio id="au-04-haan-784" class="clip" data-start="78.667" data-duration="0.651" data-track-index="6" data-volume="1" src="assets/audio/voice/04-haan.wav"></audio>
+    <audio id="au-app-011-784" class="clip" data-start="81.651" data-duration="2.223" data-track-index="7" data-volume="1" src="assets/audio/app/app-011.wav"></audio>
+    <audio id="au-vo-S6" class="clip" data-start="85.451" data-duration="6.971" data-track-index="5" data-volume="1" src="assets/audio/vo/hinglish-S6.wav"></audio>
+    <audio id="au-vo-S7" class="clip" data-start="94.251" data-duration="6.571" data-track-index="5" data-volume="1" src="assets/audio/vo/hinglish-S7.wav"></audio>
+    <audio id="au-05-member-1011" class="clip" data-start="101.422" data-duration="3.691" data-track-index="6" data-volume="1" src="assets/audio/voice/05-member.wav"></audio>
+    <audio id="au-app-012-1057" class="clip" data-start="106.013" data-duration="4.995" data-track-index="7" data-volume="1" src="assets/audio/app/app-012.wav"></audio>
+    <audio id="au-06-haan-1057" class="clip" data-start="111.02" data-duration="1.011" data-track-index="6" data-volume="1" src="assets/audio/voice/06-haan.wav"></audio>
+    <audio id="au-07-cbac-1136" class="clip" data-start="113.92" data-duration="6.491" data-track-index="6" data-volume="1" src="assets/audio/voice/07-cbac.wav"></audio>
+    <audio id="au-app-013-1208" class="clip" data-start="120.811" data-duration="4.785" data-media-start="14.7" data-track-index="7" data-volume="1" src="assets/audio/app/app-013.wav"></audio>
+    <audio id="au-08-haan-1208" class="clip" data-start="125.639" data-duration="0.931" data-track-index="6" data-volume="1" src="assets/audio/voice/08-haan.wav"></audio>
+    <audio id="au-10-report-1313" class="clip" data-start="131.579" data-duration="1.451" data-track-index="6" data-volume="1" src="assets/audio/voice/10-report.wav"></audio>
+    <audio id="au-app-014-1333" class="clip" data-start="133.529" data-duration="9.3" data-track-index="7" data-volume="1" data-fade-out="0.35" src="assets/audio/app/app-014.wav"></audio>
+    <audio id="au-vo-S8" class="clip" data-start="143.129" data-duration="8.491" data-track-index="5" data-volume="1" src="assets/audio/vo/hinglish-S8.wav"></audio>
+    <audio id="au-vo-S9" class="clip" data-start="152.42" data-duration="14.771" data-track-index="5" data-volume="1" src="assets/audio/vo/hinglish-S9.wav"></audio>
+    <audio id="au-vo-S10" class="clip" data-start="168.591" data-duration="4.091" data-track-index="5" data-volume="1" src="assets/audio/vo/hinglish-S10.wav"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>
