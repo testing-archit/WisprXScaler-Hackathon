@@ -2,6 +2,7 @@ import { findFlags } from './rules.config.mjs';
 import { validateExtra } from './visit-types.mjs';
 import { demoWorkers, practiceHouseholds } from './demo-data.mjs';
 import { careSigns } from './i18n/care.mjs';
+import { practiceDetails } from './seed-history.mjs';
 export const workers = demoWorkers.map((w) => w.name);
 const entries = [
   ['Rekha Devi', 'रेखा देवी', 'Rampur', 0],
@@ -33,7 +34,8 @@ const previousHomes = entries.map(([name, hi, village, worker], index) => ({
   worker: workers[worker],
 }));
 export const households = [
-  ...practiceHouseholds,
+  // Practice women carry an LMP, age and history so profiles and trends work.
+  ...practiceHouseholds.map((p, i) => ({ ...p, ...practiceDetails(i) })),
   ...previousHomes
     .filter((old) => !practiceHouseholds.some((p) => p.id === old.id))
     .map((p) => ({ ...p, legacy: true })),
@@ -152,7 +154,7 @@ export function seedVisits(base = new Date()) {
       month: i % 6 === 5 ? null : 3 + (i % 6),
       systolic: i === 1 ? 148 : 112 + (i % 4) * 4,
       diastolic: i === 1 ? 94 : 72 + (i % 3) * 2,
-      weight: null,
+      weight: i === 2 ? 46.4 : null,
       hb: i === 8 ? 6.8 : i === 20 ? 9.4 : null,
       iron: i % 3 !== 0,
       symptoms: [],

@@ -8,6 +8,7 @@ import { choices } from './public/i18n/catalog.mjs';
 import { workers, households, fields, seedVisits, validate, reasons } from './public/register.mjs';
 import { uuid, fail, json, body, checkAudio } from './http.mjs';
 import { careRegister } from './care.mjs';
+import { seedHistory } from './public/seed-history.mjs';
 const dataDir = process.env.DATA_DIR || fileURLToPath(new URL('./data/', import.meta.url));
 await mkdir(dataDir, { recursive: true });
 const db = new DatabaseSync(path.join(dataDir, 'register.sqlite'));
@@ -31,13 +32,27 @@ db.exec(
 const hasAudio = db.prepare('SELECT 1 FROM audio WHERE space=? AND visitId=?');
 const statusFor = db.prepare('SELECT stage FROM referrals WHERE space=? AND visitId=?');
 const care = careRegister(db);
+const markReviewed = db.prepare('UPDATE visits SET reviewed=1 WHERE space=? AND id=?');
+// Earlier antenatal visits for the practice register. Registers opened before
+// the history existed receive it once, on their first request after an upgrade.
+const historied = new Set();
+function addHistory(space) {
+  if (historied.has(space)) return;
+  historied.add(space);
+  if (db.prepare("SELECT 1 FROM visits WHERE space=? AND id LIKE 'hist-%'").get(space)) return;
+  for (const visit of seedHistory()) {
+    care.save(space, visit);
+    if (visit.reviewed) markReviewed.run(space, visit.id);
+  }
+}
 function openRegister(space) {
-  if (db.prepare('SELECT 1 FROM spaces WHERE id=?').get(space)) return;
+  if (db.prepare('SELECT 1 FROM spaces WHERE id=?').get(space)) return addHistory(space);
   db.exec('BEGIN IMMEDIATE');
   try {
     db.prepare('INSERT INTO spaces(id) VALUES(?)').run(space);
     for (const visit of seedVisits()) care.save(space, visit);
     db.exec('COMMIT');
+    addHistory(space);
   } catch (err) {
     db.exec('ROLLBACK');
     throw err;

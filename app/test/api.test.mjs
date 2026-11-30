@@ -6,6 +6,10 @@ import net from 'node:net';
 import { mkdtemp, rm } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
+import { seedHistory } from '../public/seed-history.mjs';
+
+// 30 latest seeded visits plus the earlier antenatal history.
+const seeded = 30 + seedHistory().length;
 
 test('isolated registers, idempotent sync, acknowledgement and durable restart', async () => {
   const data = await mkdtemp(path.join(os.tmpdir(), 'saathi-test-'));
@@ -51,7 +55,7 @@ test('isolated registers, idempotent sync, acknowledgement and durable restart',
     };
     assert.equal((await request('visits', 'POST', { ...visit, confirmed: false })).status, 422);
     assert.equal((await request('visits', 'POST', { ...visit, systolic: 80 })).status, 422);
-    assert.equal((await (await request('visits')).json()).length, 30);
+    assert.equal((await (await request('visits')).json()).length, seeded);
     assert.deepEqual(
       await Promise.all([1, 2].map(async () => (await request('visits', 'POST', visit)).status)),
       [200, 200],
@@ -115,7 +119,7 @@ test('isolated registers, idempotent sync, acknowledgement and durable restart',
     await stop();
     await start();
     const entries = await (await request('visits')).json();
-    assert.equal(entries.length, 31);
+    assert.equal(entries.length, seeded + 1);
     assert.equal(entries.find((v) => v.id === visit.id).referral, 'reached');
     const entry = entries.find((v) => v.id === visit.id);
     assert.equal(entry.evaluation.highestSeverity, 'prompt_review');
@@ -132,7 +136,7 @@ test('isolated registers, idempotent sync, acknowledgement and durable restart',
     const done = (await (await request('visits')).json()).find((v) => v.id === visit.id).followUp;
     assert.ok(done.completedAt >= done.assignedAt && done.completedAt <= new Date().toISOString());
     assert.equal(entries.find((v) => v.id === visit.id).reviewed, true);
-    assert.equal((await (await request('visits', 'GET', undefined, other)).json()).length, 30);
+    assert.equal((await (await request('visits', 'GET', undefined, other)).json()).length, seeded);
   } finally {
     await stop();
     await rm(data, { recursive: true, force: true });
