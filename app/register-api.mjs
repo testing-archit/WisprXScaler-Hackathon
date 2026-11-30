@@ -10,6 +10,7 @@ import { uuid, fail, json, body, checkAudio } from './http.mjs';
 import { careRegister } from './care.mjs';
 import { seedHistory } from './public/seed-history.mjs';
 import { seedStock, validStockEvent } from './public/stock.mjs';
+import { seedFp, validFpEvent } from './public/fp.mjs';
 const dataDir = process.env.DATA_DIR || fileURLToPath(new URL('./data/', import.meta.url));
 await mkdir(dataDir, { recursive: true });
 const db = new DatabaseSync(path.join(dataDir, 'register.sqlite'));
@@ -36,12 +37,16 @@ const care = careRegister(db);
 const markReviewed = db.prepare('UPDATE visits SET reviewed=1 WHERE space=? AND id=?');
 db.exec('CREATE TABLE IF NOT EXISTS stock(space TEXT,id TEXT,payload TEXT,PRIMARY KEY(space,id))');
 const insertStock = db.prepare('INSERT OR IGNORE INTO stock VALUES(?,?,?)');
+db.exec('CREATE TABLE IF NOT EXISTS fp(space TEXT,id TEXT,payload TEXT,PRIMARY KEY(space,id))');
+const insertFp = db.prepare('INSERT OR IGNORE INTO fp VALUES(?,?,?)');
 // Earlier antenatal visits for the practice register. Registers opened before
 // the history existed receive it once, on their first request after an upgrade.
 const historied = new Set();
 function addHistory(space) {
   if (historied.has(space)) return;
   historied.add(space);
+  if (!db.prepare("SELECT 1 FROM fp WHERE space=? AND id LIKE 'seed-%'").get(space))
+    for (const e of seedFp(households)) insertFp.run(space, e.id, JSON.stringify(e));
   if (!db.prepare("SELECT 1 FROM stock WHERE space=? AND id LIKE 'seed-%'").get(space))
     for (const e of seedStock(workers, households)) insertStock.run(space, e.id, JSON.stringify(e));
   if (db.prepare("SELECT 1 FROM visits WHERE space=? AND id LIKE 'hist-%'").get(space)) return;
@@ -220,6 +225,30 @@ export async function registerApi(req, res, url, space) {
         ?.payload !== payload
     )
       throw fail(409, 'Visit ID already belongs to a different record.');
+    return json(res, 200, { saved: true });
+  }
+  if (url.pathname === '/api/fp' && req.method === 'GET')
+    return json(
+      res,
+      200,
+      db.prepare('SELECT payload FROM fp WHERE space=?').all(space).map((r) => JSON.parse(r.payload)),
+    );
+  if (url.pathname === '/api/fp' && req.method === 'POST') {
+    let e;
+    try {
+      e = JSON.parse(await body(req, 2048));
+    } catch {
+      throw fail(400, 'Invalid family planning entry.');
+    }
+    if (!validFpEvent(e, workers, [...households, ...householdRows(space)]))
+      throw fail(422, 'Check the family planning entry.');
+    const safe = { id: e.id, person: e.person, worker: e.worker, method: e.method, kind: e.kind, at: new Date(e.at).toISOString(), confirmed: true };
+    const payload = JSON.stringify(safe);
+    if (
+      !insertFp.run(space, safe.id, payload).changes &&
+      db.prepare('SELECT payload FROM fp WHERE space=? AND id=?').get(space, safe.id)?.payload !== payload
+    )
+      throw fail(409, 'Family planning entry ID already used.');
     return json(res, 200, { saved: true });
   }
   if (url.pathname === '/api/stock' && req.method === 'GET')

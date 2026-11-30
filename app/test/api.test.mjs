@@ -8,6 +8,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { seedHistory } from '../public/seed-history.mjs';
 import { seedStock } from '../public/stock.mjs';
+import { seedFp } from '../public/fp.mjs';
 import { workers, households } from '../public/register.mjs';
 
 // 30 latest seeded visits plus the earlier antenatal history.
@@ -126,6 +127,12 @@ test('isolated registers, idempotent sync, acknowledgement and durable restart',
     assert.equal((await request('stock', 'POST', { ...stockEntry, qty: 31 })).status, 409);
     assert.equal((await request('stock', 'POST', { ...stockEntry, id: crypto.randomUUID(), item: 'paracetamol' })).status, 422);
     assert.equal((await (await request('stock', 'GET', undefined, other)).json()).length, seededStock);
+    const seededFp = seedFp(households).length;
+    assert.equal((await (await request('fp')).json()).length, seededFp);
+    const fpEntry = { id: crypto.randomUUID(), person: 'home-1', worker: 'Sunita Kumari', method: 'ppiucd', kind: 'planned', at: new Date().toISOString(), confirmed: true };
+    for (let i = 0; i < 2; i++) assert.equal((await request('fp', 'POST', fpEntry)).status, 200);
+    assert.equal((await request('fp', 'POST', { ...fpEntry, method: 'antara' })).status, 409);
+    assert.equal((await request('fp', 'POST', { ...fpEntry, id: crypto.randomUUID(), method: 'magic' })).status, 422);
     await stop();
     await start();
     const entries = await (await request('visits')).json();
