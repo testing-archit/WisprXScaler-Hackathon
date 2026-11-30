@@ -37,7 +37,7 @@ export function chooseLanguage(current, select, { first = false, supervisor } = 
       <h1 id="welcome-title">Speak the home visit. Saathi fills the register.</h1>
       <p class="welcome-hindi" lang="hi">बोलिए, साथी रजिस्टर भरेगा और पढ़कर सुनाएगा।</p>
       <ol class="welcome-steps">
-        <li><span>${icon('mic')}</span><div><b>Speak</b> the visit in Hindi, English or 28 more languages.</div></li>
+        <li><span>${icon('mic')}</span><div><b>Speak</b> the visit in Hindi, English or 21 more Indian languages.</div></li>
         <li><span>${icon('sound')}</span><div><b>Hear it read back</b> and correct any number by voice.</div></li>
         <li><span>${icon('flag')}</span><div><b>The ANM sees</b> high-risk visits the same day.</div></li>
       </ol>

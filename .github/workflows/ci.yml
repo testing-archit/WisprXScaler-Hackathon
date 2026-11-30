@@ -1,0 +1,25 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Unit tests
+        run: node --test app/test/*.mjs
+      - name: Docker Compose build and key-free start
+        run: |
+          export PUBLISHED_HOST=127.0.0.1 PUBLISHED_PORT=3000
+          docker compose build
+          docker compose up -d
+          curl --fail --retry 20 --retry-all-errors --retry-delay 2 http://127.0.0.1:3000/health
+          curl --fail -s http://127.0.0.1:3000/ | grep -q 'og:image'
+          docker compose down -v

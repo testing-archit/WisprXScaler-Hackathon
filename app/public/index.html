@@ -4,9 +4,55 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#c2306a" />
-    <meta name="description" content="A voice-led field register for ASHA home visits." />
+    <title>ASHA Saathi · Voice-first field register for ASHA workers</title>
+    <meta name="description" content="ASHA Saathi lets India's ASHA health workers record a home visit by speaking in Hindi, English or 21 more Indian languages, hear it read back, confirm it, and send high-risk pregnancies to their ANM the same day. Works offline." />
+    <meta name="keywords" content="ASHA, ASHA worker app, voice app, Hindi speech recognition, maternal health, antenatal care, ANM, NHM, Indian languages, offline PWA" />
+    <meta name="author" content="Archit and Vedant" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://ashasaathi.architgupta.tech/" />
+    <meta name="application-name" content="ASHA Saathi" />
+    <meta name="apple-mobile-web-app-title" content="ASHA Saathi" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="ASHA Saathi" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:locale:alternate" content="hi_IN" />
+    <meta property="og:url" content="https://ashasaathi.architgupta.tech/" />
+    <meta property="og:title" content="ASHA Saathi · Speak the home visit. Saathi fills the register." />
+    <meta property="og:description" content="A voice-first field register for ASHA workers: speak the visit in your language, hear it read back, confirm, and the ANM sees high-risk cases the same day." />
+    <meta property="og:image" content="https://ashasaathi.architgupta.tech/og-image.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="ASHA Saathi: Speak the home visit. Saathi fills the register. Shown beside the Hindi home screen of the app." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="ASHA Saathi · Speak the home visit. Saathi fills the register." />
+    <meta name="twitter:description" content="Voice-first field register for India's ASHA workers. 22 Indian languages plus English, spoken readback, works offline." />
+    <meta name="twitter:image" content="https://ashasaathi.architgupta.tech/og-image.jpg" />
+    <meta name="twitter:image:alt" content="ASHA Saathi: Speak the home visit. Saathi fills the register." />
     <link rel="manifest" href="/app.webmanifest" />
-    <link rel="icon" href="/icon-192.png" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "ASHA Saathi",
+        "url": "https://ashasaathi.architgupta.tech/",
+        "description": "Voice-first field register for ASHA health workers in India. Speak a home visit in an Indian language, hear it read back, confirm it, and flag high-risk pregnancies to the ANM the same day.",
+        "applicationCategory": "HealthApplication",
+        "operatingSystem": "Any (web browser, installable PWA)",
+        "inLanguage": ["en-IN", "hi-IN", "bn-IN", "mr-IN", "ta-IN", "te-IN", "or-IN", "gu-IN", "kn-IN", "ml-IN", "pa-IN"],
+        "isAccessibleForFree": true,
+        "image": "https://ashasaathi.architgupta.tech/og-image.jpg",
+        "author": [{ "@type": "Person", "name": "Archit" }, { "@type": "Person", "name": "Vedant" }],
+        "codeRepository": "https://github.com/testing-archit/WisprXScaler-Hackathon",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" }
+      }
+    </script>
     <link rel="preload" href="/dm-sans.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/styles/base.css" media="print" onload="this.media='all'" />
     <link rel="stylesheet" href="/styles/register.css" media="print" onload="this.media='all'" />
@@ -20,7 +66,7 @@
       #boot { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 24px;
         background: radial-gradient(120% 80% at 10% 0%, #fde8f1 0%, #fff6fa 45%, #fffaf5 100%);
         font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; color: #2b2231; text-align: center; }
-      #boot .mark { width: 64px; height: 64px; margin: 0 auto 18px; border-radius: 20px; display: grid; place-items: center;
+      #boot .mark { width: 64px; height: 64px; margin: 0 auto 18px; border-radius: 15px; overflow: hidden;
         background: linear-gradient(180deg, #d9457d, #c2306a); color: #fff; box-shadow: 0 14px 30px -12px #c2306a99; }
       #boot .mark svg { width: 30px; height: 30px; }
       #boot h1 { margin: 0; font-size: 1.6rem; letter-spacing: -0.02em; }
@@ -31,13 +77,12 @@
       @keyframes boot { from { transform: translateX(-10%); } to { transform: translateX(160%); } }
       @media (prefers-reduced-motion: reduce) { #boot .bar::after { animation: none; width: 100%; } }
     </style>
-    <title>ASHA Saathi · Field register</title>
   </head>
   <body>
     <div id="boot" role="status" aria-label="Loading ASHA Saathi">
       <div>
         <div class="mark" aria-hidden="true">
-          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+          <img src="/favicon.svg" width="64" height="64" alt="" />
         </div>
         <h1>ASHA Saathi</h1>
         <p>Voice-first field register for ASHA workers</p>
