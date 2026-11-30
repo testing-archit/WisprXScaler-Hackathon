@@ -789,10 +789,37 @@ button.kpi:hover {
 .stock-form label {
   display: grid;
   gap: 6px;
+  min-width: 0;
+}
+.stock-form select,
+.stock-form input {
+  width: 100%;
+  min-width: 0;
 }
 .fp-history {
   margin: 0 0 10px;
   padding-inline-start: 18px;
   color: var(--muted);
   font-size: 0.9rem;
+}
+
+.line-chart .series.reference {
+  stroke-width: 1.5;
+  stroke-dasharray: 5 4;
+}
+
+.child-card {
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+}
+.child-card:first-of-type {
+  border-top: 0;
+}
+.weigh-form {
+  margin-top: 10px;
+}
+.weigh-form button svg {
+  width: 16px;
+  height: 16px;
+  margin-inline-end: 6px;
 }

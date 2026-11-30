@@ -3,6 +3,7 @@ import { trendFindings, trendSeverity } from './trends.mjs';
 import { ancSchedule } from './pregnancy.mjs';
 import { hbncSchedule } from './hbnc.mjs';
 import { fpStatus } from './fp.mjs';
+import { growthStatus, childWeighings } from './growth.mjs';
 import { planDate } from './screening.mjs';
 
 // Block-level figures for the ANM or PHC medical officer, computed from the
@@ -50,7 +51,7 @@ export function womanStatus(h, visits, now = new Date()) {
   };
 }
 
-export function blockAnalytics(households, visits, { now = new Date(), worker = '', fp = [] } = {}) {
+export function blockAnalytics(households, visits, { now = new Date(), worker = '', fp = [], growth = [], children = [] } = {}) {
   const women = households
     .filter((h) => !h.legacy && (!worker || h.worker === worker))
     .map((h) => womanStatus(h, visits, now))
@@ -132,6 +133,7 @@ export function blockAnalytics(households, visits, { now = new Date(), worker = 
         newborns.length,
       ),
       fpOverdue: women.filter((w) => fpStatus(fp, households.find((h) => h.id === w.id), now).need === 'overdue').length,
+      ...under5(children.filter((c) => !worker || c.worker === worker), growth, visits, now),
       newborns: newborns.length,
       hbncOnTrack: pct(newborns.filter((w) => !w.hbncMissed).length, newborns.length),
       referralsOpen: women.flatMap((w) => w.visits).filter((v) => v.referral === 'referred').length,
@@ -157,4 +159,17 @@ export function drillDown(analytics, { kind, value }) {
   return pick
     ? analytics.women.filter(pick).sort((a, b) => (rank[a.severity] ?? 3) - (rank[b.severity] ?? 3))
     : [];
+}
+
+// Under-five weight-for-age across the block.
+function under5(children, growth, visits, now) {
+  const statuses = children.map((c) => growthStatus(c, childWeighings(c, growth, visits), now)).filter((s) => s.under5);
+  const weighed = statuses.filter((s) => s.last && now.getTime() - Date.parse(s.last.at) <= 31 * 86400000).length;
+  const withZ = statuses.filter((s) => s.z != null);
+  return {
+    under5: statuses.length,
+    underweight: withZ.length ? Math.round((withZ.filter((s) => s.z < -2).length / withZ.length) * 100) : null,
+    severeUnderweight: withZ.filter((s) => s.z < -3).length,
+    weighedMonth: statuses.length ? Math.round((weighed / statuses.length) * 100) : null,
+  };
 }

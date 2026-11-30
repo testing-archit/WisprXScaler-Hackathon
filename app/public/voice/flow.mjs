@@ -43,6 +43,8 @@ import { parseStock } from '../stock.mjs';
 import { handleStockWords } from '../screens/stock.mjs';
 import { parseFp } from '../fp.mjs';
 import { handleFpWords } from '../screens/fp.mjs';
+import { parseWeighing } from '../growth.mjs';
+import { handleGrowthWords, allChildren } from '../screens/growth.mjs';
 import { startInterview } from '../screens/interview.mjs';
 import { openMother, readProfile } from '../screens/mother.mjs';
 import { render } from '../screens/frame.mjs';
@@ -163,6 +165,14 @@ async function processWords(words, correction = false, autoRead = true) {
     parseStock(words, state.dictation) &&
     !Object.keys(extract(words, [], state.dictation)).some((k) => !['person', 'iron', 'symptoms'].includes(k)) &&
     (await handleStockWords(words))
+  )
+    return;
+  // "Golu ka wazan saade aath kilo": a child's weighing, when a child is named.
+  if (
+    !correction &&
+    parseWeighing(words, allChildren().filter((c) => !c.newborn), state.dictation)?.child &&
+    !Object.keys(extract(words, [], state.dictation)).some((k) => ['systolic', 'month', 'hb'].includes(k)) &&
+    (await handleGrowthWords(words))
   )
     return;
   // "Rekha ne copper-T lagwaya": a family planning entry. A visit sentence

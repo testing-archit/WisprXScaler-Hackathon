@@ -5,6 +5,7 @@ import { households, workers } from '../register.mjs';
 import { icon } from '../icons.mjs';
 import { severityChip } from './mother.mjs';
 import { stockItems, stockStatus } from '../stock.mjs';
+import { allChildren } from './growth.mjs';
 
 const dt = (key, values) => depthText(state.language, key, values);
 
@@ -30,7 +31,12 @@ function kpi(n, title, sub, kind, cls = '') {
 }
 
 export function analyticsView() {
-  const a = blockAnalytics(households, state.visits, { worker: state.anWorker || '', fp: state.fp || [] });
+  const a = blockAnalytics(households, state.visits, {
+    worker: state.anWorker || '',
+    fp: state.fp || [],
+    growth: state.growth || [],
+    children: allChildren(),
+  });
   const k = a.kpis;
   const maxVillage = Math.max(1, ...a.byVillage.map((v) => v.urgent + v.review));
   const maxGroup = Math.max(1, ...a.byGroup.map((g) => g.count));
@@ -54,6 +60,7 @@ export function analyticsView() {
     kpi(k.anaemia == null ? '—' : k.anaemia + '%', dt('kAnaemia'), dt('kSevere', { n: k.severeAnaemia }), 'anaemia', k.severeAnaemia ? 'alert' : '') +
     kpi(k.hbncOnTrack == null ? '—' : k.hbncOnTrack + '%', dt('kHbnc'), dt('kNewborns') + ': ' + k.newborns, 'newborn') +
     kpi(k.fpPostpartum == null ? '—' : k.fpPostpartum + '%', dt('kFpPostpartum'), dt('kFpOverdue', { n: k.fpOverdue }), '', k.fpOverdue ? 'alert' : '') +
+    kpi(k.underweight == null ? '—' : k.underweight + '%', dt('kUnder5'), dt('kUnder5Sub', { n: k.severeUnderweight, w: k.weighedMonth ?? '—' }), '', k.severeUnderweight ? 'alert' : '') +
     kpi(k.awaitingReview, dt('kAwaiting'), '', '') +
     kpi(k.openTasks, dt('kTasks'), dt('kOverdue', { n: k.overdueTasks }), '', k.overdueTasks ? 'alert' : '') +
     kpi(k.referralsReached, dt('kReferrals'), dt('kReferralsSub', { n: k.referralsOpen }), '') +

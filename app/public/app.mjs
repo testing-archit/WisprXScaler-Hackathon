@@ -50,6 +50,7 @@ import { voiceNoteToWav } from './voice/voice-note.mjs';
 import { openAsk, askByVoice } from './screens/ask.mjs';
 import { openStock, stockByVoice } from './screens/stock.mjs';
 import { fpByVoice } from './screens/fp.mjs';
+import { growthByVoice } from './screens/growth.mjs';
 import { answers, answerText } from './ask.mjs';
 import { depthText } from './i18n/depth.mjs';
 import { reasons } from './register.mjs';
@@ -272,10 +273,15 @@ document.addEventListener('click', async (e) => {
         closeSheet();
         openMother(button.dataset.id);
         render();
-        window.scrollTo(0, 0);
+        // From the children list, go straight to that child.
+        if (button.dataset.child) $('child-' + button.dataset.child)?.scrollIntoView({ block: 'start' });
+        else window.scrollTo(0, 0);
         break;
       case 'readProfile':
         readProfile();
+        break;
+      case 'growthListen':
+        await growthByVoice();
         break;
       case 'fpListen':
         await fpByVoice();
