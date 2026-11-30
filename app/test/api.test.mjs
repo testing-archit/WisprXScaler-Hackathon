@@ -133,6 +133,14 @@ test('isolated registers, idempotent sync, acknowledgement and durable restart',
     for (let i = 0; i < 2; i++) assert.equal((await request('fp', 'POST', fpEntry)).status, 200);
     assert.equal((await request('fp', 'POST', { ...fpEntry, method: 'antara' })).status, 409);
     assert.equal((await request('fp', 'POST', { ...fpEntry, id: crypto.randomUUID(), method: 'magic' })).status, 422);
+    const growth = await (await request('growth')).json();
+    const child = growth.find((g) => g.kind === 'child');
+    assert.ok(child && growth.filter((g) => g.kind === 'weight').length >= 40);
+    const weighing = { id: crypto.randomUUID(), kind: 'weight', childId: child.id, worker: child.worker, weight: 9.2, at: new Date().toISOString(), confirmed: true };
+    for (let i = 0; i < 2; i++) assert.equal((await request('growth', 'POST', weighing)).status, 200);
+    assert.equal((await request('growth', 'POST', { ...weighing, weight: 9.3 })).status, 409);
+    assert.equal((await request('growth', 'POST', { ...weighing, id: crypto.randomUUID(), childId: 'nobody' })).status, 422);
+    assert.equal((await request('growth', 'POST', { ...weighing, id: crypto.randomUUID(), childId: 'baby-' + 'demo-mr-6', weight: 2.9 })).status, 200);
     await stop();
     await start();
     const entries = await (await request('visits')).json();

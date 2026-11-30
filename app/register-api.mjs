@@ -11,6 +11,7 @@ import { careRegister } from './care.mjs';
 import { seedHistory } from './public/seed-history.mjs';
 import { seedStock, validStockEvent } from './public/stock.mjs';
 import { seedFp, validFpEvent } from './public/fp.mjs';
+import { seedChildren, newbornChildren, validGrowthEvent } from './public/growth.mjs';
 const dataDir = process.env.DATA_DIR || fileURLToPath(new URL('./data/', import.meta.url));
 await mkdir(dataDir, { recursive: true });
 const db = new DatabaseSync(path.join(dataDir, 'register.sqlite'));
@@ -39,12 +40,22 @@ db.exec('CREATE TABLE IF NOT EXISTS stock(space TEXT,id TEXT,payload TEXT,PRIMAR
 const insertStock = db.prepare('INSERT OR IGNORE INTO stock VALUES(?,?,?)');
 db.exec('CREATE TABLE IF NOT EXISTS fp(space TEXT,id TEXT,payload TEXT,PRIMARY KEY(space,id))');
 const insertFp = db.prepare('INSERT OR IGNORE INTO fp VALUES(?,?,?)');
+db.exec('CREATE TABLE IF NOT EXISTS growth(space TEXT,id TEXT,payload TEXT,PRIMARY KEY(space,id))');
+const insertGrowth = db.prepare('INSERT OR IGNORE INTO growth VALUES(?,?,?)');
+const growthRows = (space) =>
+  db.prepare('SELECT payload FROM growth WHERE space=?').all(space).map((r) => JSON.parse(r.payload));
 // Earlier antenatal visits for the practice register. Registers opened before
 // the history existed receive it once, on their first request after an upgrade.
 const historied = new Set();
 function addHistory(space) {
   if (historied.has(space)) return;
   historied.add(space);
+  if (!db.prepare("SELECT 1 FROM growth WHERE space=? AND id LIKE 'seed-%'").get(space)) {
+    // Children are stored once, so their ages stay fixed against their weighings.
+    const { children, weights } = seedChildren(households);
+    for (const c of children) insertGrowth.run(space, 'seed-child-' + c.id, JSON.stringify({ ...c, kind: 'child' }));
+    for (const e of weights) insertGrowth.run(space, e.id, JSON.stringify(e));
+  }
   if (!db.prepare("SELECT 1 FROM fp WHERE space=? AND id LIKE 'seed-%'").get(space))
     for (const e of seedFp(households)) insertFp.run(space, e.id, JSON.stringify(e));
   if (!db.prepare("SELECT 1 FROM stock WHERE space=? AND id LIKE 'seed-%'").get(space))
@@ -225,6 +236,25 @@ export async function registerApi(req, res, url, space) {
         ?.payload !== payload
     )
       throw fail(409, 'Visit ID already belongs to a different record.');
+    return json(res, 200, { saved: true });
+  }
+  if (url.pathname === '/api/growth' && req.method === 'GET') return json(res, 200, growthRows(space));
+  if (url.pathname === '/api/growth' && req.method === 'POST') {
+    let e;
+    try {
+      e = JSON.parse(await body(req, 2048));
+    } catch {
+      throw fail(400, 'Invalid weighing.');
+    }
+    const children = [...growthRows(space).filter((r) => r.kind === 'child'), ...newbornChildren(households)];
+    if (!validGrowthEvent(e, workers, households, children)) throw fail(422, 'Check the weighing.');
+    const safe = { id: e.id, kind: 'weight', childId: e.childId, worker: e.worker, weight: Math.round(e.weight * 100) / 100, at: new Date(e.at).toISOString(), confirmed: true };
+    const payload = JSON.stringify(safe);
+    if (
+      !insertGrowth.run(space, safe.id, payload).changes &&
+      db.prepare('SELECT payload FROM growth WHERE space=? AND id=?').get(space, safe.id)?.payload !== payload
+    )
+      throw fail(409, 'Weighing ID already used.');
     return json(res, 200, { saved: true });
   }
   if (url.pathname === '/api/fp' && req.method === 'GET')

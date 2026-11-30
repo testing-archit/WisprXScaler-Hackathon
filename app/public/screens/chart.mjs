@@ -35,8 +35,17 @@ export function lineChart(series, { min, max, limits = [], unit = '', xLabel = '
         '<text class="axis" x="' + (L - 6) + '" y="' + (sy(t) + 4) + '" text-anchor="end">' + t + '</text>',
     )
     .join('');
-  const xTicks = [...new Set(xs)]
-    .sort((a, b) => a - b)
+  // Label each reading's x when there are few and they are well apart;
+  // otherwise whole-number steps, at most seven, so labels never collide.
+  const unique = [...new Set(xs)].sort((a, b) => a - b);
+  const apart = unique.every((x, i) => !i || x - unique[i - 1] >= (x1 - x0) / 7);
+  let tickXs = unique;
+  if (unique.length > 7 || !apart) {
+    const step = Math.max(1, Math.ceil((x1 - x0) / 6));
+    tickXs = [];
+    for (let x = Math.ceil(x0); x <= x1; x += step) tickXs.push(x);
+  }
+  const xTicks = tickXs
     .map((x) => '<text class="axis" x="' + sx(x) + '" y="' + (H - B + 16) + '" text-anchor="middle">' + nice(x) + '</text>')
     .join('');
   const limitLines = limits
@@ -51,6 +60,10 @@ export function lineChart(series, { min, max, limits = [], unit = '', xLabel = '
     .map((s) => {
       const pts = [...s.points].sort((a, b) => a.x - b.x);
       const path = pts.map((p, i) => (i ? 'L' : 'M') + sx(p.x) + ' ' + sy(p.y)).join(' ');
+      // Reference curves (such as the WHO -2 and -3 SD lines) are dashed, without points.
+      if (s.dashed)
+        return '<path class="series reference" d="' + path + '" style="stroke:' + s.color + '"/>' +
+          '<text class="limit-label" x="' + (sx(pts.at(-1).x) + 4) + '" y="' + (sy(pts.at(-1).y) + 4) + '">' + escape(s.name) + '</text>';
       const last = pts.at(-1);
       const dots = pts
         .map((p) => {
