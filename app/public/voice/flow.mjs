@@ -41,6 +41,8 @@ import { askIntent } from '../ask.mjs';
 import { openAsk } from '../screens/ask.mjs';
 import { parseStock } from '../stock.mjs';
 import { handleStockWords } from '../screens/stock.mjs';
+import { parseFp } from '../fp.mjs';
+import { handleFpWords } from '../screens/fp.mjs';
 import { startInterview } from '../screens/interview.mjs';
 import { openMother, readProfile } from '../screens/mother.mjs';
 import { render } from '../screens/frame.mjs';
@@ -161,6 +163,17 @@ async function processWords(words, correction = false, autoRead = true) {
     parseStock(words, state.dictation) &&
     !Object.keys(extract(words, [], state.dictation)).some((k) => !['person', 'iron', 'symptoms'].includes(k)) &&
     (await handleStockWords(words))
+  )
+    return;
+  // "Rekha ne copper-T lagwaya": a family planning entry. A visit sentence
+  // (measurements, or a Td injection) stays a visit.
+  const fpParsed = !correction && parseFp(words);
+  if (
+    fpParsed &&
+    (fpParsed.person || state.page === 'mother') &&
+    !/\b(td|tt)\b|टीडी|टीटी/u.test(normalize(words)) &&
+    !Object.keys(extract(words, [], state.dictation)).some((k) => !['person', 'iron', 'symptoms'].includes(k)) &&
+    (await handleFpWords(words, state.page === 'mother' ? state.activeMother : null))
   )
     return;
   if (!correction && startIntent(words)) {

@@ -2,6 +2,7 @@ import { findFlags, highestSeverity } from './rules.config.mjs';
 import { trendFindings, trendSeverity } from './trends.mjs';
 import { ancSchedule } from './pregnancy.mjs';
 import { hbncSchedule } from './hbnc.mjs';
+import { fpStatus } from './fp.mjs';
 import { planDate } from './screening.mjs';
 
 // Block-level figures for the ANM or PHC medical officer, computed from the
@@ -49,7 +50,7 @@ export function womanStatus(h, visits, now = new Date()) {
   };
 }
 
-export function blockAnalytics(households, visits, { now = new Date(), worker = '' } = {}) {
+export function blockAnalytics(households, visits, { now = new Date(), worker = '', fp = [] } = {}) {
   const women = households
     .filter((h) => !h.legacy && (!worker || h.worker === worker))
     .map((h) => womanStatus(h, visits, now))
@@ -123,6 +124,14 @@ export function blockAnalytics(households, visits, { now = new Date(), worker = 
       openTasks: openTasks.length,
       overdueTasks: openTasks.filter((v) => v.followUp.due < today).length,
       referralsReached: women.flatMap((w) => w.visits).filter((v) => ['reached', 'seen'].includes(v.referral)).length,
+      fpPostpartum: pct(
+        newborns.filter((w) => {
+          const c = fpStatus(fp, households.find((h) => h.id === w.id), now).current;
+          return c && c.method !== 'none';
+        }).length,
+        newborns.length,
+      ),
+      fpOverdue: women.filter((w) => fpStatus(fp, households.find((h) => h.id === w.id), now).need === 'overdue').length,
       newborns: newborns.length,
       hbncOnTrack: pct(newborns.filter((w) => !w.hbncMissed).length, newborns.length),
       referralsOpen: women.flatMap((w) => w.visits).filter((v) => v.referral === 'referred').length,

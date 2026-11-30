@@ -790,3 +790,9 @@ button.kpi:hover {
   display: grid;
   gap: 6px;
 }
+.fp-history {
+  margin: 0 0 10px;
+  padding-inline-start: 18px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}

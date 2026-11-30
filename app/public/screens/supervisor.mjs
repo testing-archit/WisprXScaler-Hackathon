@@ -6,6 +6,7 @@ import { ui, escape, state, action, person, translations, why } from '../state.m
 import { heading, pendingPanel, panel, option, rows, workerVisits, due } from './home.mjs';
 import { taskPanels, ct } from './care.mjs';
 import { womenList } from './mother.mjs';
+import { fpList } from './fp.mjs';
 import { analyticsView } from './analytics.mjs';
 import { depthText } from '../i18n/depth.mjs';
 import { reasons } from '../register.mjs';
@@ -29,7 +30,28 @@ function register() {
     '<div class="seg" role="tablist">' +
     tab('women', depthText(state.language, 'women')) +
     tab('visits', depthText(state.language, 'visitsTab')) +
+    tab('fp', depthText(state.language, 'fpTab')) +
     '</div>';
+  if (state.registerView === 'fp')
+    return (
+      heading(ui('visitRegister'), ui('confirmedEntriesFromYourHouseholdVisits')) +
+      tabs +
+      panel(
+        depthText(state.language, 'fpTitle'),
+        '<p class="sub">' +
+          escape(depthText(state.language, 'fpHint')) +
+          '</p><div class="filters"><input id="search" aria-label="' +
+          escape(depthText(state.language, 'searchWomen')) +
+          '" placeholder="' +
+          escape(depthText(state.language, 'searchWomen')) +
+          '" value="' +
+          escape(state.search) +
+          '"></div><div id="rowlist">' +
+          fpList() +
+          '</div>',
+        action('fpListen', depthText(state.language, 'fpRecord'), 'mic', 'rowlink'),
+      )
+    );
   if (women)
     return (
       heading(ui('visitRegister'), ui('confirmedEntriesFromYourHouseholdVisits')) +
@@ -75,6 +97,7 @@ function register() {
 }
 function filteredRows() {
   if (state.page === 'visits' && (state.registerView || 'women') === 'women') return womenList();
+  if (state.page === 'visits' && state.registerView === 'fp') return fpList();
   return rows(
     workerVisits().filter((v) => {
       const p = person(v.person);
