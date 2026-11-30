@@ -529,6 +529,15 @@ button.quick svg {
   font-weight: 700;
   text-decoration: none;
 }
+/* The confirm buttons of the visit check stay in reach at the bottom. */
+#sheet[data-stage='review'] #sheetBody > .actions:last-child {
+  position: sticky;
+  bottom: -1px;
+  z-index: 2;
+  margin: 12px -4px 0;
+  padding: 12px 4px calc(12px + env(safe-area-inset-bottom));
+  background: linear-gradient(to bottom, transparent, white 18%);
+}
 @media (max-width: 660px) {
   .worker-row {
     grid-template-columns: repeat(3, minmax(0, 1fr));
