@@ -1,4 +1,31 @@
-# ASHA Saathi
+<p align="center">
+  <img src="app/public/favicon.svg" width="88" height="88" alt="ASHA Saathi logo">
+</p>
+<h1 align="center">ASHA Saathi</h1>
+<p align="center"><b>Speak the home visit. Saathi fills the register.</b><br>
+<span lang="hi">बोलिए, साथी रजिस्टर भरेगा और पढ़कर सुनाएगा।</span></p>
+
+<p align="center">
+  <a href="https://ashasaathi.architgupta.tech"><b>Live demo</b></a> ·
+  <a href="https://github.com/testing-archit/WisprXScaler-Hackathon/releases/tag/round-2"><b>Download deck and videos</b></a> ·
+  <a href="submissions/round2/ASHA-Saathi-pitch.pdf"><b>Pitch deck</b></a>
+</p>
+
+<p align="center"><a href="https://ashasaathi.architgupta.tech"><img src="app/public/og-image.jpg" width="820" alt="ASHA Saathi: Speak the home visit. Saathi fills the register. Shown beside the Hindi home screen."></a></p>
+
+<p align="center">
+  <b>Built with</b><br><br>
+  <a href="https://www.sarvam.ai"><img src="submissions/round2/deck/sarvam-wordmark-black.svg" height="22" alt="Sarvam AI"></a>
+  &nbsp;&nbsp;
+  <img src="https://img.shields.io/badge/Google_Gemini_API-3.8_Flash_·_3.8_Live-3b3b3b" alt="Google Gemini API">
+  <img src="https://img.shields.io/badge/whisper.cpp-offline-3b3b3b" alt="whisper.cpp">
+  <img src="https://img.shields.io/badge/Node.js-24-5FA04E?logo=nodedotjs&logoColor=white" alt="Node.js 24">
+  <img src="https://img.shields.io/badge/Docker_Compose-ready-2496ED?logo=docker&logoColor=white" alt="Docker Compose">
+  <img src="https://img.shields.io/badge/PWA-offline--first-c2306a" alt="Offline-first PWA">
+</p>
+
+<p align="center"><sub>Scaler × Wispr Flow · India Runs on Voice · Healthcare access · Archit &amp; Vedant · Sarvam wordmark used under Sarvam's brand guidelines; Google products named in plain text per Google's API brand guidance; no partnership implied.</sub></p>
+
 
 An ASHA can speak a maternal or newborn home visit, hear each extracted field, correct one measurement and confirm the record. An ANM can open the same visit in a different language, hear the original recording when available, review the rule that flagged it, acknowledge it, track a referral and assign a follow-up back to the ASHA. The practice register starts with five fictional ASHAs and 30 households across Bihar, Maharashtra, Tamil Nadu, West Bengal and Odisha. Three seeded visits are flagged, including one urgent case.
 
@@ -9,6 +36,7 @@ An ASHA can speak a maternal or newborn home visit, hear each extracted field, c
 | **Live demo** | https://ashasaathi.architgupta.tech (fictional practice register; allow the microphone when asked) |
 | **Demo video** | [English, 2:59](submissions/round2/video/renders/ASHA-Saathi-demo-en-live.mp4) · [Hinglish, 2:57](submissions/round2/video/renders/ASHA-Saathi-demo-hinglish-live.mp4) |
 | **Pitch deck** | [ASHA-Saathi-pitch.pdf](submissions/round2/ASHA-Saathi-pitch.pdf) (14 slides; HTML source in [submissions/round2/deck](submissions/round2/deck/)) |
+| **Downloads** | [Round 2 release](https://github.com/testing-archit/WisprXScaler-Hackathon/releases/tag/round-2): deck and high-quality demo videos |
 | **Run it** | `docker compose up`, then open http://localhost:3000. No keys needed. |
 | **Models** | Sarvam Saaras v4 (speech-to-text) · Sarvam Bulbul v3 (readback) · Gemini 3.8 Flash (field suggestions) · Gemini 3.8 Live (Talk to Saathi) · whisper.cpp (offline fallback) |
 
