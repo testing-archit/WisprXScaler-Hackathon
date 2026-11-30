@@ -73,14 +73,28 @@ const fs = require('node:fs');
       await processWords('Mere kaam batao');
     });
     await page.locator('#toast', { hasText: 'Open follow-ups 1' }).waitFor();
-    await hear('haan');
+    // Closed with no network: kept on the device, then sent on reconnect.
+    await ctx.setOffline(true);
     await page.evaluate(async () => {
       const { processWords } = await import('/voice/flow.mjs');
       await processWords('Anita ka kaam ho gaya');
     });
-    await page.locator('#sheetBody .task-form', { hasText: 'Task completed' }).waitFor();
+    // Browser recognition needs the network, so the app asks her to tap.
+    await page.locator('#toast', { hasText: 'Tap “Mark task complete”' }).waitFor();
+    await click('completeTask');
+    await page
+      .locator('#sheetBody .task-form', { hasText: 'Saved on device, sends when connected' })
+      .waitFor();
+    await ctx.setOffline(false);
+    await page.locator('.status', { hasText: 'Synced' }).waitFor();
+    const closed = await page.evaluate(
+      async () => (await (await fetch('/api/visits', {
+        headers: { 'X-Register': localStorage.getItem('saathi-space') },
+      })).json()).find((v) => v.id === 'seed-home-2').followUp,
+    );
+    assert.ok(closed.completedAt);
     assert.deepEqual(errors, []);
-    console.log('PASS: spoken task assignment, RCH export, spoken task list and spoken completion');
+    console.log('PASS: spoken task assignment, RCH export, spoken task list, and a task closed offline then synced');
   } finally {
     await browser.close();
   }

@@ -372,8 +372,16 @@ function completeByVoice(words) {
   const token = state.session;
   speak(taskLine(visit) + '. ' + said('confirmDone'), state.dictation, async () => {
     if (token !== state.session) return;
+    let answer;
     try {
-      const answer = await listenOnce();
+      answer = await listenOnce();
+    } catch {
+      // Recognition needs a connection; the button on the open task still works.
+      toast(said('tapToFinish'));
+      speak(said('tapToFinish'), state.dictation);
+      return;
+    }
+    try {
       if (state.activeVisit !== visit.id || token !== state.session) return;
       if (!saidYes(answer, state.dictation)) {
         toast(said('notChanged'));
