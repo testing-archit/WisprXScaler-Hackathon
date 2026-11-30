@@ -140,32 +140,12 @@ function home() {
       'px"></i>'
     );
   }).join('');
-  const metrics = [
-    [today.length, 'book', ui('visitsToday')],
-    [flagged.length, 'flag', ui('awaitingReview')],
-    [due().length, 'cal', ui('followUpsDue')],
-  ];
   return (
     heading(
       escape(worker.name === workers[0] ? ui('namasteSunita') : worker.native),
       escape(worker.villages.join(' · ') + ' · ' + worker.state),
       true,
     ) +
-    '<div class="metrics">' +
-    metrics
-      .map(
-        ([n, ic, l]) =>
-          '<div class="metric"><span class="metric-icon">' +
-          icon(ic) +
-          '</span><span><strong>' +
-          n +
-          '</strong><small>' +
-          l +
-          '</small></span></div>',
-      )
-      .join('') +
-    '</div>' +
-    briefingCard() +
     '<section class="hero"><div class="hero-copy"><h2>' +
     ui('recordAHomeVisit') +
     '</h2><p>' +
@@ -176,14 +156,11 @@ function home() {
     '</div></div><div class="soundprint" aria-hidden="true">' +
     wave +
     '</div></section>' +
-    action('demoTour', ui('demoTour'), 'play') +
-    '<label>' +
-    ui('selectWorker') +
-    '<select id="demoWorker">' +
-    demoWorkers.map((w) => option(w.name, w.native + ' · ' + w.state, worker.name)).join('') +
-    '</select></label>' +
-    action('earnings', ui('incentives'), 'book') +
-    action('registerWoman', ui('registerWoman'), 'book') +
+    briefingCard({ visitsToday: today.length, awaitingReview: flagged.length }) +
+    '<div class="quick-actions">' +
+    action('registerWoman', ui('registerWoman'), 'heart', 'quick') +
+    action('earnings', ui('incentives'), 'book', 'quick') +
+    '</div>' +
     pendingPanel() +
     '<div class="columns">' +
     panel(
@@ -201,7 +178,19 @@ function home() {
         rows(due().slice(0, 3), 'follow') +
         action('follow', ui('openFollowUps'), 'arrow', 'rowlink'),
     ) +
-    '</div></div>'
+    '</div></div>' +
+    '<details class="demo-controls"><summary>' +
+    icon('play') +
+    ui('demoTour') +
+    ' · ' +
+    ui('selectWorker') +
+    '</summary>' +
+    action('demoTour', ui('demoTour'), 'play') +
+    '<label>' +
+    ui('selectWorker') +
+    '<select id="demoWorker">' +
+    demoWorkers.map((w) => option(w.name, w.native + ' · ' + w.state, worker.name)).join('') +
+    '</select></label></details>'
   );
 }
 const option = (value, text, selected) =>

@@ -338,9 +338,7 @@ input[type='radio'] {
   margin-top: 16px;
 }
 
-/* ---------- Sheet (dialog) ---------- */.brief-counts .metric.alert strong {
-  color: var(--review, #963f35);
-}
+/* ---------- Sheet (dialog) ---------- */
 .visitrow.overdue-row {
   border-inline-start: 4px solid var(--review, #963f35);
   background: var(--reviewbg, #ffebe4);
@@ -358,4 +356,108 @@ input[type='radio'] {
 .panel.anm-voice .sub {
   flex: 1 1 16rem;
   margin: 0;
+}
+
+/* ---------- Home: today card, quick actions, demo controls ---------- */
+.today-card .panel-head {
+  align-items: center;
+  gap: 12px;
+}
+.today-card .panel-head .secondary {
+  margin-inline-start: auto;
+}
+.today-tiles {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+  margin: 4px 0 12px;
+}
+.today-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px;
+  border-radius: 16px;
+  background: var(--paper, #f8f8fc);
+  border: 1px solid var(--line, #e1e2ea);
+  min-width: 0;
+}
+.today-tile strong {
+  font-size: 1.7rem;
+  line-height: 1;
+}
+.today-tile small {
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.today-tile.alert {
+  background: var(--reviewbg, #fff0e6);
+  border-color: transparent;
+}
+.today-tile.alert strong {
+  color: var(--review, #b13a1e);
+}
+.today-card .hint {
+  margin: 10px 0 0;
+  font-size: 0.88rem;
+}
+.quick-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0 0 18px;
+}
+button.quick {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 64px;
+  padding: 12px 16px;
+  border-radius: 18px;
+  background: white;
+  border: 1px solid var(--line, #e1e2ea);
+  font-weight: 650;
+  text-align: start;
+}
+button.quick svg {
+  color: var(--rose-600, #c2185b);
+  width: 22px;
+  height: 22px;
+}
+.demo-controls {
+  margin: 18px 0 8px;
+  padding: 4px 16px 12px;
+  border: 1px dashed var(--line-strong, #c9c1d5);
+  border-radius: 16px;
+  color: var(--muted);
+}
+.demo-controls summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+.demo-controls[open] summary {
+  margin-bottom: 8px;
+}
+.demo-controls label {
+  display: grid;
+  gap: 6px;
+  margin-top: 10px;
+}
+@media (max-width: 660px) {
+  /* Three across, then two wider tiles, so the grid has no gap. */
+  .today-tiles {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .today-tile {
+    grid-column: span 2;
+  }
+  .today-tile:nth-child(n + 4) {
+    grid-column: span 3;
+  }
 }

@@ -1,45 +1,49 @@
 import { briefingParts, briefingText, briefingKey } from '../briefing.mjs';
 import { careText } from '../i18n/care.mjs';
-import { state, escape, action, label, person } from '../state.mjs';
+import { state, escape, action, label, person, ui } from '../state.mjs';
 import { workers } from '../register.mjs';
 import { speak } from '../audio.mjs';
-import { panel, workerVisits } from './home.mjs';
+import { workerVisits } from './home.mjs';
 import { icon } from '../icons.mjs';
 
 const ct = (key) => careText(state.language, key);
 const worker = () => state.worker || workers[0];
 const nameOf = (v) => label(person(v.person));
 
-export function briefingCard() {
+export function briefingCard({ visitsToday = 0, awaitingReview = 0 } = {}) {
   const parts = briefingParts(workerVisits());
-  const count = (n, key, cls) =>
-    '<div class="metric ' + cls + '"><span><strong>' + n + '</strong><small>' + ct(key) + '</small></span></div>';
+  const tile = (n, text, cls = '') =>
+    '<div class="today-tile ' + cls + '"><strong>' + n + '</strong><small>' + text + '</small></div>';
   const first = [...parts.urgent, ...parts.overdue].slice(0, 3);
-  return panel(
-    ct('briefTitle'),
-    '<div class="metrics brief-counts">' +
-      count(parts.urgent.length, 'briefUrgentCount', parts.urgent.length ? 'alert' : '') +
-      count(parts.overdue.length, 'overdue', parts.overdue.length ? 'alert' : '') +
-      count(parts.tasks.length + parts.homes.length, 'briefDueCount', '') +
-      '</div>' +
-      first
-        .map(
-          (v) =>
-            '<button class="visitrow overdue-row" data-act="detail" data-id="' +
-            escape(v.id) +
-            '"><span class="grow"><strong>' +
-            escape(nameOf(v)) +
-            '</strong><small>' +
-            escape(v.followUp && !v.followUp.completedAt ? v.followUp.action : ct('contactNow')) +
-            '</small></span>' +
-            icon('chev') +
-            '</button>',
-        )
-        .join('') +
-      '<p class="sub">' +
-      ct('briefHint') +
-      '</p>',
-    action('briefing', ct('briefHear'), 'play', 'rowlink'),
+  return (
+    '<section class="panel today-card"><div class="panel-head"><h2>' +
+    ct('briefTitle') +
+    '</h2>' +
+    action('briefing', ct('briefHear'), 'play', 'secondary') +
+    '</div><div class="today-tiles">' +
+    tile(parts.urgent.length, ct('briefUrgentCount'), parts.urgent.length ? 'alert' : '') +
+    tile(parts.overdue.length, ct('overdue'), parts.overdue.length ? 'alert' : '') +
+    tile(parts.tasks.length + parts.homes.length, ct('briefDueCount')) +
+    tile(visitsToday, ui('visitsToday')) +
+    tile(awaitingReview, ui('awaitingReview')) +
+    '</div>' +
+    first
+      .map(
+        (v) =>
+          '<button class="visitrow overdue-row" data-act="detail" data-id="' +
+          escape(v.id) +
+          '"><span class="grow"><strong>' +
+          escape(nameOf(v)) +
+          '</strong><small>' +
+          escape(v.followUp && !v.followUp.completedAt ? v.followUp.action : ct('contactNow')) +
+          '</small></span>' +
+          icon('chev') +
+          '</button>',
+      )
+      .join('') +
+    '<p class="sub hint">' +
+    ct('briefHint') +
+    '</p></section>'
   );
 }
 
