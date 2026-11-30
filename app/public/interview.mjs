@@ -20,8 +20,18 @@ export function interviewSteps(draft) {
   return steps;
 }
 
-const yesWords = ['haan', 'ha', 'han', 'ji haan', 'haan ji', 'hai', 'haan hai', 'ho raha hai', 'हाँ', 'हां', 'जी हाँ', 'है', 'yes', 'yes she has', 'she has', 'yeah'];
-const noWords = ['nahi', 'nahin', 'na', 'ji nahi', 'nahi hai', 'koi nahi', 'bilkul nahi', 'नहीं', 'जी नहीं', 'नहीं है', 'कोई नहीं', 'no', 'none', 'not at all', 'nope'];
+// Hindi and Hinglish, with common Bhojpuri (ha ho, ba, naikhe), Maithili
+// (achhi, nai) and Magahi (hau) forms, and English.
+const yesWords = ['haan', 'ha', 'han', 'ji haan', 'haan ji', 'hai', 'haan hai', 'ho raha hai', 'ha ho', 'haan ho', 'ba', 'hau', 'achhi', 'हाँ', 'हां', 'जी हाँ', 'है', 'हाँ हो', 'बा', 'हऊ', 'अछि', 'yes', 'yes she has', 'she has', 'yeah'];
+const noWords = ['nahi', 'nahin', 'na', 'ji nahi', 'nahi hai', 'koi nahi', 'bilkul nahi', 'na ho', 'naikhe', 'naikhi', 'nai', 'nahi achhi', 'नहीं', 'जी नहीं', 'नहीं है', 'कोई नहीं', 'ना हो', 'नइखे', 'नै', 'no', 'none', 'not at all', 'nope'];
+const finishWords = ['bas', 'bas itna', 'ho gaya', 'khatam', 'band karo', 'बस', 'हो गया', 'ख़त्म', 'खत्म', 'बंद करो', 'done', 'finish', 'that is all', "that's all"];
+const resumeWords = ['aage', 'aage chalo', 'chalo', 'shuru karo', 'phir se shuru', 'आगे', 'आगे चलो', 'चलो', 'continue', 'resume', 'go on', 'start'];
+const startWords = ['visit shuru karo', 'naya visit', 'nayi visit', 'sawal poochho', 'sawal pucho', 'guided visit', 'विज़िट शुरू करो', 'नई विज़िट', 'सवाल पूछो', 'start a visit', 'start guided visit'];
+export const resumeIntent = (words) => phraseIn(normalize(words).replace(/[.?!।]+$/u, '').trim(), resumeWords);
+export const startIntent = (words) => {
+  const text = ' ' + normalize(words) + ' ';
+  return startWords.some((w) => text.includes(' ' + normalize(w) + ' '));
+};
 const skipWords = ['pata nahi', 'maloom nahi', 'chhodo', 'chodo', 'baad mein', 'पता नहीं', 'मालूम नहीं', 'छोड़ो', 'बाद में', "don't know", 'dont know', 'not sure', 'skip', 'next'];
 
 const phraseIn = (text, list) => list.some((w) => text === normalize(w));
@@ -31,8 +41,11 @@ const units = /\s*(kilo(gram)?s?|kgs?|kg|किलो|grams?|gram|g ?\/ ?dl|ग�
 export function answerStep(step, words, code = 'hi') {
   const text = normalize(words).replace(/[.?!।]+$/u, '').trim();
   if (!text) return { action: 'unclear' };
-  const command = commandFor(words, code);
-  if (command === 'stop') return { action: 'stop' };
+  // Workers mix languages, so Hindi commands work whatever language is set.
+  const command = commandFor(words, code) || commandFor(words, 'hi');
+  // "Ruko" pauses the interview; "bas" or "ho gaya" ends it and goes to the check.
+  if (phraseIn(text, finishWords)) return { action: 'finish' };
+  if (command === 'stop') return { action: 'pause' };
   if (command === 'repeat') return { action: 'repeat' };
   if (command === 'back') return { action: 'back' };
   if (phraseIn(text, skipWords) || command === 'skip') return { action: 'skip' };
