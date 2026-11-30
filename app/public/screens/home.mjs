@@ -16,6 +16,7 @@ import {
 import { workers, latestByPerson, reasons, households, dateKey } from '../register.mjs';
 import { planDate } from '../screening.mjs';
 import { icon } from '../icons.mjs';
+import { briefingCard } from './briefing.mjs';
 
 const recordedBy = (v) => v.worker || person(v.person)?.worker || workers[0];
 function workerVisits() {
@@ -164,6 +165,7 @@ function home() {
       )
       .join('') +
     '</div>' +
+    briefingCard() +
     '<section class="hero"><div class="hero-copy"><h2>' +
     ui('recordAHomeVisit') +
     '</h2><p>' +

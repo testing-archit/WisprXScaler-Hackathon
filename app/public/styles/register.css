@@ -338,4 +338,14 @@ input[type='radio'] {
   margin-top: 16px;
 }
 
-/* ---------- Sheet (dialog) ---------- */
+/* ---------- Sheet (dialog) ---------- */.brief-counts .metric.alert strong {
+  color: var(--review, #963f35);
+}
+.visitrow.overdue-row {
+  border-inline-start: 4px solid var(--review, #963f35);
+  background: var(--reviewbg, #ffebe4);
+}
+.visitrow.overdue-row time {
+  color: var(--review, #963f35);
+  font-weight: 700;
+}

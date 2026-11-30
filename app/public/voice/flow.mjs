@@ -31,6 +31,8 @@ import { closeSheet, navigateTo, endMedia } from '../screens/frame.mjs';
 import { readPlan, detail } from '../screens/detail.mjs';
 import { evaluateVisit } from '../screening.mjs';
 import { taskIntent, taskFor, openTasks, saidYes } from '../tasks.mjs';
+import { briefingIntent } from '../briefing.mjs';
+import { playBriefing } from '../screens/briefing.mjs';
 import { updateTask } from '../screens/care.mjs';
 import { careText } from '../i18n/care.mjs';
 import { listenOnce } from './one-shot.mjs';
@@ -130,6 +132,10 @@ async function processWords(words, correction = false, autoRead = true) {
       referral(visit, referralStatus, true);
       return;
     }
+  }
+  if (!correction && briefingIntent(words)) {
+    playBriefing();
+    return;
   }
   if (!correction) {
     const intent = taskIntent(words);
