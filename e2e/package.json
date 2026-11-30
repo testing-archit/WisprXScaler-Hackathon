@@ -1,6 +1,6 @@
 {
   "name": "asha-saathi-browser-check",
   "private": true,
-  "scripts": { "test": "node handover.cjs && node voice-tasks.cjs && node briefing.cjs && node anm-voice.cjs && node anm-alert.cjs" },
+  "scripts": { "test": "node handover.cjs && node voice-tasks.cjs && node briefing.cjs && node anm-voice.cjs && node anm-alert.cjs && node interview.cjs" },
   "devDependencies": { "playwright": "1.64.0" }
 }

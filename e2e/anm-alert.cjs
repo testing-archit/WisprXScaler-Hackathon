@@ -19,6 +19,8 @@ const assert = require('node:assert/strict');
 
     // Tap: open the flagged visit and its alert.
     await click('visits');
+    // The register opens on the Women list; visits are the second tab.
+    await page.locator('[data-act="registerView"][data-view="visits"]').click();
     await page.locator('main .visitrow[data-id="seed-home-2"]').click();
     await click('alertAnm');
     const message = page.locator('#alertMessage');
