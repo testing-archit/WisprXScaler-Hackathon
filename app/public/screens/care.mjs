@@ -93,7 +93,10 @@ export function taskPanels() {
     (urgent.length ? panel(ct('urgent'), rows(urgent)) : '') +
     panel(
       ct('plan'),
-      tasks.length
+      '<p class="sub">' +
+        ct('voiceTaskHint') +
+        '</p>' +
+        (tasks.length
         ? tasks
             .map(
               (v) =>
@@ -108,7 +111,7 @@ export function taskPanels() {
                 '</time></button>',
             )
             .join('')
-        : '<p class="empty">' + ui('noVisitsMatchThisView') + '</p>',
+        : '<p class="empty">' + ui('noVisitsMatchThisView') + '</p>'),
     )
   );
 }
