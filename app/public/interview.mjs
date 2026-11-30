@@ -72,7 +72,7 @@ export function answerStep(step, words, code = 'hi') {
     const bp = fillAnswer('bp', cleaned, code);
     return bp.systolic != null ? { action: 'set', changes: bp } : { action: 'unclear' };
   }
-  const value = spokenNumber(cleaned, code) ?? spokenNumber(cleaned, 'en');
+  const value = spokenNumber(cleaned, code) ?? spokenNumber(cleaned, 'hi') ?? spokenNumber(cleaned, 'en');
   return value != null ? { action: 'set', changes: { [step]: value } } : { action: 'unclear' };
 }
 

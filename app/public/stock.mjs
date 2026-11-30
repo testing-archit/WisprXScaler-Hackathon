@@ -27,7 +27,9 @@ export function parseStock(words, code = 'hi') {
   let qty = null;
   for (let i = 0; i < tokens.length && qty == null; i++)
     for (let j = Math.min(tokens.length, i + 4); j > i; j--) {
-      const n = spokenNumber(tokens.slice(i, j).join(' '), code) ?? spokenNumber(tokens.slice(i, j).join(' '), 'en');
+      const phrase = tokens.slice(i, j).join(' ');
+      // Hindi number words count whatever language is set.
+      const n = spokenNumber(phrase, code) ?? spokenNumber(phrase, 'hi') ?? spokenNumber(phrase, 'en');
       if (Number.isInteger(n) && n > 0) {
         qty = n;
         break;

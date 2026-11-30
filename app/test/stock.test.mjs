@@ -10,6 +10,7 @@ test('spoken stock sentences in Hindi, Hinglish and English', () => {
   assert.deepEqual(parseStock('Received 20 ORS packets', 'en'), { kind: 'received', item: 'ors', qty: 20, person: null });
   assert.deepEqual(parseStock('Anita ko do nischay kit diye'), { kind: 'given', item: 'pregKit', qty: 2, person: 'home-2' });
   assert.deepEqual(parseStock('kitna stock hai'), { kind: 'query' });
+  assert.deepEqual(parseStock('stock mein pachas calcium ki goli aayi', 'en'), { kind: 'received', item: 'calcium', qty: 50, person: null });
   assert.equal(parseStock('Rekha Devi, BP 140 by 90'), null);
   assert.deepEqual(parseStock('iron ki goli di'), { kind: 'given', item: 'ifa', qty: null });
 });
