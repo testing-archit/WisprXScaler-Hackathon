@@ -52,12 +52,19 @@ async function transcribe(req, url) {
   try {
     const audio = await body(req, (lang === 'auto' ? 12 : 180) * 32000 + 44);
     checkAudio(audio);
+    const started = Date.now(),
+      seconds = ((audio.length - 44) / 32000).toFixed(1);
+    // Operational log only: never the transcript or audio.
+    const log = (engine, outcome) =>
+      console.log(`speech lang=${lang} audio=${seconds}s engine=${engine} ${outcome} ${Date.now() - started}ms`);
     if (available.sarvam && url.searchParams.get('local') !== '1') {
       try {
         const parts = [];
         for (const chunk of splitRecording(audio)) parts.push(await sarvamTranscript(chunk, lang));
+        log('sarvam', 'ok');
         return { ...parts[0], text: parts.map((part) => part.text).join(' ') };
       } catch (err) {
+        log('sarvam', err.status === 422 ? 'unclear' : 'failed:' + (err.provider || err.name));
         if (err.status === 422) throw err;
       }
     }

@@ -13,16 +13,32 @@ async function sarvam(endpoint, body, asJson = false) {
     body: asJson ? JSON.stringify(body) : body,
     signal: AbortSignal.timeout(10000),
   });
-  if (!response.ok) throw new Error('Provider returned ' + response.status);
+  if (!response.ok)
+    throw Object.assign(new Error('Provider returned ' + response.status), { provider: response.status });
   return response.json();
 }
-export async function sarvamTranscript(audio, lang) {
+// Telling Saaras the language the ASHA chose is far more accurate than letting
+// it guess, especially for short, code-mixed phrases like "BP ek sau chalis".
+// Language detection ("auto") is only for the first-run welcome.
+async function saaras(audio, code) {
   const form = new FormData();
   form.set('file', new Blob([audio], { type: 'audio/wav' }), 'visit.wav');
-  form.set('model', 'saaras:v4');
+  form.set('model', process.env.SARVAM_STT_MODEL || 'saaras:v4');
   form.set('mode', 'transcribe');
-  form.set('language_code', 'unknown');
-  const { transcript, language_code } = await sarvam('speech-to-text', form);
+  form.set('language_code', code);
+  return sarvam('speech-to-text', form);
+}
+export async function sarvamTranscript(audio, lang) {
+  const code = lang === 'auto' ? 'unknown' : languagePack(lang).speechCode;
+  let result;
+  try {
+    result = await saaras(audio, code);
+  } catch (err) {
+    // A language the model does not list yet: fall back to detection.
+    if (err.provider !== 400 || code === 'unknown') throw err;
+    result = await saaras(audio, 'unknown');
+  }
+  const { transcript, language_code } = result;
   if (!transcript?.trim()) throw Object.assign(Error('Unclear speech'), { status: 422 });
   return { text: transcript.trim(), engine: 'Sarvam', detected: language_code?.split('-')[0] };
 }
@@ -37,7 +53,7 @@ export async function sarvamReadback(text, lang) {
     {
       text,
       language_code: lang + '-IN',
-      model: 'bulbul:v3',
+      model: process.env.SARVAM_TTS_MODEL || 'bulbul:v3',
       speaker: 'priya',
       // Numbers, dates and English words are normalised before synthesis, so
       // "140/90" and "Hb 9.5" are read the way a person would say them.
@@ -110,6 +126,8 @@ export async function suggest(text, code = 'hi') {
     contents: [{ role: 'user', parts: [{ text }] }],
     generationConfig: {
       temperature: 0,
+      // Low thinking keeps the strongest Flash model under ~3 s for a visit.
+      thinkingConfig: { thinkingLevel: process.env.GEMINI_THINKING || 'low' },
       responseMimeType: 'application/json',
       responseSchema: {
         type: 'ARRAY',
@@ -126,7 +144,9 @@ export async function suggest(text, code = 'hi') {
     },
   };
   const res = await fetch(
-    'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' +
+      (process.env.GEMINI_MODEL || 'gemini-3.8-flash') +
+      ':generateContent',
     {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'x-goog-api-key': geminiKey },
