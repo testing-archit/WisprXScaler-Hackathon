@@ -69,6 +69,7 @@ const strings = {
   confirmAssign: ['Assign this to the ASHA? Say yes or no.', 'क्या यह काम आशा को सौंपें? हाँ या नहीं बोलिए।'],
   taskNotAssigned: ['Not assigned. You can edit the fields below.', 'काम नहीं सौंपा गया। नीचे बदल सकते हैं।'],
   exportRch: ['Export for RCH entry', 'आरसीएच प्रविष्टि के लिए निर्यात'],
+  taskLocal: ['Saved on device, sends when connected', 'फ़ोन में सुरक्षित, कनेक्शन मिलने पर भेजा जाएगा'],
   offlinePlan: [
     'Showing the saved plan. Connect to check for new assignments.',
     'सुरक्षित योजना दिखाई जा रही है। नए कार्यों के लिए कनेक्ट करें।',

@@ -95,14 +95,26 @@ export function careRegister(db) {
       if (existing.action !== action || existing.due !== due)
         throw problem(409, 'A different task already exists for this visit.');
     },
-    complete(space, id) {
-      const row = db
-        .prepare(
-          `UPDATE followups SET completed_at=COALESCE(completed_at,?)
+    // A task closed offline carries the time the ASHA closed it. That time is
+    // kept when it falls between assignment and now; otherwise the server time is used.
+    complete(space, id, at) {
+      const task = db
+        .prepare('SELECT assigned_at FROM followups WHERE space=? AND visit_id=?')
+        .get(space, id);
+      if (!task) throw problem(404, 'Task unavailable.');
+      const now = new Date();
+      const claimed = typeof at === 'string' ? new Date(at) : null;
+      const when =
+        claimed &&
+        Number.isFinite(claimed.getTime()) &&
+        claimed <= new Date(now.getTime() + 5 * 60000) &&
+        claimed >= new Date(task.assigned_at)
+          ? claimed
+          : now;
+      db.prepare(
+        `UPDATE followups SET completed_at=COALESCE(completed_at,?)
         WHERE space=? AND visit_id=?`,
-        )
-        .run(new Date().toISOString(), space, id);
-      if (!row.changes) throw problem(404, 'Task unavailable.');
+      ).run(when.toISOString(), space, id);
     },
   };
 }

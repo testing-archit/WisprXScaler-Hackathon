@@ -213,7 +213,16 @@ export async function registerApi(req, res, url, space) {
     return json(res, 200, { assigned: true });
   }
   if (url.pathname === '/api/follow-up/complete' && req.method === 'POST') {
-    care.complete(space, url.searchParams.get('id'));
+    let at;
+    const raw = await body(req, 500);
+    if (raw.length) {
+      try {
+        at = JSON.parse(raw).at;
+      } catch {
+        throw fail(400, 'Invalid completion.');
+      }
+    }
+    care.complete(space, url.searchParams.get('id'), at);
     return json(res, 200, { completed: true });
   }
   if (url.pathname === '/api/review' && req.method === 'POST') {

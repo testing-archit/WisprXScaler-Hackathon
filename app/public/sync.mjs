@@ -40,11 +40,18 @@ async function loadRegister() {
       map.set(event.visitId, mergeReferral(map.get(event.visitId), event));
   const reviews = await items(idkey('review'));
   for (const id of reviews) if (map.has(id)) map.set(id, { ...map.get(id), reviewed: true });
+  const closed = await items(idkey('taskDone'));
+  for (const { id, at } of closed) {
+    const v = map.get(id);
+    if (v?.followUp && !v.followUp.completedAt)
+      map.set(id, { ...v, followUp: { ...v.followUp, completedAt: at }, taskPending: true });
+  }
   state.pendingCount =
     state.confirmed.length +
     queued.length +
     referralQueue.length +
     reviews.length +
+    closed.length +
     state.recordings.filter((r) => !r.text).length;
   state.visits = [...map.values()].sort((a, b) => b.at.localeCompare(a.at));
 }
@@ -84,8 +91,17 @@ async function syncRegister(force) {
       const reviews = await items(idkey('review'));
       for (const id of reviews)
         await api('review?id=' + encodeURIComponent(id), { method: 'POST' });
+      const closed = await items(idkey('taskDone'));
+      for (const { id, at } of closed)
+        await api('follow-up/complete?id=' + encodeURIComponent(id), {
+          method: 'POST',
+          body: JSON.stringify({ at }),
+        });
       const remote = await api('visits');
       await put(idkey('cache'), remote);
+      for (const { id } of closed)
+        if (remote.some((v) => v.id === id && v.followUp?.completedAt))
+          await remove(idkey('taskDone', id));
       for (const id of reviews)
         if (remote.some((v) => v.id === id && v.reviewed)) await remove(idkey('review', id));
       for (const v of state.confirmed)

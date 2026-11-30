@@ -121,8 +121,16 @@ test('isolated registers, idempotent sync, acknowledgement and durable restart',
     assert.equal(entry.evaluation.highestSeverity, 'prompt_review');
     assert.equal(entry.followUp.action, task.action);
     assert.equal(entry.followUp.completedAt, null);
+    // A completion made offline keeps its device time; a future time is replaced.
+    const closedAt = new Date(Date.now() - 1000).toISOString();
+    assert.equal(
+      (await request('follow-up/complete?id=' + visit.id, 'POST', { at: closedAt })).status,
+      200,
+    );
     assert.equal((await request('follow-up/complete?id=' + visit.id, 'POST')).status, 200);
-    assert.ok((await (await request('visits')).json()).find((v) => v.id === visit.id).followUp.completedAt);
+    assert.equal((await request('follow-up/complete?id=' + crypto.randomUUID(), 'POST')).status, 404);
+    const done = (await (await request('visits')).json()).find((v) => v.id === visit.id).followUp;
+    assert.ok(done.completedAt >= done.assignedAt && done.completedAt <= new Date().toISOString());
     assert.equal(entries.find((v) => v.id === visit.id).reviewed, true);
     assert.equal((await (await request('visits', 'GET', undefined, other)).json()).length, 30);
   } finally {

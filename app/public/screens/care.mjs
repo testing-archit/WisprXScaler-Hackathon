@@ -13,10 +13,12 @@ import {
   person,
   dayText,
   when,
+  idkey,
   $,
 } from '../state.mjs';
 import { panel, rows, workerVisits } from './home.mjs';
 import { api, sync } from '../sync.mjs';
+import { put } from '../storage.mjs';
 import { speak } from '../audio.mjs';
 import { listenOnce } from '../voice/one-shot.mjs';
 import { saidYes } from '../tasks.mjs';
@@ -69,7 +71,12 @@ export function handover(visit, flagged) {
       dayText(task.due) +
       '</p>' +
       (task.completedAt
-        ? '<p>' + ct('completed') + ' · ' + when(task.completedAt) + '</p>'
+        ? '<p>' +
+          ct('completed') +
+          ' · ' +
+          when(task.completedAt) +
+          (visit.taskPending ? ' · ' + ct('taskLocal') : '') +
+          '</p>'
         : state.page !== 'supervisor'
           ? action('completeTask', ct('done'), 'check')
           : '') +
@@ -126,19 +133,17 @@ export function taskPanels() {
 
 export async function updateTask(complete) {
   const id = state.activeVisit;
-  const data = complete
-    ? undefined
-    : Object.fromEntries(new FormData($('assignTask')));
-  await api(
-    'follow-up' +
-      (complete ? '/complete' : '') +
-      '?id=' +
-      encodeURIComponent(id),
-    {
-      method: 'POST',
-      body: data && JSON.stringify(data),
-    },
-  );
+  if (complete) {
+    // Saved on the device first, so closing a task works without a network.
+    await put(idkey('taskDone', id), { id, at: new Date().toISOString() });
+    await sync();
+    return;
+  }
+  const data = Object.fromEntries(new FormData($('assignTask')));
+  await api('follow-up?id=' + encodeURIComponent(id), {
+    method: 'POST',
+    body: JSON.stringify(data),
+  });
   await sync();
 }
 
