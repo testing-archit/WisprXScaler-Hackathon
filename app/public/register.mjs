@@ -2,7 +2,7 @@ import { findFlags } from './rules.config.mjs';
 import { validateExtra } from './visit-types.mjs';
 import { demoWorkers, practiceHouseholds } from './demo-data.mjs';
 import { careSigns } from './i18n/care.mjs';
-import { practiceDetails } from './seed-history.mjs';
+import { practiceDetails, latestBabyWeight } from './seed-history.mjs';
 export const workers = demoWorkers.map((w) => w.name);
 const entries = [
   ['Rekha Devi', 'रेखा देवी', 'Rampur', 0],
@@ -150,7 +150,7 @@ export function seedVisits(base = new Date()) {
       person: p.id,
       at: date.toISOString(),
       type: i % 6 === 5 ? 'pnc' : 'anc',
-      extra: i % 6 === 5 ? { babyWeight: 3.2, babyTemperature: 36.6 } : {},
+      extra: i % 6 === 5 ? { babyWeight: latestBabyWeight(i), babyTemperature: 36.6 } : {},
       month: i % 6 === 5 ? null : 3 + (i % 6),
       systolic: i === 1 ? 148 : 112 + (i % 4) * 4,
       diastolic: i === 1 ? 94 : 72 + (i % 3) * 2,

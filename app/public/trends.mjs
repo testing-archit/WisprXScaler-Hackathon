@@ -1,4 +1,5 @@
 import { ancSchedule, gestationAt } from './pregnancy.mjs';
+import { newbornFindings } from './hbnc.mjs';
 
 // Risk across visits, not just in the latest one. Each finding names the visits
 // it rests on and the numbers behind it, so a reader can check the reasoning.
@@ -98,6 +99,8 @@ export function trendFindings(visits, household = {}, now = new Date()) {
         add('birthPlan', 'watch', [], { week });
     }
   }
+  // After delivery, the newborn's home visits and weight.
+  if (household.birthDate) found.push(...newbornFindings(visits, household, now));
   return found.sort((a, b) => rank[a.severity] - rank[b.severity]);
 }
 
