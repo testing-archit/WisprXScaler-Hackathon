@@ -43,3 +43,12 @@ test('a woman with no LMP is not counted as on or off the ANC track', () => {
   assert.equal(s.ancTracked, false);
   assert.equal(s.active, true);
 });
+
+test('newborns are counted with their home-visit record and risks', () => {
+  const a = blockAnalytics(households, visits, { now });
+  assert.equal(a.kpis.newborns, 5);
+  assert.equal(a.kpis.hbncOnTrack, 80); // one mother missed the day-28 visit
+  const newborn = a.byGroup.find((g) => g.group === 'newborn');
+  assert.ok(newborn.count >= 3);
+  assert.equal(drillDown(a, { kind: 'newborn' }).length, 5);
+});

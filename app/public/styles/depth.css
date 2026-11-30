@@ -170,6 +170,10 @@
   font-size: 12px;
   color: var(--muted);
 }
+.anc-steps.hbnc-steps {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  margin-bottom: 14px;
+}
 .anc-steps {
   list-style: none;
   padding: 0;
@@ -415,7 +419,8 @@
   }
 }
 @media (max-width: 660px) {
-  .anc-steps {
+  .anc-steps,
+  .anc-steps.hbnc-steps {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .preg-week {

@@ -9,6 +9,7 @@ import { icon } from '../icons.mjs';
 import { speak } from '../audio.mjs';
 import { recordedBy } from './home.mjs';
 import { lineChart } from './chart.mjs';
+import { hbncSchedule, babyAgeDays } from '../hbnc.mjs';
 import { counselLog } from './counsel.mjs';
 
 const dt = (key, values) => depthText(state.language, key, values);
@@ -29,6 +30,8 @@ export function motherSummary(h, now = new Date()) {
   const findings = trendFindings(visits, h, now);
   const flags = latest ? findFlags(latest) : [];
   const schedule = h.lmp && !delivered ? ancSchedule(h.lmp, visits, now) : [];
+  const hbnc = h.birthDate ? hbncSchedule(h.birthDate, visits, now) : [];
+  const babyDays = h.birthDate ? babyAgeDays(h.birthDate, now) : null;
   return {
     h,
     visits,
@@ -39,6 +42,8 @@ export function motherSummary(h, now = new Date()) {
     findings,
     flags,
     schedule,
+    hbnc,
+    babyDays,
     severity: worst(latest ? highestSeverity(latest) : null, trendSeverity(findings)),
   };
 }
@@ -51,7 +56,10 @@ export const severityChip = (level) =>
   '</span>';
 
 function weekText(s) {
-  if (s.delivered) return dt('delivered');
+  if (s.delivered)
+    return s.babyDays != null
+      ? dt('babyDays', { n: s.babyDays }) + ' · HBNC ' + s.hbnc.filter((c) => c.status === 'done').length + '/6'
+      : dt('delivered');
   if (!s.gestation) return dt('noLmpShort');
   return dt('weeksPregnant', { w: s.gestation.weeks, d: s.gestation.days });
 }
@@ -98,7 +106,66 @@ export function womenList() {
 }
 
 // ---------- Profile page ----------
+function newbornCard(s) {
+  const h = s.h;
+  const steps = s.hbnc
+    .map(
+      (c) =>
+        '<li class="anc-step ' +
+        c.status +
+        '"><span class="anc-dot">' +
+        (c.status === 'done' ? icon('check') : c.day) +
+        '</span><div><strong>' +
+        escape(dt('hbncDay', { n: c.day })) +
+        '</strong><small>' +
+        escape(dayText(c.date)) +
+        '</small></div><em>' +
+        escape(dt(c.status)) +
+        (c.atDay != null ? ' · ' + escape(dt('atDay', { n: c.atDay })) : '') +
+        '</em></li>',
+    )
+    .join('');
+  const weights = s.visits
+    .filter((v) => v.type === 'pnc' && Number.isFinite(v.extra?.babyWeight))
+    .map((v) => ({ x: babyAgeDays(h.birthDate, v.at) ?? 0, y: v.extra.babyWeight, at: dayText(isoDay(v.at)) }));
+  if (Number.isFinite(h.birthWeight)) weights.unshift({ x: 0, y: h.birthWeight, at: dayText(h.birthDate) });
+  return (
+    '<section class="panel preg-card"><div class="preg-head"><div><p class="preg-week">' +
+    escape(dt('newbornCard', { n: s.babyDays })) +
+    '</p><p class="sub">' +
+    escape(dt('bornOn', { date: dayText(h.birthDate), bw: h.birthWeight ?? '—' })) +
+    '</p></div>' +
+    severityChip(s.severity) +
+    '</div></section><section class="panel"><div class="panel-head"><h2>' +
+    dt('hbncSchedule') +
+    '</h2></div><ol class="anc-steps hbnc-steps">' +
+    steps +
+    '</ol>' +
+    (weights.length >= 2
+      ? '<figure class="trend-chart">' +
+        '<figcaption>' +
+        escape(dt('babyWeightChart')) +
+        '</figcaption>' +
+        lineChart([{ name: dt('babyWeightChart'), color: 'var(--rose-600)', points: weights }], {
+          min: Math.floor(Math.min(...weights.map((w) => w.y)) * 10 - 3) / 10,
+          max: Math.ceil(Math.max(...weights.map((w) => w.y)) * 10 + 3) / 10,
+          limits: Number.isFinite(h.birthWeight)
+            ? [
+                { y: h.birthWeight, label: dt('birthLine') },
+                { y: Math.round(h.birthWeight * 0.9 * 100) / 100, label: '−10%' },
+              ]
+            : [],
+          unit: 'kg',
+          xLabel: dt('dayAxis'),
+        }) +
+        '</figure>'
+      : '') +
+    '</section>'
+  );
+}
+
 function pregnancyCard(s) {
+  if (s.delivered && s.h.birthDate) return newbornCard(s);
   if (s.delivered)
     return '<section class="panel preg-card"><h2>' + dt('delivered') + '</h2></section>';
   if (!s.gestation)

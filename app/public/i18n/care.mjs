@@ -78,6 +78,7 @@ const strings = {
   briefUrgent: ['{n} urgent, contact first: {list}.', '{n} तत्काल, पहले संपर्क करें: {list}।'],
   briefOverdue: ['{n} follow-ups overdue: {list}.', '{n} फ़ॉलो-अप में देर: {list}।'],
   briefTasks: ['{n} follow-ups due today: {list}.', 'आज के {n} फ़ॉलो-अप: {list}।'],
+  briefNewborns: ['{n} newborn visits due: {list}.', '{n} नवजात विज़िट करनी हैं: {list}।'],
   briefVisits: ['{n} home visits due: {list}.', '{n} घरों में जाना है: {list}।'],
   briefClear: ['Nothing is due today.', 'आज कुछ बाकी नहीं है।'],
   overdue: ['Overdue', 'देर'],

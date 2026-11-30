@@ -18,7 +18,7 @@ test('briefing orders urgent, overdue, today and visits, naming each woman once'
   const parts = briefingParts(visits, now);
   assert.deepEqual(
     Object.fromEntries(Object.entries(parts).map(([k, l]) => [k, l.map((v) => v.id)])),
-    { urgent: ['u'], overdue: ['o'], tasks: ['t'], homes: ['h'] },
+    { urgent: ['u'], overdue: ['o'], tasks: ['t'], newborns: [], homes: ['h'] },
   );
   const text = briefingText(parts, { name: 'Sunita', lang: 'hi', nameOf: (v) => v.person });
   assert.equal(

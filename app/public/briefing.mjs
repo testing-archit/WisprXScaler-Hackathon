@@ -3,6 +3,8 @@ import { careText } from './i18n/care.mjs';
 import { priorityList } from './planner.mjs';
 import { planDate, unresolvedUrgent } from './screening.mjs';
 import { openTasks } from './tasks.mjs';
+import { households } from './register.mjs';
+import { hbncSchedule } from './hbnc.mjs';
 
 // The ASHA's day in priority order: unresolved urgent cases, overdue
 // follow-ups, follow-ups due today, then home visits due. A woman appears
@@ -20,8 +22,17 @@ export function briefingParts(visits, now = new Date()) {
   const open = openTasks(visits);
   const overdue = take(open.filter((v) => v.followUp.due < today));
   const tasks = take(open.filter((v) => v.followUp.due === today));
+  // Newborns whose HBNC home visit window is open today.
+  const people = [...new Set(visits.map((v) => v.person))];
+  const newborns = take(
+    people
+      .map((id) => households.find((h) => h.id === id))
+      .filter((h) => h?.birthDate)
+      .filter((h) => hbncSchedule(h.birthDate, visits.filter((v) => v.person === h.id), now).some((c) => c.status === 'due'))
+      .map((h) => visits.filter((v) => v.person === h.id).sort((a, b) => b.at.localeCompare(a.at))[0]),
+  );
   const homes = take(priorityList(visits, 'today', now));
-  return { urgent, overdue, tasks, homes };
+  return { urgent, overdue, tasks, newborns, homes };
 }
 
 const fill = (text, values) => text.replace(/\{(\w+)\}/g, (_, k) => values[k] ?? '');
@@ -37,6 +48,8 @@ export function briefingText(parts, { name, lang, nameOf }) {
     lines.push(say('briefOverdue', { n: parts.overdue.length, list: withAction(parts.overdue) }));
   if (parts.tasks.length)
     lines.push(say('briefTasks', { n: parts.tasks.length, list: withAction(parts.tasks) }));
+  if (parts.newborns?.length)
+    lines.push(say('briefNewborns', { n: parts.newborns.length, list: names(parts.newborns) }));
   if (parts.homes.length)
     lines.push(say('briefVisits', { n: parts.homes.length, list: names(parts.homes) }));
   if (lines.length === 1) lines.push(say('briefClear'));

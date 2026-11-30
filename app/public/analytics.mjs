@@ -1,6 +1,7 @@
 import { findFlags, highestSeverity } from './rules.config.mjs';
 import { trendFindings, trendSeverity } from './trends.mjs';
 import { ancSchedule } from './pregnancy.mjs';
+import { hbncSchedule } from './hbnc.mjs';
 import { planDate } from './screening.mjs';
 
 // Block-level figures for the ANM or PHC medical officer, computed from the
@@ -17,6 +18,7 @@ export const riskGroups = {
   ancGap: ['ancMissed', 'pastDue'],
   nutrition: ['weightLow', 'weightJump', 'ironRepeated'],
   history: ['age', 'caesarean', 'stillbirth'],
+  newborn: ['newbornLoss', 'newbornNotRegained', 'hbncMissed', 'lowBirthWeight', 'babyHeat', 'notFeeding', 'fastBreathing', 'jaundice', 'cord', 'feedingProblem'],
 };
 const groupOf = (id) => Object.keys(riskGroups).find((g) => riskGroups[g].includes(id)) || null;
 
@@ -28,6 +30,7 @@ export function womanStatus(h, visits, now = new Date()) {
   const flagIds = latest ? findFlags(latest).map((r) => r.id) : [];
   const schedule = h.lmp && !delivered ? ancSchedule(h.lmp, mine, now) : [];
   const hbReadings = mine.filter((v) => Number.isFinite(v.hb));
+  const hbnc = h.birthDate ? hbncSchedule(h.birthDate, mine, now) : [];
   return {
     id: h.id,
     village: h.village,
@@ -41,6 +44,8 @@ export function womanStatus(h, visits, now = new Date()) {
     ancMissed: schedule.filter((c) => c.status === 'missed').length,
     ancTracked: schedule.length > 0,
     latestHb: hbReadings.at(-1)?.hb ?? null,
+    newborn: hbnc.length > 0,
+    hbncMissed: hbnc.filter((c) => c.status === 'missed').length,
   };
 }
 
@@ -67,8 +72,12 @@ export function blockAnalytics(households, visits, { now = new Date(), worker = 
     };
   });
 
+  const newborns = women.filter((w) => w.newborn);
   const byGroup = Object.keys(riskGroups)
-    .map((group) => ({ group, count: active.filter((w) => w.groups.includes(group)).length }))
+    .map((group) => ({
+      group,
+      count: (group === 'newborn' ? newborns : active).filter((w) => w.groups.includes(group)).length,
+    }))
     .sort((a, b) => b.count - a.count);
 
   // Visits per week for the last eight weeks, oldest first; weeks end on today.
@@ -114,6 +123,8 @@ export function blockAnalytics(households, visits, { now = new Date(), worker = 
       openTasks: openTasks.length,
       overdueTasks: openTasks.filter((v) => v.followUp.due < today).length,
       referralsReached: women.flatMap((w) => w.visits).filter((v) => ['reached', 'seen'].includes(v.referral)).length,
+      newborns: newborns.length,
+      hbncOnTrack: pct(newborns.filter((w) => !w.hbncMissed).length, newborns.length),
       referralsOpen: women.flatMap((w) => w.visits).filter((v) => v.referral === 'referred').length,
     },
     byVillage,
@@ -127,7 +138,8 @@ export function blockAnalytics(households, visits, { now = new Date(), worker = 
 export function drillDown(analytics, { kind, value }) {
   const pick = {
     village: (w) => w.active && w.village === value && (w.severity === 'urgent' || w.severity === 'review'),
-    group: (w) => w.active && w.groups.includes(value),
+    group: (w) => (value === 'newborn' ? w.newborn : w.active) && w.groups.includes(value),
+    newborn: (w) => w.newborn,
     worker: (w) => w.worker === value && w.active,
     highRisk: (w) => w.active && (w.severity === 'urgent' || w.severity === 'review'),
     ancMissed: (w) => w.active && w.ancMissed > 0,

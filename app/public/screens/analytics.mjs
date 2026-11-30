@@ -51,6 +51,7 @@ export function analyticsView() {
     kpi(k.highRisk, dt('kHighRisk'), dt('kUrgent', { n: k.urgent }), 'highRisk', k.highRisk ? 'alert' : '') +
     kpi(k.ancOnTrack == null ? '—' : k.ancOnTrack + '%', dt('kAnc'), dt('kAncSub'), 'ancMissed') +
     kpi(k.anaemia == null ? '—' : k.anaemia + '%', dt('kAnaemia'), dt('kSevere', { n: k.severeAnaemia }), 'anaemia', k.severeAnaemia ? 'alert' : '') +
+    kpi(k.hbncOnTrack == null ? '—' : k.hbncOnTrack + '%', dt('kHbnc'), dt('kNewborns') + ': ' + k.newborns, 'newborn') +
     kpi(k.awaitingReview, dt('kAwaiting'), '', '') +
     kpi(k.openTasks, dt('kTasks'), dt('kOverdue', { n: k.overdueTasks }), '', k.overdueTasks ? 'alert' : '') +
     kpi(k.referralsReached, dt('kReferrals'), dt('kReferralsSub', { n: k.referralsOpen }), '') +
