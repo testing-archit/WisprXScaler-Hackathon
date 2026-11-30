@@ -205,3 +205,8 @@ dialog::backdrop {
 }
 
 /* ---------- Responsive ---------- */
+.alert-message {
+  white-space: pre-wrap;
+  font: inherit;
+  margin: 0 0 12px;
+}

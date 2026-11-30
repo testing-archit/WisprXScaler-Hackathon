@@ -33,6 +33,8 @@ import { evaluateVisit } from '../screening.mjs';
 import { taskIntent, taskFor, openTasks, saidYes } from '../tasks.mjs';
 import { briefingIntent } from '../briefing.mjs';
 import { playBriefing } from '../screens/briefing.mjs';
+import { alertIntent } from '../anm-alert.mjs';
+import { openAlert, alertFor } from '../screens/anm-alert.mjs';
 import { updateTask } from '../screens/care.mjs';
 import { careText } from '../i18n/care.mjs';
 import { listenOnce } from './one-shot.mjs';
@@ -132,6 +134,10 @@ async function processWords(words, correction = false, autoRead = true) {
       referral(visit, referralStatus, true);
       return;
     }
+  }
+  if (!correction && alertIntent(words)) {
+    openAlert(alertFor(words), true);
+    return;
   }
   if (!correction && briefingIntent(words)) {
     playBriefing();
