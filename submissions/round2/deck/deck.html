@@ -1,0 +1,326 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>ASHA Saathi · Pitch deck</title><style>
+@font-face{font-family:DM;src:url(dm-sans.woff2) format('woff2');font-weight:100 1000}
+@page{size:1280px 720px;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#2b2231;--muted:#6d6474;--rose:#c2306a;--rose7:#9f2456;--rose1:#fde8f1;--rose05:#fff6fa;--line:#f0e1e8;--line2:#e6cfda;--green:#19634f;--greenbg:#def1e7;--amber:#8a5a00;--amberbg:#fff3d6;--red:#b3261e}
+body{font-family:DM,'Noto Sans Devanagari','Kohinoor Devanagari',sans-serif;color:var(--ink)}
+.s{width:1280px;height:720px;position:relative;overflow:hidden;page-break-after:always;background:linear-gradient(180deg,#fff 0%,#fffafc 100%)}
+.s::before{content:'';position:absolute;inset:0;background:radial-gradient(700px 380px at 0% 0%,#fde8f180,transparent 70%);pointer-events:none}
+.top{position:absolute;top:34px;left:64px;right:64px;display:flex;justify-content:space-between;align-items:center;font-size:15px;font-weight:650;color:var(--rose7);letter-spacing:.02em}
+.top .b{display:flex;align-items:center;gap:8px;color:var(--ink)}
+.top .b img{width:22px;height:22px;border-radius:6px}
+.foot{position:absolute;bottom:26px;left:64px;right:64px;display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px}
+h1{position:absolute;top:78px;left:64px;right:64px;font-size:40px;line-height:1.12;letter-spacing:-1px;font-weight:700}
+.c{position:absolute;top:196px;left:64px;right:64px;bottom:70px}
+.src{font-size:11.5px;color:var(--muted);line-height:1.4}
+.k{font-size:13px;font-weight:700;color:var(--rose7);text-transform:uppercase;letter-spacing:.06em}
+b{font-weight:700}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 1px 2px #9f245608,0 18px 40px -26px #9f245640}
+.pill{display:inline-block;padding:4px 11px;border-radius:999px;font-size:12.5px;font-weight:650}
+.p-g{background:var(--greenbg);color:var(--green)}.p-a{background:var(--amberbg);color:var(--amber)}.p-r{background:var(--rose1);color:var(--rose7)}
+.grid{display:grid;gap:18px}
+.stat .n{font-size:44px;font-weight:700;letter-spacing:-1.5px;color:var(--rose7);line-height:1}
+.stat .l{font-size:15px;margin-top:6px;line-height:1.35}
+.shot{border-radius:22px;overflow:hidden;border:6px solid #2b2231;box-shadow:0 30px 60px -30px #50203a88;background:#000}
+.shot img{display:block;width:100%}
+table{border-collapse:collapse;width:100%}
+th{font-size:12.5px;text-align:left;color:var(--muted);font-weight:650;padding:0 10px 8px 0;border-bottom:1px solid var(--line2)}
+td{font-size:14px;padding:9px 10px 9px 0;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.35}
+.y{color:var(--green);font-weight:700}.no{color:#b9aab3}.half{color:var(--amber);font-weight:700}
+ul.t{list-style:none}
+ul.t li{position:relative;padding-left:18px;font-size:15.5px;line-height:1.42;margin-bottom:8px}
+ul.t li::before{content:'';position:absolute;left:0;top:9px;width:7px;height:7px;border-radius:2px;background:var(--rose)}
+.hi{font-family:'Noto Sans Devanagari','Kohinoor Devanagari',DM,sans-serif}
+</style></head><body>
+
+<!-- 1 TITLE -->
+<section class="s" style="background:radial-gradient(900px 600px at 0% 0%,#fbd5e6 0%,transparent 60%),radial-gradient(700px 500px at 100% 100%,#ffe9dc 0%,transparent 60%),#fff6fa">
+  <div style="position:absolute;left:72px;top:70px;width:600px">
+    <div style="display:flex;align-items:center;gap:14px;font-weight:700;font-size:26px"><img src="favicon.svg" style="width:54px;height:54px;border-radius:15px;box-shadow:0 12px 26px -12px #c2306aaa">ASHA Saathi</div>
+    <div class="pill" style="margin-top:34px;background:#fff;border:1px solid #f9d2e2;color:var(--rose7);font-size:15px;padding:7px 15px">Voice-first field register for India's ASHA health workers</div>
+    <div style="margin-top:22px;font-size:56px;line-height:1.04;letter-spacing:-2px;font-weight:700">Speak the home visit. Saathi fills the register.</div>
+    <div class="hi" style="margin-top:18px;font-size:24px;color:var(--rose7);font-weight:600">बोलिए, साथी रजिस्टर भरेगा और पढ़कर सुनाएगा।</div>
+    <div style="margin-top:34px;font-size:16px;line-height:1.7;color:var(--muted)">
+      <b style="color:var(--ink)">Live:</b> ashasaathi.architgupta.tech &nbsp;·&nbsp; <b style="color:var(--ink)">Code:</b> github.com/testing-archit/WisprXScaler-Hackathon<br>
+      Archit &amp; Vedant · Scaler × Wispr Flow · India Runs on Voice · Healthcare access
+    </div>
+  </div>
+  <div class="shot" style="position:absolute;right:70px;top:60px;width:270px;transform:rotate(3deg)"><img src="card.jpg"></div>
+  <div class="shot" style="position:absolute;right:300px;top:150px;width:230px;transform:rotate(-4deg)"><img src="profile.jpg"></div>
+</section>
+
+<!-- 2 PROBLEM -->
+<section class="s">
+  <div class="top"><span>01 · The problem</span><span class="b"><img src="favicon.svg">ASHA Saathi</span></div>
+  <h1>A danger sign heard at the doorstep reaches the ANM weeks later, as a line in a paper register.</h1>
+  <div class="c grid" style="grid-template-columns:1.05fr 1fr;gap:34px">
+    <div class="card" style="padding:24px 26px">
+      <div class="k">One visit, today</div>
+      <p style="font-size:17px;line-height:1.5;margin-top:10px">Sunita, an ASHA in Bihar, visits Rekha, seven months pregnant. BP <b>140/90</b>, swollen feet: two warning signs of pre-eclampsia.</p>
+      <div style="display:grid;grid-template-columns:auto 1fr;gap:9px 14px;margin-top:16px;font-size:15px;line-height:1.35">
+        <span class="pill p-r">Evening</span><span>Writes it in one of several paper registers.</span>
+        <span class="pill p-r">Later</span><span>Copies the same data again into a government app or portal.</span>
+        <span class="pill p-a">~3 weeks</span><span>The ANM reads it at the monthly meeting. No one added up the two signs.</span>
+      </div>
+      <p class="src" style="margin-top:16px">Workers at sub-centres keep 7–15 registers and spend about 2 hours a day on records (BMC Health Services Research, 2010). ASHAs report entering the same data in apps and on paper (New Lines, Ideas for India). The 3-week figure is our estimate, to be confirmed in interviews.</p>
+    </div>
+    <div class="grid" style="grid-template-columns:1fr 1fr;gap:16px;align-content:start">
+      <div class="card stat" style="padding:18px 20px"><div class="n">10.4 lakh</div><div class="l">ASHAs document home visits across India</div></div>
+      <div class="card stat" style="padding:18px 20px"><div class="n">88</div><div class="l">maternal deaths per 1 lakh births. UP 141, MP 142, Odisha 153</div></div>
+      <div class="card stat" style="padding:18px 20px"><div class="n">52.2%</div><div class="l">of pregnant women are anaemic. Bihar: 63.1%</div></div>
+      <div class="card stat" style="padding:18px 20px"><div class="n">47%</div><div class="l">of maternal deaths in India are from haemorrhage, which anaemia makes worse</div></div>
+      <p class="src" style="grid-column:1/-1">Sources: PIB/MoHFW factsheet (ASHAs, 2026); SRS 2021–23 (MMR); NFHS-5 (anaemia); Million Death Study, 1997–2020 (causes, PMC9292773).</p>
+    </div>
+  </div>
+  <div class="foot"><span>Field register for maternal and newborn home visits</span><span>2</span></div>
+</section>
+
+<!-- 3 INSIGHT / WHY VOICE -->
+<section class="s">
+  <div class="top"><span>02 · Insight</span><span class="b"><img src="favicon.svg">ASHA Saathi</span></div>
+  <h1>ASHAs already report their visits out loud. We record what she would say anyway.</h1>
+  <div class="c grid" style="grid-template-columns:repeat(4,1fr);gap:18px;bottom:120px">
+    <div class="card" style="padding:20px"><div class="k">Problem &amp; user</div><p style="font-size:15.5px;line-height:1.45;margin-top:10px">ASHAs, 25–45, on low-cost Android phones, many uncomfortable typing. Their records drive incentives, so they cannot skip them.</p></div>
+    <div class="card" style="padding:20px"><div class="k">Frequency</div><p style="font-size:15.5px;line-height:1.45;margin-top:10px">Several home visits every day, each written and then copied again. ASHAs serve about 1,000 people each.</p></div>
+    <div class="card" style="padding:20px"><div class="k">Why voice</div><p style="font-size:15.5px;line-height:1.45;margin-top:10px">Hands and attention belong to the family. Speech carries dialect and numbers the way people say them: <span class="hi"><b>“ek sau chalis by nabbe”</b></span> = 140/90.</p></div>
+    <div class="card" style="padding:20px"><div class="k">Today's workaround</div><p style="font-size:15.5px;line-height:1.45;margin-top:10px">Paper registers, then typed forms in RCH/ANMOL-style apps. Proven behaviour, so we make it easier rather than replace it.</p></div>
+  </div>
+  <div style="position:absolute;left:64px;right:64px;bottom:70px;display:flex;gap:16px;align-items:center" class="card">
+    <div style="padding:16px 22px;font-size:17px;line-height:1.45"><b>Voice out builds trust:</b> <span class="hi">“BP 140 by 90, yeh zyada hai. Sahi hai?”</span> The spoken readback catches mishearing before it becomes a medical record. Nothing saves until she says <b class="hi">“haan”</b>.</div>
+  </div>
+  <div class="foot"><span>Framed on Wispr Flow's four questions: problem and user · frequency and scale · why voice · alternatives</span><span>3</span></div>
+</section>
+
+<!-- 4 PRODUCT FLOW -->
+<section class="s">
+  <div class="top"><span>03 · The product</span><span class="b"><img src="favicon.svg">ASHA Saathi</span></div>
+  <h1>Speak, hear it back, confirm. The risk check runs the moment she says “haan”.</h1>
+  <div class="c" style="display:grid;grid-template-columns:repeat(3,1fr);gap:40px;top:180px">
+    <div><div class="shot" style="height:300px"><img src="listen.jpg" style="margin-top:-150px"></div>
+      <div class="k" style="margin-top:16px">1 · Speak</div><p style="font-size:15px;line-height:1.42;margin-top:5px">One breath, code-mixed: <span class="hi">“Rekha Devi, saatvan mahina, BP ek sau tees by nabbe, pairon mein soojan…”</span></p></div>
+    <div><div class="shot" style="height:300px"><img src="card.jpg" style="margin-top:-150px"></div>
+      <div class="k" style="margin-top:16px">2 · Hear it back, correct by voice</div><p style="font-size:15px;line-height:1.42;margin-top:5px">Fields fill and are read aloud. <span class="hi">“Nahi, BP 140 by 90”</span> changes only that field. Unsaid values stay blank.</p></div>
+    <div><div class="shot" style="height:300px"><img src="flagged.jpg" style="margin-top:-10px"></div>
+      <div class="k" style="margin-top:16px">3 · Confirm, flag, hand over</div><p style="font-size:15px;line-height:1.42;margin-top:5px">Plain-code rules from government high-risk criteria flag <b>BP ≥140/90 with swelling</b>. The ANM gets it the same day; 108 is one tap away.</p></div>
+  </div>
+  <div class="foot"><span>Real screens from the live app, Hindi interface. Fictional practice households.</span><span>4</span></div>
+</section>
+
+<!-- 5 ANM + BEYOND ANC -->
+<section class="s">
+  <div class="top"><span>04 · Supervisor and the rest of her day</span><span class="b"><img src="favicon.svg">ASHA Saathi</span></div>
+  <h1>The ANM sees every flagged visit with its reason, and asks the queue by voice.</h1>
+  <div class="c grid" style="grid-template-columns:1.25fr 1fr;gap:34px;top:180px">
+    <div><div style="border-radius:16px;overflow:hidden;border:1px solid var(--line2);box-shadow:0 30px 60px -34px #50203a88"><img src="queue.jpg" style="display:block;width:100%"></div>
+      <p style="font-size:14.5px;line-height:1.45;margin-top:14px;color:var(--muted)">Filter by village, ASHA, reason and referral status. Acknowledge, assign a follow-up back to the ASHA, export CSV in RCH entry order. <span class="hi">“Aaj ki report”</span> reads the day aloud.</p></div>
+    <div class="grid" style="grid-template-columns:1fr 1fr;gap:12px;align-content:start">
+      <div class="card" style="padding:14px 16px"><b style="font-size:15px">Antenatal, newborn, immunisation</b><p class="src" style="font-size:12.5px;margin-top:4px">Separate visit forms; pregnancy month from LMP</p></div>
+      <div class="card" style="padding:14px 16px"><b style="font-size:15px">NCD screening (CBAC)</b><p class="src" style="font-size:12.5px;margin-top:4px">Scores the checklist, refers TB signs</p></div>
+      <div class="card" style="padding:14px 16px"><b style="font-size:15px">Whole household</b><p class="src hi" style="font-size:12.5px;margin-top:4px">“Rekha ke pati Ramesh, 48 saal, jodo”</p></div>
+      <div class="card" style="padding:14px 16px"><b style="font-size:15px">Child growth</b><p class="src" style="font-size:12.5px;margin-top:4px">Spoken weight vs WHO weight-for-age</p></div>
+      <div class="card" style="padding:14px 16px"><b style="font-size:15px">Ask Saathi</b><p class="src" style="font-size:12.5px;margin-top:4px">Guideline answers from a checked set only</p></div>
+      <div class="card" style="padding:14px 16px"><b style="font-size:15px">Stock &amp; family planning</b><p class="src hi" style="font-size:12.5px;margin-top:4px">“30 iron ki goli di”</p></div>
+      <div class="card" style="padding:14px 16px"><b style="font-size:15px">WhatsApp voice notes</b><p class="src" style="font-size:12.5px;margin-top:4px">Share a note into the app; same checks</p></div>
+      <div class="card" style="padding:14px 16px"><b style="font-size:15px">Today's plan, spoken</b><p class="src hi" style="font-size:12.5px;margin-top:4px">“Kal kiske ghar jaana hai?”</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>Every entry uses the same readback and confirmation. NCD thresholds and guideline answers need clinical review.</span><span>5</span></div>
+</section>
+
+<!-- 6 VOICE DESIGN -->
+<section class="s">
+  <div class="top"><span>05 · Voice design</span><span class="b"><img src="favicon.svg">ASHA Saathi</span></div>
+  <h1>Built for how India actually talks: mixed languages, spoken numbers, noisy courtyards.</h1>
+  <div class="c grid" style="grid-template-columns:1fr 1fr;gap:34px">
+    <div class="card" style="padding:22px 24px">
+      <div class="k">Indian number parser, tested</div>
+      <table style="margin-top:12px">
+        <tr><th>She says</th><th>Saathi records</th></tr>
+        <tr><td class="hi">ek sau chalis by nabbe</td><td><b>BP 140/90</b></td></tr>
+        <tr><td class="hi">saade nau</td><td><b>Hb 9.5</b></td></tr>
+        <tr><td class="hi">dedh</td><td><b>1.5</b></td></tr>
+        <tr><td class="hi">saatvan mahina</td><td><b>Month 7</b></td></tr>
+        <tr><td class="hi">BP 400 by 90</td><td><span class="pill p-a">Asked again, never saved silently</span></td></tr>
+      </table>
+      <p class="src" style="margin-top:12px">Part of 2,558 automated tests. Number words use AI4Bharat's Indic number data.</p>
+    </div>
+    <ul class="t" style="padding-top:4px">
+      <li><b>Code-mixed speech</b> in 22 Indian languages + English (Sarvam Saaras); Hindi, Bhojpuri, Marathi, Odia and more in the menu.</li>
+      <li><b>Spoken readback</b> in 10 Indian languages + English (Sarvam Bulbul), device voice otherwise.</li>
+      <li><b>Voice commands everywhere:</b> <span class="hi">haan · nahi · dobara bolo · ruko · peeche jao</span>.</li>
+      <li><b>Asks only for what is missing:</b> <span class="hi">“BP kitna tha?”</span> Unclear audio gets <span class="hi">“ek baar phir boliye”</span>, not a guess.</li>
+      <li><b>Offline first:</b> recordings and visits stay on the phone and sync when the network returns. Recordings up to 3 minutes.</li>
+      <li><b>Detects her language</b> from one spoken sentence on first use.</li>
+    </ul>
+  </div>
+  <div class="foot"><span>Coverage from Sarvam's model documentation, Nov 2026.</span><span>6</span></div>
+</section>
+
+<!-- 7 ARCHITECTURE -->
+<section class="s">
+  <div class="top"><span>06 · Architecture</span><span class="b"><img src="favicon.svg">ASHA Saathi</span></div>
+  <h1>AI turns speech into text. Plain code decides risk. A human confirms every record.</h1>
+  <svg style="position:absolute;left:64px;top:186px" width="1152" height="400" viewBox="0 0 1152 400" font-family="DM, sans-serif">
+    <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#9f2456"/></marker></defs>
+    <!-- phone -->
+    <rect x="0" y="10" width="330" height="380" rx="22" fill="#fff6fa" stroke="#e6cfda"/>
+    <text x="20" y="42" font-size="15" font-weight="700" fill="#9f2456">ASHA's phone · installable PWA</text>
+    <g font-size="14" fill="#2b2231">
+      <rect x="20" y="60" width="290" height="48" rx="12" fill="#fff" stroke="#f0e1e8"/><text x="36" y="89">Mic → AudioWorklet recorder (WAV)</text>
+      <rect x="20" y="118" width="290" height="48" rx="12" fill="#fff" stroke="#f0e1e8"/><text x="36" y="147">Hindi number parser + field rules</text>
+      <rect x="20" y="176" width="290" height="48" rx="12" fill="#fff" stroke="#f0e1e8"/><text x="36" y="205">Readback → “haan” confirmation</text>
+      <rect x="20" y="234" width="290" height="48" rx="12" fill="#def1e7" stroke="#b9dfca"/><text x="36" y="263">High-risk rules (editable config)</text>
+      <rect x="20" y="292" width="290" height="48" rx="12" fill="#fff" stroke="#f0e1e8"/><text x="36" y="321">IndexedDB outbox · service worker</text>
+    </g>
+    <text x="20" y="372" font-size="12.5" fill="#6d6474">Works offline after first load</text>
+    <!-- server -->
+    <rect x="410" y="10" width="330" height="380" rx="22" fill="#fff" stroke="#e6cfda"/>
+    <text x="430" y="42" font-size="15" font-weight="700" fill="#9f2456">Server · Node 24 + SQLite</text>
+    <g font-size="14" fill="#2b2231">
+      <rect x="430" y="60" width="290" height="48" rx="12" fill="#fff6fa" stroke="#f0e1e8"/><text x="446" y="89">/api/speech · splits long audio</text>
+      <rect x="430" y="118" width="290" height="48" rx="12" fill="#fff6fa" stroke="#f0e1e8"/><text x="446" y="147">/api/readback · /api/translate</text>
+      <rect x="430" y="176" width="290" height="48" rx="12" fill="#fff6fa" stroke="#f0e1e8"/><text x="446" y="205">Register sync · confirmed audio</text>
+      <rect x="430" y="234" width="290" height="48" rx="12" fill="#fff6fa" stroke="#f0e1e8"/><text x="446" y="263">ANM queue · RCH-order CSV export</text>
+      <rect x="430" y="292" width="290" height="48" rx="12" fill="#fff6fa" stroke="#f0e1e8"/><text x="446" y="321">API keys stay server-side only</text>
+    </g>
+    <text x="430" y="372" font-size="12.5" fill="#6d6474">Docker Compose · Caddy HTTPS · GCP Mumbai</text>
+    <!-- providers -->
+    <g font-size="14" fill="#2b2231">
+      <rect x="820" y="10" width="332" height="86" rx="16" fill="#fff" stroke="#e6cfda"/><text x="840" y="42" font-weight="700">Sarvam AI</text><text x="840" y="66" font-size="13" fill="#6d6474">Saaras v4 speech-to-text · Bulbul v3</text><text x="840" y="84" font-size="13" fill="#6d6474">readback · Sarvam-Translate</text>
+      <rect x="820" y="110" width="332" height="86" rx="16" fill="#fff" stroke="#e6cfda"/><text x="840" y="142" font-weight="700">whisper.cpp (offline container)</text><text x="840" y="166" font-size="13" fill="#6d6474">Key-free fallback when the API</text><text x="840" y="184" font-size="13" fill="#6d6474">is down or out of quota</text>
+      <rect x="820" y="210" width="332" height="86" rx="16" fill="#fff" stroke="#e6cfda"/><text x="840" y="242" font-weight="700">Google Gemini 3.1 Flash-Lite</text><text x="840" y="266" font-size="13" fill="#6d6474">Optional: suggests missed fields; each</text><text x="840" y="284" font-size="13" fill="#6d6474">number must match the transcript</text>
+      <rect x="820" y="310" width="332" height="80" rx="16" fill="#fff6fa" stroke="#e6cfda" stroke-dasharray="5 5"/><text x="840" y="342" font-weight="700">Next: Bhashini · IndicConformer</text><text x="840" y="364" font-size="13" fill="#6d6474">Sovereign and self-hosted options</text>
+    </g>
+    <g stroke="#9f2456" stroke-width="2" fill="none" marker-end="url(#a)">
+      <path d="M330 84 H425"/><path d="M425 142 H335" /><path d="M330 316 H425"/>
+      <path d="M740 84 H815"/><path d="M740 100 C780 100 780 152 815 152"/><path d="M740 210 C780 210 780 252 815 252"/>
+    </g>
+    <text x="345" y="76" font-size="12" fill="#6d6474">audio</text><text x="345" y="134" font-size="12" fill="#6d6474">text, voice</text><text x="345" y="308" font-size="12" fill="#6d6474">confirmed</text>
+  </svg>
+  <div class="foot"><span>No AI sets severity. Rules: BP ≥140/90, Hb &lt;7 (warning &lt;11), swelling with high BP, bleeding, fits, age &lt;18 or &gt;35, previous C-section.</span><span>7</span></div>
+</section>
+
+<!-- 8 ALTERNATIVES -->
+<section class="s">
+  <div class="top"><span>07 · Alternatives</span><span class="b"><img src="favicon.svg">ASHA Saathi</span></div>
+  <h1>Other tools give her a form to type, a chatbot to ask, or messages to forward.</h1>
+  <div class="c" style="top:186px">
+    <table>
+      <tr><th style="width:24%">Today</th><th style="width:28%">What it does</th><th>Voice captures the record</th><th>Spoken readback</th><th>Works offline</th><th>For the ASHA</th></tr>
+      <tr><td><b>Paper registers</b></td><td>Several registers per worker, copied again later</td><td class="no">No</td><td class="no">No</td><td class="y">Yes</td><td class="y">Yes</td></tr>
+      <tr><td><b>RCH portal / ANMOL</b> (MoHFW)</td><td>Name-based tracking; ANMOL is a tablet app for ANMs</td><td class="no">No, typed</td><td class="no">No</td><td class="half">Partly</td><td class="half">ANM-first</td></tr>
+      <tr><td><b>Khushi Baby CHIP</b> (Rajasthan)</td><td>ASHA/ANM apps, due lists; ASHABot answers voice questions</td><td class="half">Q&amp;A only</td><td class="no">No</td><td class="y">Yes</td><td class="y">Yes</td></tr>
+      <tr><td><b>Kilkari / mMitra</b></td><td>Recorded voice messages pushed to pregnant women</td><td class="no">No, outbound</td><td class="no">n/a</td><td class="y">Phone call</td><td class="no">Mothers</td></tr>
+      <tr><td><b>ImTeCHO, mSakhi, CommCare</b></td><td>State and NGO form apps for community health workers</td><td class="no">No, typed</td><td class="no">No</td><td class="y">Yes</td><td class="y">Yes</td></tr>
+      <tr style="background:var(--rose05)"><td><b style="color:var(--rose7)">ASHA Saathi</b></td><td>Spoken visit → checked record → same-day ANM review</td><td class="y">Yes</td><td class="y">Yes, then “haan”</td><td class="y">Yes</td><td class="y">Yes</td></tr>
+    </table>
+    <p class="src" style="margin-top:14px">Sources: MoHFW RCH/ANMOL briefs; UNICEF; Yale Institute for Global Health and Microsoft Research (ASHABot, arXiv 2409.10913); ARMMAN; PMC6020234 (ImTeCHO). We aim to feed RCH and ANMOL, not replace them: the export already follows RCH entry order.</p>
+  </div>
+  <div class="foot"><span>Inertia (paper) is the real competitor. We keep her habit of speaking and remove the copying.</span><span>8</span></div>
+</section>
+
+<!-- 9 MARKET & MODEL -->
+<section class="s">
+  <div class="top"><span>08 · Market and business model</span><span class="b"><img src="favicon.svg">ASHA Saathi</span></div>
+  <h1>The state health mission pays. The ASHA never does.</h1>
+  <div class="c grid" style="grid-template-columns:1fr 1fr 1fr;gap:18px;top:170px">
+    <div class="card" style="padding:22px;background:var(--rose1);border-color:#f9d2e2"><div class="k">TAM</div><div class="stat"><div class="n" style="margin-top:8px">₹374 cr/yr</div><div class="l">10.4 lakh ASHAs × ₹300 a month. Plus ~2 lakh ANMs and 1.69 lakh sub-centres as the review layer.</div></div></div>
+    <div class="card" style="padding:22px"><div class="k">SAM</div><div class="stat"><div class="n" style="margin-top:8px">High-focus states</div><div class="l">UP, Bihar, MP, Rajasthan, Odisha, Chhattisgarh: highest MMR, Hindi-belt languages we already support.</div></div></div>
+    <div class="card" style="padding:22px"><div class="k">First customer</div><div class="stat"><div class="n" style="margin-top:8px">1 block</div><div class="l">~30 ASHAs and their ANM at one PHC in Bihar, then the district (~₹1.1 lakh a year per block).</div></div></div>
+    <div class="card" style="padding:20px 22px;grid-column:1/3"><div class="k">Who pays, and how</div>
+      <ul class="t" style="margin-top:10px">
+        <li>State NHM, as an <b>“IT interventions”</b> line in its yearly Programme Implementation Plan. Assam's district budgets already carry a “Development of ASHA Mobile App” line.</li>
+        <li>States already buy ASHA hardware: Meghalaya spent ₹15 crore on 7,419 tablets (~₹20,000 each). Software at ₹300 a month is a small add-on.</li>
+      </ul></div>
+    <div class="card" style="padding:20px 22px"><div class="k">Price</div><p style="font-size:15px;line-height:1.45;margin-top:8px"><b>₹300 per ASHA per month</b> covers speech services (~₹190), hosting and support. Free during the pilot.</p></div>
+  </div>
+  <p class="src" style="position:absolute;left:64px;right:64px;bottom:62px">Sources: NHM PIP Guidance Note FY2026-27; NHM Assam district budget 2024-26; Digital Health News (Meghalaya tablets); Health Dynamics of India 2022-23. Price and SAM are our estimates to test with a district health society.</p>
+  <div class="foot"><span>One block adopts, and every ASHA under it follows.</span><span>9</span></div>
+</section>
+
+<!-- 10 DEPENDENCIES & COSTS -->
+<section class="s">
+  <div class="top"><span>09 · Dependencies, costs and risks</span><span class="b"><img src="favicon.svg">ASHA Saathi</span></div>
+  <h1>About ₹1.5 of speech services per visit, and every dependency has a fallback.</h1>
+  <div class="c" style="top:180px">
+    <table>
+      <tr><th style="width:15%">Dependency</th><th style="width:30%">Cost</th><th style="width:30%">Risk</th><th>Fallback</th></tr>
+      <tr><td><b>Sarvam Saaras</b><br><span class="src">speech-to-text</span></td><td>₹0.49 per minute; a visit is ~45 s ≈ <b>₹0.40</b></td><td>Price changes, quota, outages</td><td>Offline whisper.cpp in Docker; Bhashini (free, MeitY) next</td></tr>
+      <tr><td><b>Sarvam Bulbul v3</b><br><span class="src">readback</span></td><td>₹3 per 1K characters; ~350 chars ≈ <b>₹1.05</b></td><td>Only 10 Indian languages + English</td><td>Device voice (free); Bulbul v4 Flash at ₹2/1K</td></tr>
+      <tr><td><b>Gemini 3.1 Flash-Lite</b></td><td>Fractions of a paisa per visit; optional</td><td>Paid-tier pricing can change</td><td>Off by default; local rules fill fields</td></tr>
+      <tr><td><b>Hosting</b></td><td>One e2-medium in Mumbai ≈ ₹2,500 a month serves a pilot block</td><td>Single server</td><td>Docker Compose redeploys anywhere; data stays in India</td></tr>
+      <tr><td><b>Phone + data</b></td><td>ASHA's own or state-issued phone</td><td>Cheap phones, patchy network</td><td>Offline queue; installable PWA, no app store</td></tr>
+      <tr><td><b>Official record</b></td><td>No licence fee</td><td>If not accepted, ASHAs double-enter and drop it</td><td>RCH-order export from day one; block officer backing</td></tr>
+    </table>
+    <div style="display:flex;gap:16px;margin-top:16px">
+      <div class="card" style="padding:12px 18px;font-size:15px"><b>Per ASHA:</b> ~125 visits a month × ₹1.5 ≈ <b>₹190 a month</b>, under 6% of her ₹3,500 fixed monthly incentive.</div>
+    </div>
+  </div>
+  <p class="src" style="position:absolute;left:64px;right:64px;bottom:62px">Sarvam pricing page (excl. GST), checked 30 Nov 2026; Google AI Studio pricing; GCP e2-medium asia-south1 list price; ASHA incentive raised to ₹3,500 (parliamentary reply, Jul 2025). Visit length and count are our estimates.</p>
+  <div class="foot"><span>Downstream dependencies</span><span>10</span></div>
+</section>
+
+<!-- 11 GTM -->
+<section class="s">
+  <div class="top"><span>10 · Go-to-market and rollout</span><span class="b"><img src="favicon.svg">ASHA Saathi</span></div>
+  <h1>Earn adoption at one health centre, then sell to the state through the plan it already funds.</h1>
+  <div class="c" style="top:186px">
+    <div class="grid" style="grid-template-columns:repeat(4,1fr);gap:16px">
+      <div class="card" style="padding:18px"><span class="pill p-r">Week 0</span><h3 style="font-size:18px;margin:10px 0 6px">Watch real visits</h3><p style="font-size:14.5px;line-height:1.42">3–5 ASHAs and one ANM. Time the paperwork, collect consented local speech.</p></div>
+      <div class="card" style="padding:18px"><span class="pill p-r">8 weeks · free</span><h3 style="font-size:18px;margin:10px 0 6px">One block pilot</h3><p style="font-size:14.5px;line-height:1.42">Up to 30 ASHAs under a non-financial technical-partner agreement, the model Khushi Baby used in Rajasthan.</p></div>
+      <div class="card" style="padding:18px"><span class="pill p-a">Gate</span><h3 style="font-size:18px;margin:10px 0 6px">Prove it worked</h3><p style="font-size:14.5px;line-height:1.42">Median entry &lt;2 min · ≥90% field match with ANM spot checks · high-risk to ANM in &lt;24 h · 80% weekly use in week 8.</p></div>
+      <div class="card" style="padding:18px"><span class="pill p-g">Scale</span><h3 style="font-size:18px;margin:10px 0 6px">District, then state</h3><p style="font-size:14.5px;line-height:1.42">State NHM PIP line, procured through NHM empanelment or GeM. ABHA and RCH integration on the roadmap.</p></div>
+    </div>
+    <div class="grid" style="grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px">
+      <div style="padding:4px 2px"><div class="k">Who signs</div><p style="font-size:15px;line-height:1.45;margin-top:6px">Pilot: block medical officer and district programme manager. Scale: state NHM mission director.</p></div>
+      <div style="padding:4px 2px"><div class="k">Super-spreaders</div><p style="font-size:15px;line-height:1.45;margin-top:6px">ANMs and block community mobilisers. They run the monthly ASHA meetings and feel the reporting delay most.</p></div>
+      <div style="padding:4px 2px"><div class="k">Channel</div><p style="font-size:15px;line-height:1.45;margin-top:6px">Onboard at the monthly PHC meeting: 20 minutes, one sample visit each. No app store, no typing.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>Targets are proposals. Partner recruitment, usability interviews and clinical validation are still ahead of us.</span><span>11</span></div>
+</section>
+
+<!-- 12 SAFETY / REGULATION -->
+<section class="s">
+  <div class="top"><span>11 · Safety, privacy and regulation</span><span class="b"><img src="favicon.svg">ASHA Saathi</span></div>
+  <h1>The main risk is a wrong number in a health record. Three guards stand in its way.</h1>
+  <div class="c grid" style="grid-template-columns:repeat(3,1fr);gap:18px;bottom:190px">
+    <div class="card" style="padding:20px"><div class="k">1 · She confirms</div><p style="font-size:15.5px;line-height:1.45;margin-top:8px">Nothing saves until she hears the readback and says <span class="hi"><b>“haan”</b></span>. 130 misheard as 140 is caught by ear.</p></div>
+    <div class="card" style="padding:20px"><div class="k">2 · Implausible is asked</div><p style="font-size:15.5px;line-height:1.45;margin-top:8px">BP 400/90 or month 14 is always questioned. Gemini suggestions must match words in the transcript.</p></div>
+    <div class="card" style="padding:20px"><div class="k">3 · Rules, not AI</div><p style="font-size:15.5px;line-height:1.45;margin-top:8px">Risk flags come from published government criteria in plain code. Saathi refers; the ANM and doctor decide.</p></div>
+  </div>
+  <div class="grid" style="position:absolute;left:64px;right:64px;bottom:70px;grid-template-columns:1fr 1fr;gap:18px">
+    <div class="card" style="padding:16px 20px"><b>DPDP Act 2023 and Rules 2025</b><p style="font-size:14px;line-height:1.45;margin-top:6px;color:var(--muted)">Most duties apply from about May 2027. We plan consent at registration, data stored in India, keys server-side, no analytics on patient data, role-based access before any field use.</p></div>
+    <div class="card" style="padding:16px 20px"><b>CDSCO medical device software guidance (Jul 2026)</b><p style="font-size:14px;line-height:1.45;margin-top:6px;color:var(--muted)">Risk flagging may count as decision support. We position Saathi as a record and referral tool applying published criteria, and will get a classification review before the pilot.</p></div>
+  </div>
+  <div class="foot"><span>Today: fictional practice register, shared demo link, no real patient data.</span><span>12</span></div>
+</section>
+
+<!-- 13 CLOSE -->
+<section class="s" style="background:radial-gradient(900px 600px at 0% 0%,#fbd5e6 0%,transparent 60%),radial-gradient(700px 500px at 100% 100%,#ffe9dc 0%,transparent 60%),#fff6fa">
+  <div class="top"><span>12 · What we built, and what we need</span><span class="b"><img src="favicon.svg">ASHA Saathi</span></div>
+  <h1>Working today, live on the web, starting with one command.</h1>
+  <div class="c grid" style="grid-template-columns:1fr 1fr;gap:34px">
+    <div>
+      <div class="grid" style="grid-template-columns:1fr 1fr;gap:14px">
+        <div class="card stat" style="padding:16px 18px"><div class="n" style="font-size:36px">2,558</div><div class="l">automated tests, run on every push</div></div>
+        <div class="card stat" style="padding:16px 18px"><div class="n" style="font-size:36px">23</div><div class="l">speech languages incl. English, 30 menu choices</div></div>
+        <div class="card stat" style="padding:16px 18px"><div class="n" style="font-size:36px">0 keys</div><div class="l">needed to run: <b>docker compose up</b></div></div>
+        <div class="card stat" style="padding:16px 18px"><div class="n" style="font-size:36px">Live</div><div class="l">HTTPS on GCP Mumbai, deploys after CI passes</div></div>
+      </div>
+      <p style="font-size:15px;line-height:1.5;margin-top:18px"><b>Built with</b> Sarvam AI, Google Gemini, whisper.cpp and AI4Bharat number data. Transcripts can also be dictated with <b>Wispr Flow</b>.</p>
+    </div>
+    <div class="card" style="padding:22px 24px">
+      <div class="k">Our ask</div>
+      <ul class="t" style="margin-top:12px">
+        <li><b>One block</b>: introductions to a block medical officer or district programme manager in Bihar or UP.</li>
+        <li><b>3–5 ASHAs and an ANM</b> to watch real visits and record consented speech.</li>
+        <li><b>A clinician</b> to review our high-risk thresholds.</li>
+        <li><b>Speech credits</b> for an 8-week, 30-ASHA pilot (~₹6,000 a month).</li>
+      </ul>
+      <p style="font-size:15px;margin-top:16px;line-height:1.6"><b>ashasaathi.architgupta.tech</b><br>github.com/testing-archit/WisprXScaler-Hackathon<br>Archit &amp; Vedant</p>
+    </div>
+  </div>
+  <div class="foot"><span>Proven (she already speaks the visit) → Better (no copying, same-day review) → New (a spoken, checked health record)</span><span>13</span></div>
+</section>
+</body></html>
