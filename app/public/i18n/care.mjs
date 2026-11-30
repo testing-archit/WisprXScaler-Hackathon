@@ -21,6 +21,10 @@ const strings = {
   generalSwelling: ['Generalized swelling', 'पूरे शरीर पर सूजन'],
   heavyBleeding: ['Heavy bleeding', 'अधिक रक्तस्राव'],
   severeUpperPain: ['Severe upper abdominal pain', 'पेट के ऊपरी भाग में तेज़ दर्द'],
+  registerReview: [
+    'A register rule needs ANM review · See the flagged reason below.',
+    'रजिस्टर का एक नियम एएनएम जाँच माँगता है · नीचे कारण देखें।',
+  ],
   checkIron: [
     'Follow up on iron tablet use.',
     'आयरन की गोली लेने के बारे में अगली मुलाकात में पूछें।',

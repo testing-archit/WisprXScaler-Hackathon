@@ -22,7 +22,13 @@ export const ct = (key) => careText(state.language, key);
 
 export function screeningCard(visit, confirmed) {
   const assessment = visit.evaluation || evaluateVisit(visit);
-  const actions = [...new Set(assessment.triggers.map((t) => t.actionKey))];
+  const register = assessment.registerFlags || [];
+  const actions = [
+    ...(assessment.highestSeverity === 'urgent' ? ['contactNow'] : []),
+    ...assessment.triggers.map((t) => t.actionKey),
+    ...(register.some((f) => f.severity === 'prompt_review') ? ['registerReview'] : []),
+  ];
+  const unique = [...new Set(actions)];
   return (
     '<section class="screening-card ' +
     (assessment.highestSeverity === 'urgent' ? 'urgent' : '') +
@@ -31,7 +37,7 @@ export function screeningCard(visit, confirmed) {
     ' <small>' +
     escape(assessment.rulePackId) +
     '</small></h3><ul>' +
-    actions.map((k) => '<li>' + ct(k) + '</li>').join('') +
+    unique.map((k) => '<li>' + ct(k) + '</li>').join('') +
     '</ul></section>'
   );
 }
