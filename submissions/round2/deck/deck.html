@@ -10,16 +10,16 @@ body{font-family:DM,'Noto Sans Devanagari','Kohinoor Devanagari',sans-serif;colo
 .brand{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:var(--muted)}
 .brand img{width:20px;height:20px;border-radius:5px}
 h1{font-size:44px;line-height:1.08;letter-spacing:-1.4px;font-weight:700;margin-top:12px;max-width:1080px}
-.bd{flex:1;min-height:0;margin-top:30px;display:flex;flex-direction:column}
+.bd{flex:1;min-height:0;margin-top:26px;display:flex;flex-direction:column;justify-content:center}
 .ft{display:flex;justify-content:space-between;gap:30px;border-top:1px solid var(--line);padding-top:10px;margin-top:18px;font-size:11.5px;color:var(--muted);line-height:1.4}
 .ft span:last-child{flex:none}
 .big{font-size:64px;font-weight:700;letter-spacing:-2.5px;line-height:.95;color:var(--rose7)}
 .lab{font-size:18px;line-height:1.35;margin-top:8px}
 .p{font-size:19px;line-height:1.45}
 .sm{font-size:16px;line-height:1.45;color:var(--muted)}
-.hi{font-family:'Noto Sans Devanagari','Kohinoor Devanagari',DM,sans-serif}
+.hi{font-family:DM,'Noto Sans Devanagari','Kohinoor Devanagari',sans-serif}
 .row{display:flex;gap:40px}
-.bd.row{flex-direction:row}
+.bd.row{flex-direction:row;align-items:center}
 .col{flex:1;min-width:0}
 .rule{border-top:2px solid var(--ink);padding-top:14px}
 .rule.r{border-color:var(--rose)}
@@ -106,13 +106,13 @@ ul.t li::before{content:'';position:absolute;left:0;top:10px;width:9px;height:9p
 <section class="s">
   <div class="hd"><span class="kick">03 · Product</span><span class="brand"><img src="favicon.svg">ASHA Saathi</span></div>
   <h1>Speak, hear it back, confirm. The risk check runs on “haan”.</h1>
-  <div class="bd row" style="gap:44px">
-    <div class="col"><div class="phone" style="height:300px"><img src="listen.jpg" style="margin-top:-150px"></div>
-      <div class="n" style="margin-top:16px">1 · SPEAK</div><p class="sm" style="margin-top:4px;color:var(--ink)">One breath, mixed Hindi and English. Recordings up to 3 minutes, offline too.</p></div>
-    <div class="col"><div class="phone" style="height:300px"><img src="card.jpg" style="margin-top:-150px"></div>
-      <div class="n" style="margin-top:16px">2 · HEAR IT BACK</div><p class="sm" style="margin-top:4px;color:var(--ink)">Fields are read aloud. <span class="hi">“Nahi, BP 140 by 90”</span> fixes just that field. Unsaid stays blank.</p></div>
-    <div class="col"><div class="phone" style="height:300px"><img src="flagged.jpg" style="margin-top:-10px"></div>
-      <div class="n" style="margin-top:16px">3 · CONFIRM AND FLAG</div><p class="sm" style="margin-top:4px;color:var(--ink)">Government high-risk rules flag BP ≥140/90 with swelling. The ANM sees it the same day.</p></div>
+  <div class="bd row" style="gap:30px">
+    <div class="col" style="display:flex;gap:18px;align-items:center"><div class="phone" style="width:196px;flex:none"><img src="listen.jpg"></div>
+      <div><div class="n">1 · SPEAK</div><p class="sm" style="margin-top:6px;color:var(--ink)">One breath, mixed Hindi and English. Up to 3 minutes, offline too.</p></div></div>
+    <div class="col" style="display:flex;gap:18px;align-items:center"><div class="phone" style="width:196px;flex:none"><img src="card.jpg"></div>
+      <div><div class="n">2 · HEAR IT BACK</div><p class="sm" style="margin-top:6px;color:var(--ink)">Fields are read aloud. <span class="hi">“Nahi, BP 140 by 90”</span> fixes just that field.</p></div></div>
+    <div class="col" style="display:flex;gap:18px;align-items:center"><div class="phone" style="width:196px;flex:none"><img src="flagged.jpg"></div>
+      <div><div class="n">3 · CONFIRM, FLAG</div><p class="sm" style="margin-top:6px;color:var(--ink)">Government rules flag BP ≥140/90 with swelling. The ANM sees it the same day.</p></div></div>
   </div>
   <div class="ft"><span>Real screens from the live app, Hindi interface, fictional practice household.</span><span>4</span></div>
 </section>
@@ -122,7 +122,7 @@ ul.t li::before{content:'';position:absolute;left:0;top:10px;width:9px;height:9p
   <div class="hd"><span class="kick">04 · Supervisor and beyond pregnancy</span><span class="brand"><img src="favicon.svg">ASHA Saathi</span></div>
   <h1>The ANM sees every flagged visit with its reason, and can ask the queue by voice.</h1>
   <div class="bd row" style="gap:44px">
-    <div style="flex:1.35"><div style="border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 60px -30px #24122b66"><img src="queue.jpg" style="display:block;width:100%"></div>
+    <div style="flex:1.25"><div style="border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 60px -30px #24122b66"><img src="queue.jpg" style="display:block;width:100%"></div>
       <p class="sm" style="margin-top:14px">Filter by village, worker and reason · acknowledge · assign a follow-up · export in RCH entry order · <span class="hi">“Aaj ki report”</span> reads the day aloud.</p></div>
     <div style="flex:1">
       <div class="tag">The same voice flow covers</div>
@@ -218,13 +218,13 @@ ul.t li::before{content:'';position:absolute;left:0;top:10px;width:9px;height:9p
   <div class="hd"><span class="kick">07 · Ecosystem</span><span class="brand"><img src="favicon.svg">ASHA Saathi</span></div>
   <h1>Built on India's language AI stack, ready to scale with partners.</h1>
   <div class="bd">
-    <div style="display:flex;align-items:center;gap:28px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px 28px">
-      <div class="tag" style="margin:0;flex:none">Running in production today</div>
+    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px 26px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px 24px">
+      <div class="tag" style="margin:0;flex:none">In production today</div>
       <img src="sarvam-wordmark-black.svg" alt="Sarvam AI" style="height:24px">
       <span style="font-size:17px;font-weight:700;white-space:nowrap">Google Gemini API</span>
       <span style="font-size:17px;font-weight:700;white-space:nowrap">whisper.cpp</span>
-      <span style="font-size:17px;font-weight:700;white-space:nowrap">AI4Bharat number data</span>
-      <span style="font-size:17px;font-weight:700;white-space:nowrap">Google Cloud, Mumbai</span>
+      <span style="font-size:17px;font-weight:700;white-space:nowrap">AI4Bharat</span>
+      <span style="font-size:17px;font-weight:700;white-space:nowrap">Google Cloud</span>
     </div>
     <table class="tight" style="margin-top:18px">
       <tr><th style="width:22%">Partnership we are pursuing</th><th style="width:46%">What collaboration unlocks</th><th>Outcome</th></tr>
@@ -353,7 +353,7 @@ ul.t li::before{content:'';position:absolute;left:0;top:10px;width:9px;height:9p
       <div style="border-top:2px solid #f6a9c8;padding-top:12px"><div class="big" style="font-size:52px">0 keys</div><div class="lab" style="color:#e6cfda">to run: <b style="color:#fff">docker compose up</b></div></div>
       <div style="border-top:2px solid #f6a9c8;padding-top:12px"><div class="big" style="font-size:52px">Live</div><div class="lab" style="color:#e6cfda">HTTPS, deploys after CI passes</div></div>
     </div>
-    <div class="col" style="background:#ffffff12;border:1px solid #ffffff26;border-radius:22px;padding:26px 30px">
+    <div class="col" style="background:#ffffff12;border:1px solid #ffffff26;border-radius:22px;padding:26px 30px;align-self:center">
       <div class="kick">Our ask</div>
       <ul class="t" style="margin-top:16px">
         <li style="color:#fff">An introduction to <b>one block</b> in Bihar or UP</li>
