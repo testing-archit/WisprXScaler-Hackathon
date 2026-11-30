@@ -40,8 +40,8 @@ function setLanguage(code) {
   localStorage.setItem(preference(), code);
   render();
 }
-function openLanguagePicker() {
-  chooseLanguage(state.language, setLanguage);
+function openLanguagePicker(options) {
+  chooseLanguage(state.language, setLanguage, options);
 }
 const idkey = (type, id = '') => space + '/' + type + '/' + id;
 state.visits = [];

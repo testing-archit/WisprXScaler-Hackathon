@@ -7,10 +7,37 @@
     <meta name="description" content="A voice-led field register for ASHA home visits." />
     <link rel="manifest" href="/app.webmanifest" />
     <link rel="icon" href="/icon-192.png" />
+    <link rel="preload" href="/dm-sans.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/style.css" />
+    <!-- MODULE_PRELOADS -->
+    <style>
+      #boot { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 24px;
+        background: radial-gradient(120% 80% at 10% 0%, #fde8f1 0%, #fff6fa 45%, #fffaf5 100%);
+        font-family: 'DM Sans', system-ui, sans-serif; color: #2b2231; text-align: center; }
+      #boot .mark { width: 64px; height: 64px; margin: 0 auto 18px; border-radius: 20px; display: grid; place-items: center;
+        background: linear-gradient(180deg, #d9457d, #c2306a); color: #fff; box-shadow: 0 14px 30px -12px #c2306a99; }
+      #boot .mark svg { width: 30px; height: 30px; }
+      #boot h1 { margin: 0; font-size: 1.6rem; letter-spacing: -0.02em; }
+      #boot p { margin: 6px 0 22px; color: #6d6474; }
+      #boot .bar { width: 160px; height: 4px; margin: 0 auto; border-radius: 4px; background: #f9d2e2; overflow: hidden; }
+      #boot .bar::after { content: ''; display: block; width: 40%; height: 100%; border-radius: 4px; background: #c2306a;
+        animation: boot 1.1s ease-in-out infinite alternate; }
+      @keyframes boot { from { transform: translateX(-10%); } to { transform: translateX(160%); } }
+      @media (prefers-reduced-motion: reduce) { #boot .bar::after { animation: none; width: 100%; } }
+    </style>
     <title>ASHA Saathi · Field register</title>
   </head>
   <body>
+    <div id="boot" role="status" aria-label="Loading ASHA Saathi">
+      <div>
+        <div class="mark" aria-hidden="true">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+        </div>
+        <h1>ASHA Saathi</h1>
+        <p>Voice-first field register for ASHA workers</p>
+        <div class="bar"></div>
+      </div>
+    </div>
     <a class="skip" href="#main">Skip to register</a>
     <aside id="sidebar"></aside>
     <div class="workspace">

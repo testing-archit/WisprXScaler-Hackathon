@@ -542,7 +542,15 @@ document.addEventListener('visibilitychange', () => {
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
 await loadRegister();
 render();
-if (!localStorage.getItem(preference())) openLanguagePicker();
+document.getElementById('boot')?.remove();
+if (!localStorage.getItem(preference()))
+  openLanguagePicker({
+    first: true,
+    supervisor() {
+      localStorage.setItem('saathi-supervisor-language', 'en');
+      navigateTo('supervisor');
+    },
+  });
 await sync();
 setInterval(() => {
   if (!document.hidden && navigator.onLine) sync();

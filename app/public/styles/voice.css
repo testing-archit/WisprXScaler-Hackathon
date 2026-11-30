@@ -286,3 +286,80 @@ button.iconbtn {
 }
 .welcome-silence { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px; color: var(--muted); font-size: .9rem; text-align: start; }
 .welcome-silence input { width: 5.5rem; min-height: 48px; border: 1px solid var(--line-strong); border-radius: 9px; padding: 8px 10px; }
+
+/* Welcome: one shell for both the first-run front door and the language change */
+.welcome-shell { margin: auto; width: min(100%, 470px); display: grid; gap: 28px; align-items: center; }
+.language-picker.is-first .welcome-shell { width: min(100%, 1040px); }
+@media (min-width: 900px) {
+  .language-picker.is-first .welcome-shell { grid-template-columns: 1.1fr 1fr; gap: 56px; }
+}
+.welcome-shell .welcome-card { width: 100%; margin: 0; }
+.is-first .welcome-card { text-align: start; padding: clamp(22px, 4vw, 34px); }
+
+.welcome-intro { padding: 8px 4px; }
+.welcome-intro .welcome-brand { justify-content: flex-start; font-size: 1.05rem; }
+.welcome-eyebrow { display: inline-block; margin: 26px 0 14px; padding: 6px 12px; border-radius: 999px;
+  background: var(--rose-100); color: var(--rose-700); font-size: .82rem; font-weight: 650; }
+.welcome-intro h1 { margin: 0; font-size: clamp(2rem, 4.6vw, 3.25rem); line-height: 1.08; letter-spacing: -.03em; }
+.welcome-intro h1:focus { outline: none; }
+.welcome-hindi { margin: 14px 0 0; font-size: clamp(1.05rem, 2vw, 1.25rem); color: var(--rose-700); font-weight: 550; }
+.welcome-steps { list-style: none; margin: 28px 0 0; padding: 0; display: grid; gap: 12px; }
+.welcome-steps li { display: flex; gap: 12px; align-items: center; color: var(--ink); line-height: 1.4; }
+.welcome-steps li > span { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 13px;
+  background: white; color: var(--rose-600); box-shadow: var(--shadow-card); }
+.welcome-steps svg { width: 20px; height: 20px; }
+.welcome-note { margin: 24px 0 0; color: var(--muted); font-size: .88rem; }
+
+.welcome-start { margin: 0 0 14px; font-size: 1.15rem; }
+.welcome-open, .welcome-anm { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 72px; padding: 12px 16px;
+  border-radius: 18px; text-align: start; cursor: pointer; color: var(--ink); }
+.welcome-open { border: 0; background: var(--grad-primary); color: white; box-shadow: var(--shadow-raised); }
+.welcome-anm { margin-top: 10px; border: 1px solid var(--line-strong); background: white; }
+.welcome-anm:is(:hover, :focus-visible) { background: var(--rose-50); }
+.welcome-open:is(:hover, :focus-visible) { filter: brightness(1.05); }
+.welcome-open-icon { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 14px;
+  background: #ffffff2e; }
+.welcome-anm .welcome-open-icon { background: var(--rose-100); color: var(--rose-700); }
+.welcome-open-icon svg { width: 22px; height: 22px; }
+.welcome-open-text { display: grid; gap: 2px; flex: 1; }
+.welcome-open-text b { font-size: 1.05rem; }
+.welcome-open-text small { font-size: .85rem; opacity: .85; }
+.welcome-anm .welcome-open-text small { color: var(--muted); opacity: 1; }
+.welcome-open > svg:last-child, .welcome-anm > svg:last-child { flex: none; width: 20px; height: 20px; }
+
+.welcome-label { margin: 22px 0 10px; color: var(--muted); font-size: .9rem; font-weight: 600; }
+.welcome-quick { display: flex; flex-wrap: wrap; gap: 8px; }
+.language-picker:not(.is-first) .welcome-quick { justify-content: center; margin-top: 22px; }
+.welcome-quick button { min-height: 44px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line-strong);
+  background: white; color: var(--ink); font-weight: 600; cursor: pointer; }
+.welcome-quick button:is(:hover, :focus-visible) { background: var(--rose-50); border-color: var(--rose-300); }
+.welcome-quick button[aria-current] { background: var(--rose-100); border-color: var(--rose-400); color: var(--rose-700); }
+
+/* First run: voice detection becomes a compact secondary row, not the hero */
+.is-first .welcome-voice { margin-top: 18px; padding: 14px; border-radius: 16px; background: var(--rose-50); }
+.is-first .welcome-art { display: none; }
+.is-first .welcome-instruction { margin: 0 0 10px; max-width: none; font-size: .9rem; }
+.is-first .welcome-speak { min-height: 46px; background: white; color: var(--rose-700); border: 1px solid var(--rose-300); box-shadow: none; }
+.is-first .welcome-divider { margin: 14px 0; }
+.language-picker:not(.is-first) .welcome-art { margin: 26px 0 18px; }
+
+.welcome-settings { margin-top: 14px; color: var(--muted); font-size: .85rem; }
+.welcome-settings summary { cursor: pointer; width: fit-content; }
+.welcome-settings .welcome-silence { margin-top: 8px; }
+.welcome-intro .welcome-brand { gap: 10px; }
+.welcome-intro .welcome-brand span { width: 40px; height: 40px; border-radius: 13px; background: var(--grad-primary); color: white; box-shadow: var(--shadow-raised); }
+.welcome-intro .welcome-brand svg { width: 22px; height: 22px; }
+.welcome-eyebrow { background: white; border: 1px solid var(--rose-200); }
+.is-first .welcome-divider { display: none; }
+.is-first .welcome-choices { margin-top: 12px; }
+.welcome-open, .welcome-anm { min-height: 64px; }
+.language-picker:not(.is-first) #welcome-title { margin-top: 18px; }
+@media (max-width: 899px) {
+  .language-picker.is-first { padding-top: 20px; }
+  .language-picker.is-first .welcome-shell { gap: 18px; }
+  .welcome-intro { padding: 0 4px; }
+  .welcome-eyebrow { margin: 16px 0 10px; }
+  .welcome-intro h1 { font-size: clamp(1.7rem, 7vw, 2.2rem); }
+  .welcome-hindi { margin-top: 8px; font-size: 1rem; }
+  .welcome-steps, .welcome-note { display: none; }
+}

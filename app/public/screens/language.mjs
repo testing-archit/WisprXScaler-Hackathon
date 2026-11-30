@@ -19,34 +19,85 @@ function matchLanguage({ detected, text = '' }) {
   return code === 'or' ? 'od' : choices.has(code) ? code : null;
 }
 
-export function chooseLanguage(current, select) {
+// Languages offered as one-tap chips on the welcome; the full list stays one tap away.
+const quick = ['hi', 'en', 'bho', 'mr', 'bn', 'od', 'ta', 'te'];
+
+export function chooseLanguage(current, select, { first = false, supervisor } = {}) {
   if (document.querySelector('.language-picker[open]')) return;
   stopReading();
-  const hindi = languagePack(current).code === 'hi';
+  const hindi = !first && languagePack(current).code === 'hi';
   const copy = (en, hi) => hindi ? hi : en;
   const dialog = document.createElement('dialog');
-  dialog.className = 'language-picker';
+  dialog.className = 'language-picker' + (first ? ' is-first' : '');
   dialog.setAttribute('aria-labelledby', 'welcome-title');
-  dialog.innerHTML = `
-    <section class="welcome-card">
+  const intro = first ? `
+    <section class="welcome-intro">
       <div class="welcome-brand"><span>${icon('leaf')}</span>ASHA Saathi</div>
-      <div class="welcome-art" aria-hidden="true">
-        <div class="welcome-wave"></div><div class="welcome-mic">${icon('mic')}</div><div class="welcome-wave"></div>
+      <p class="welcome-eyebrow">Voice-first field register for ASHA workers</p>
+      <h1 id="welcome-title">Speak the home visit. Saathi fills the register.</h1>
+      <p class="welcome-hindi" lang="hi">बोलिए, साथी रजिस्टर भरेगा और पढ़कर सुनाएगा।</p>
+      <ol class="welcome-steps">
+        <li><span>${icon('mic')}</span><div><b>Speak</b> the visit in Hindi, English or 28 more languages.</div></li>
+        <li><span>${icon('sound')}</span><div><b>Hear it read back</b> and correct any number by voice.</div></li>
+        <li><span>${icon('flag')}</span><div><b>The ANM sees</b> high-risk visits the same day.</div></li>
+      </ol>
+      <p class="welcome-note">Practice register with fictional households. No sign-in needed.</p>
+    </section>` : '';
+  dialog.innerHTML = `
+    <div class="welcome-shell">${intro}
+    <section class="welcome-card">
+      ${first ? `
+      <h2 class="welcome-start">Start the demo</h2>
+      <button class="welcome-open" type="button">
+        <span class="welcome-open-icon">${icon('book')}</span>
+        <span class="welcome-open-text"><b>Open the ASHA register</b><small>Sunita Kumari · Rampur, Bihar · हिन्दी</small></span>
+        ${icon('arrow')}
+      </button>
+      <button class="welcome-anm" type="button">
+        <span class="welcome-open-icon">${icon('team')}</span>
+        <span class="welcome-open-text"><b>Open the ANM review</b><small>Flagged visits from the team · English</small></span>
+        ${icon('arrow')}
+      </button>
+      <p class="welcome-label">Or open the register in another language</p>` : `
+      <div class="welcome-brand"><span>${icon('leaf')}</span>ASHA Saathi</div>
+      <h1 id="welcome-title"></h1>`}
+      <div class="welcome-quick"></div>
+      <div class="welcome-voice">
+        <div class="welcome-art" aria-hidden="true">
+          <div class="welcome-wave"></div><div class="welcome-mic">${icon('mic')}</div><div class="welcome-wave"></div>
+        </div>
+        <p class="welcome-instruction"></p>
+        <button class="welcome-speak" type="button"></button>
+        <p class="welcome-status" role="status" aria-live="polite"></p>
       </div>
-      <h1 id="welcome-title"></h1>
-      <p class="welcome-instruction"></p>
-      <button class="welcome-speak" type="button"></button>
-      <p class="welcome-status" role="status" aria-live="polite"></p>
       <div class="welcome-divider"><span></span></div>
       <details class="welcome-choices">
         <summary>${icon('globe')}<span></span>${icon('chev')}</summary>
         <div class="welcome-menu"><input type="search" autocomplete="off"><div class="welcome-list"></div></div>
       </details>
-    </section>`;
+    </section>
+    </div>`;
   const find = (s) => dialog.querySelector(s);
-  find('h1').textContent = translated(current, 'chooseLanguage');
+  if (!first) find('h1').textContent = translated(current, 'chooseLanguage');
+  for (const code of quick) {
+    const pack = choices.get(code);
+    if (!pack) continue;
+    const chip = document.createElement('button');
+    chip.type = 'button';
+    chip.dataset.quick = code;
+    chip.lang = pack.browserCode;
+    chip.textContent = pack.name;
+    if (code === languagePack(current).code && !first) chip.setAttribute('aria-current', 'true');
+    chip.onclick = () => finish(code);
+    find('.welcome-quick').append(chip);
+  }
+  if (first) {
+    find('.welcome-open').onclick = () => finish('hi');
+    find('.welcome-anm').onclick = () => { finish('hi'); supervisor?.(); };
+  }
   find('.welcome-instruction').textContent = copy(
-    'Speak a short sentence. We’ll open your register in the language we hear.',
+    first ? 'Or say one sentence in your language. We’ll open the register in the language we hear.'
+      : 'Speak a short sentence. We’ll open your register in the language we hear.',
     'अपनी भाषा में एक वाक्य बोलें। हम भाषा पहचानकर आपका रजिस्टर खोलेंगे।');
   for (const wave of dialog.querySelectorAll('.welcome-wave')) {
     for (const height of [5, 10, 6, 16, 26, 12, 32, 18, 40, 24]) {
@@ -58,14 +109,14 @@ export function chooseLanguage(current, select) {
   const speak = find('.welcome-speak'), status = find('.welcome-status');
   const menu = find('details'), search = find('input'), list = find('.welcome-list');
   find('.welcome-divider span').textContent = copy('or', 'या');
-  find('summary span').textContent = copy('Browse languages', 'भाषा सूची खोलें · Browse languages');
+  find('summary span').textContent = copy('All 30 languages and dialects', 'सभी 30 भाषाएँ · All languages');
   search.placeholder = copy('Search languages…', 'भाषा खोजें · Search languages…');
   search.setAttribute('aria-label', search.placeholder);
   let session = 0, stopMic, request;
   function phase(value, message = '') {
     dialog.dataset.phase = value;
     const labels = {
-      idle: copy('Speak to start', 'बोलकर शुरू करें · Speak to start'),
+      idle: copy(first ? 'Detect my language by voice' : 'Speak to start', 'बोलकर शुरू करें · Speak to start'),
       permission: copy('Allow microphone access…', 'माइक्रोफ़ोन की अनुमति दें…'),
       listening: copy('Finish speaking', 'बोलना पूरा हुआ'),
       detecting: copy('Detecting language…', 'भाषा पहचान रहे हैं…'),
@@ -179,11 +230,16 @@ export function chooseLanguage(current, select) {
       localStorage.setItem('saathi-silence-ms', String(Number(time.value) * 1000));
   };
   silence.append(time);
-  find('.welcome-card').append(silence);
+  const settings = document.createElement('details');
+  settings.className = 'welcome-settings';
+  settings.innerHTML = '<summary></summary>';
+  settings.querySelector('summary').textContent = copy('Microphone settings', 'माइक्रोफ़ोन सेटिंग');
+  settings.append(silence);
+  find('.welcome-card').append(settings);
   phase('idle');
   showLanguages();
   document.body.append(dialog);
   dialog.showModal();
-  find('h1').tabIndex = -1;
-  find('h1').focus({ preventScroll: true });
+  find('#welcome-title').tabIndex = -1;
+  find('#welcome-title').focus({ preventScroll: true });
 }

@@ -36,6 +36,13 @@ for (const entry of await readdir(publicDir, { withFileTypes: true, recursive: t
 for (const name of [...assets].sort())
   shellDigest.update(name).update(await readFile(path.join(publicDir, name)));
 const shellVersion = shellDigest.digest('hex').slice(0, 16);
+const modulePreloads = [
+  '<link rel="preload" href="/languages.json" as="fetch" crossorigin>',
+  ...[...assets]
+    .filter((name) => name.endsWith('.mjs'))
+    .sort()
+    .map((name) => `<link rel="modulepreload" href="/${name}">`),
+].join('\n    ');
 let active = 0;
 async function transcribe(req, url) {
   if (active >= 2) throw fail(429, 'Speech engine is busy. Your recording can be retried.');
@@ -173,6 +180,9 @@ const server = http.createServer(async (req, res) => {
             ...[...assets].filter((s) => s !== 'sw.js').map((s) => '/' + s),
           ]),
         );
+    // Fetch every module in parallel instead of discovering them import by import.
+    if (name === 'index.html')
+      content = content.toString().replace('<!-- MODULE_PRELOADS -->', modulePreloads);
     res.writeHead(200, { 'Content-Type': mime[path.extname(name)], 'Cache-Control': 'no-cache' });
     res.end(req.method === 'HEAD' ? undefined : content);
   } catch (err) {
