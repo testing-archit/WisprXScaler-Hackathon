@@ -90,6 +90,11 @@ const strings = {
   kHbnc: ['Newborn visits on track', 'नवजात विज़िट समय पर'],
   gnewborn: ['Newborn', 'नवजात'],
   briefNewborns: ['{n} newborn visits due: {list}.', '{n} नवजात विज़िट करनी हैं: {list}।'],
+  voiceNote: ['Use a WhatsApp voice note', 'WhatsApp वॉइस नोट से भरें'],
+  voiceNoteBad: ['This audio file could not be read. Try another, or record the visit.', 'यह ऑडियो फ़ाइल नहीं खुली। दूसरी आज़माएँ या विज़िट रिकॉर्ड करें।'],
+  voiceNoteLong: ['Only the first 3 minutes of the note were used.', 'वॉइस नोट के पहले 3 मिनट ही लिए गए।'],
+  voiceNoteShort: ['The voice note is too short to read.', 'वॉइस नोट बहुत छोटा है।'],
+  voiceNoteShared: ['Voice note received from another app.', 'दूसरे ऐप से वॉइस नोट मिला।'],
   counsel: ['Advice for her', 'उनके लिए सलाह'],
   counselTitle: ['Advice for {name}', '{name} जी के लिए सलाह'],
   counselHint: [

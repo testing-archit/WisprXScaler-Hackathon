@@ -46,6 +46,8 @@ import { openAlert } from './screens/anm-alert.mjs';
 import { openMother, readProfile, visitsOf } from './screens/mother.mjs';
 import { startInterview, interviewTap } from './screens/interview.mjs';
 import { openCounsel, playAll, playOne } from './screens/counsel.mjs';
+import { voiceNoteToWav } from './voice/voice-note.mjs';
+import { depthText } from './i18n/depth.mjs';
 import { reasons } from './register.mjs';
 
 document.addEventListener('pointerdown', briefOnFirstTap, true);
@@ -271,6 +273,9 @@ document.addEventListener('click', async (e) => {
       case 'readProfile':
         readProfile();
         break;
+      case 'voiceNote':
+        $('voiceNoteFile')?.click();
+        break;
       case 'counsel':
         await openCounsel(
           button.dataset.id || state.activeMother || state.visits.find((v) => v.id === state.activeVisit)?.person,
@@ -427,6 +432,12 @@ document.addEventListener('input', (e) => {
   }
 });
 document.addEventListener('change', (e) => {
+  if (e.target.id === 'voiceNoteFile') {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (file) void useVoiceNote(file);
+    return;
+  }
   const value = e.target.value;
   switch (e.target.id) {
     case 'demoWorker':
@@ -488,3 +499,45 @@ await sync();
 setInterval(() => {
   if (!document.hidden && navigator.onLine) sync();
 }, 15000);
+
+// A voice note from WhatsApp or the file picker goes through the same
+// transcription, check and confirmation as a live recording.
+async function useVoiceNote(file) {
+  const say = (key) => toast(depthText(state.language, key));
+  let note;
+  try {
+    note = await voiceNoteToWav(file);
+  } catch {
+    say('voiceNoteBad');
+    return;
+  }
+  if (note.seconds < 0.3) {
+    say('voiceNoteShort');
+    return;
+  }
+  if (note.trimmed) say('voiceNoteLong');
+  endMedia();
+  state.draft = null;
+  state.originAudio = null;
+  state.lastEngine = '';
+  state.awaitingField = null;
+  state.skipFields = [];
+  state.voiceMode = false;
+  await handleAudio(note.blob, false, state.session);
+}
+
+// Shared from another app through the installed PWA's share target.
+if (new URLSearchParams(location.search).get('shared') === 'audio') {
+  history.replaceState(null, '', location.pathname);
+  try {
+    const cache = await caches.open('saathi-shared');
+    const res = await cache.match('/shared-audio');
+    if (res) {
+      await cache.delete('/shared-audio');
+      toast(depthText(state.language, 'voiceNoteShared'));
+      await useVoiceNote(new File([await res.blob()], res.headers.get('X-File-Name') || 'note'));
+    }
+  } catch {
+    /* Nothing was shared, or the cache is unavailable. */
+  }
+}

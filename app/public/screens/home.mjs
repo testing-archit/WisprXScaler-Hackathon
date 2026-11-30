@@ -154,6 +154,8 @@ function home() {
     '</p><div class="hero-actions">' +
     action('record', ui('startRecording'), 'mic', 'primary') +
     action('interview', depthText(state.language, 'ivStart'), 'book', 'textbtn') +
+    action('voiceNote', depthText(state.language, 'voiceNote'), 'mic', 'textbtn') +
+    '<input type="file" id="voiceNoteFile" hidden accept="audio/*,.opus,.ogg,.oga,.m4a,.mp3,.aac,.wav,.webm">' +
     action('example', ui('tryASample'), 'play', 'textbtn') +
     '</div></div><div class="soundprint" aria-hidden="true">' +
     wave +
