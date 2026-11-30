@@ -8,6 +8,11 @@ services:
       DATA_DIR: /app/data
       SARVAM_API_KEY: ${SARVAM_API_KEY:-}
       GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      SARVAM_STT_MODEL: ${SARVAM_STT_MODEL:-}
+      SARVAM_TTS_MODEL: ${SARVAM_TTS_MODEL:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-}
+      GEMINI_THINKING: ${GEMINI_THINKING:-}
+      GEMINI_LIVE_MODEL: ${GEMINI_LIVE_MODEL:-}
       OFFLINE_SPEECH_URL: ${OFFLINE_SPEECH_URL:-http://offline-speech:3100}
       NODE_ENV: ${NODE_ENV:-development}
     ports:

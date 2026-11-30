@@ -2,7 +2,15 @@
 
 An ASHA can speak a maternal or newborn home visit, hear each extracted field, correct one measurement and confirm the record. An ANM can open the same visit in a different language, hear the original recording when available, review the rule that flagged it, acknowledge it, track a referral and assign a follow-up back to the ASHA. The practice register starts with five fictional ASHAs and 30 households across Bihar, Maharashtra, Tamil Nadu, West Bengal and Odisha. Three seeded visits are flagged, including one urgent case.
 
-**Live demo:** https://ashasaathi.architgupta.tech (fictional practice register; allow the microphone when asked).
+[![CI](https://github.com/testing-archit/WisprXScaler-Hackathon/actions/workflows/ci.yml/badge.svg)](https://github.com/testing-archit/WisprXScaler-Hackathon/actions/workflows/ci.yml)
+
+| | |
+| --- | --- |
+| **Live demo** | https://ashasaathi.architgupta.tech (fictional practice register; allow the microphone when asked) |
+| **Demo video** | [English, 2:59](submissions/round2/video/renders/ASHA-Saathi-demo-en-live.mp4) · [Hinglish, 2:57](submissions/round2/video/renders/ASHA-Saathi-demo-hinglish-live.mp4) |
+| **Pitch deck** | [ASHA-Saathi-pitch.pdf](submissions/round2/ASHA-Saathi-pitch.pdf) (14 slides; HTML source in [submissions/round2/deck](submissions/round2/deck/)) |
+| **Run it** | `docker compose up`, then open http://localhost:3000. No keys needed. |
+| **Models** | Sarvam Saaras v4 (speech-to-text) · Sarvam Bulbul v3 (readback) · Gemini 3.8 Flash (field suggestions) · Gemini 3.8 Live (Talk to Saathi) · whisper.cpp (offline fallback) |
 
 ## Start the app
 
@@ -12,7 +20,7 @@ From the repository root, with Docker Compose 2.24 or newer installed, run
 docker compose up
 ```
 
-Open **http://localhost:3000**. Select **Speak to start** and say a short sentence, or open **Browse languages** to search by English or native name. Then select **Try a sample** or **Start recording**. No account or API keys are required. The default image has no speech packages to install or source code to compile. Docker needs internet on the first pull of the Node base image. For a native start, use Node 24 and run `node app/server.mjs`.
+Open **http://localhost:3000**. The welcome screen offers **Open the ASHA register** (Hindi), **Open the ANM review** (English), one-tap language chips, **Detect my language by voice**, and the full list of 30 languages and dialects. In the register, select **Start recording** or **Try a sample**. **Sign out** in the sidebar (top bar on phones) returns to the welcome screen. No account or API keys are required. The default image has no speech packages to install or source code to compile. Docker needs internet on the first pull of the Node base image. For a native start, use Node 24 and run `node app/server.mjs`.
 
 Compose also starts an internal whisper.cpp service using the supplied Linux ARM64/x86-64 executable. First use downloads and verifies the pinned 190 MB model into a separate named volume. Later local transcription uses the cached weights.
 
@@ -66,6 +74,12 @@ A flagged visit has **Send to ANM**, also reached by saying “Anita ka ANM ko b
   - *Where it shows.* Each adult gets one next action (care today, TB test, medicine overdue, confirm at PHC, screen at NCD day, CBAC due). It is on the profile and in an NCD register tab with an **Export NCD register** CSV. It is also spoken in the ASHA's morning briefing and the ANM summary. Ask Saathi answers CBAC, BP diet, sugar, tobacco and TB questions from its checked set.
 - **ANM daily summary.** **Hear today’s summary** on the supervisor screen, or “Aaj ki report”, reads out urgent cases awaiting review, other flags, today’s flags, overdue and due follow-ups, NCD and TB follow-ups, and which ASHAs are low on stock.
 
+### Talk to Saathi on Gemini Live
+
+With a Gemini key, the home screen shows **Talk to Saathi · Live**: a real-time spoken conversation on Gemini 3.8 Live. The ASHA asks in her language (“Kal kiske ghar jaana hai?”, “Hb kam ho to kya khilayein?”) and Saathi answers aloud, using a short summary of her practice register. She can interrupt at any time, and both sides appear as a transcript. Saathi never diagnoses or saves records, and sends danger signs to 108 and the ANM.
+
+The API key never reaches the browser. `POST /api/live` mints a one-use Gemini token that expires in 15 minutes and is locked to the model and Saathi's instructions; the browser streams 16 kHz microphone audio to Gemini and plays its 24 kHz voice. [Client](app/public/voice/live.mjs) · [Token](app/providers.mjs)
+
 ## Try a complete visit
 
 1. Choose Hindi and tap the microphone. Allow microphone access on localhost or HTTPS. Say “Rekha Devi, saatvan mahina, BP ek sau atthais by chaurasi, Hb saade nau.” Check for month **7**, BP **128/84** and Hb **9.5**.
@@ -106,7 +120,10 @@ Copy `.env.example` to the git-ignored `.env` to enable cloud features. Keys are
 | Variable | Purpose |
 | --- | --- |
 | `SARVAM_API_KEY` | Optional speech recognition, supported readback voices and transcript translation |
-| `GEMINI_API_KEY` | Optional suggestions for missing measurements. Each accepted number must match a measurement-specific span in the transcript. |
+| `GEMINI_API_KEY` | Optional suggestions for missing measurements, and Talk to Saathi on Gemini Live. Each accepted number must match a measurement-specific span in the transcript. |
+| `SARVAM_STT_MODEL`, `SARVAM_TTS_MODEL` | Speech models, default `saaras:v4` and `bulbul:v3`. The ASHA's chosen language is sent with each recording; only the welcome screen uses detection. |
+| `GEMINI_MODEL`, `GEMINI_THINKING` | Field-suggestion model and thinking level, default `gemini-3.8-flash` and `low` (about 3 s per visit) |
+| `GEMINI_LIVE_MODEL` | Talk to Saathi model, default `gemini-3.8-live` |
 | `PUBLISHED_HOST`, `PUBLISHED_PORT` | Docker host interface and external port. Compose defaults to all interfaces on port 3000. The example binds to loopback. |
 | `PORT`, `DATA_DIR` | Native HTTP port and writable SQLite/audio directory. Docker uses port 3000 and a named volume at `/app/data`. |
 | `OFFLINE_SPEECH_URL` | Internal Whisper service address, default `http://offline-speech:3100` |
@@ -169,3 +186,7 @@ npm test
 The test creates a temporary browser context, confirms the practice case offline, reloads the register, reconnects, then acknowledges, assigns and completes a follow-up. `npm test` also runs four more checks that replace the microphone with scripted speech: `voice-tasks.cjs` (spoken task assignment, RCH sheet, spoken task list, offline closing), `briefing.cjs` (first-tap and spoken briefing, once a day), `anm-voice.cjs` (queue counts, urgent list, acknowledgement by name) and `anm-alert.cjs` (alert by tap and voice, WhatsApp and SMS links). Real microphone accuracy and device voices require a separate device test.
 
 To exercise spoken onboarding with real model inference and a prerecorded Hindi microphone input, run `node language.cjs` from `e2e/` while Compose is running. This also checks the permission-denied path and manual Konkani selection.
+
+## Deployment and CI/CD
+
+Every push to `main` runs [CI](.github/workflows/ci.yml): the unit tests, then `docker compose build` and a key-free `docker compose up` with a health check. The live server (Docker Compose behind Caddy with automatic HTTPS, GCP Mumbai) checks GitHub every two minutes and deploys a new commit only after its CI checks pass, then rolls back if the health check fails. Each speech request logs the engine, language, audio length and latency, never the transcript.
