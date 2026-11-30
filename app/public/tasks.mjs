@@ -72,8 +72,13 @@ export function taskFor(words, visits) {
 }
 
 // Workers mix languages, so "haan" confirms even when the app is set to English.
+// Polite words that may follow a yes: "haan ji", "हां, सही है", "yes, correct".
+const courtesy = new Set(['ji', 'jee', 'sahi', 'hai', 'bilkul', 'theek', 'correct', 'right', 'जी', 'सही', 'है', 'बिल्कुल', 'ठीक']);
 export function saidYes(answer, code) {
-  return [code, 'hi'].some((c) => commandFor(answer, c) === 'yes');
+  const isYes = (text) => [code, 'hi'].some((c) => commandFor(text, c) === 'yes');
+  if (isYes(answer)) return true;
+  const words = normalize(answer).split(' ').filter(Boolean);
+  return words.length > 1 && isYes(words[0]) && words.slice(1).every((w) => courtesy.has(w));
 }
 
 export { assignedTasks };
