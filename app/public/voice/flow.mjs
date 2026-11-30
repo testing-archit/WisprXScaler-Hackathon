@@ -32,6 +32,9 @@ import { readPlan, detail } from '../screens/detail.mjs';
 import { evaluateVisit } from '../screening.mjs';
 import { taskIntent, taskFor, openTasks, saidYes } from '../tasks.mjs';
 import { briefingIntent } from '../briefing.mjs';
+import { profileTarget } from '../profile-voice.mjs';
+import { openMother, readProfile } from '../screens/mother.mjs';
+import { render } from '../screens/frame.mjs';
 import { playBriefing } from '../screens/briefing.mjs';
 import { alertIntent } from '../anm-alert.mjs';
 import { openAlert, alertFor } from '../screens/anm-alert.mjs';
@@ -134,6 +137,15 @@ async function processWords(words, correction = false, autoRead = true) {
       referral(visit, referralStatus, true);
       return;
     }
+  }
+  const profile = !correction && profileTarget(words);
+  if (typeof profile === 'string') {
+    closeSheet();
+    openMother(profile);
+    render();
+    window.scrollTo(0, 0);
+    readProfile();
+    return;
   }
   if (!correction && alertIntent(words)) {
     openAlert(alertFor(words), true);
