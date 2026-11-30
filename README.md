@@ -2,6 +2,8 @@
 
 An ASHA can speak a maternal or newborn home visit, hear each extracted field, correct one measurement and confirm the record. An ANM can open the same visit in a different language, hear the original recording when available, review the rule that flagged it, acknowledge it, track a referral and assign a follow-up back to the ASHA. The practice register starts with five fictional ASHAs and 30 households across Bihar, Maharashtra, Tamil Nadu, West Bengal and Odisha. Three seeded visits are flagged, including one urgent case.
 
+**Live demo:** https://ashasaathi.architgupta.tech (fictional practice register; allow the microphone when asked).
+
 ## Start the app
 
 From the repository root, with Docker Compose 2.24 or newer installed, run
