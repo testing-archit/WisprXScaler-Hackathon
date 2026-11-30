@@ -43,9 +43,6 @@ const fs = require('node:fs');
 
     // ANM: acknowledge a flagged visit, then dictate and confirm the task.
     await click('supervisor');
-    await page.locator('.welcome-choices summary').click();
-    await page.locator('.welcome-menu input').fill('English');
-    await page.locator('[data-language=en]').click();
     await page.locator('main .visitrow[data-id="seed-home-2"]').click();
     await click('markReviewed');
     await hear('Kal tak BP dobara check karo', 'yes');

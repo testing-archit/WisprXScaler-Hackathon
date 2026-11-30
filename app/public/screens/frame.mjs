@@ -9,7 +9,6 @@ import {
   navPages,
   action,
   preference,
-  openLanguagePicker,
 } from '../state.mjs';
 import { filteredRows, register, follow, supervisor } from './supervisor.mjs';
 import { icon } from '../icons.mjs';
@@ -143,10 +142,11 @@ function closeSheet() {
 function navigateTo(newPage) {
   closeSheet();
   state.page = newPage;
+  // The supervisor keeps her own display language once she picks one in the top
+  // bar; until then she sees the ASHA's, instead of a full-screen picker.
   state.language =
     localStorage.getItem(preference()) || localStorage.getItem('saathi-language') || state.language;
   state.dictation = state.language;
-  if (!localStorage.getItem(preference())) openLanguagePicker();
   render();
   window.scrollTo(0, 0);
   $('main').focus({ preventScroll: true });

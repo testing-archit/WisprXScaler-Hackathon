@@ -41,9 +41,6 @@ const assert = require('node:assert/strict');
     await ctx.setOffline(false);
     await page.locator('.status', { hasText: 'Synced' }).waitFor();
     await click('supervisor');
-    await page.locator('.welcome-choices summary').click();
-    await page.locator('.welcome-menu input').fill('English');
-    await page.locator('[data-language=en]').click();
     await page
       .locator('main .visitrow', { hasText: 'Sunita Devi' })
       .first()

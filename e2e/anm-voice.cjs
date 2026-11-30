@@ -42,9 +42,6 @@ const assert = require('node:assert/strict');
     await page.locator('[data-language=en]').click();
     await page.locator('.status', { hasText: 'Synced' }).waitFor();
     await click('supervisor');
-    await page.locator('.welcome-choices summary').click();
-    await page.locator('.welcome-menu input').fill('English');
-    await page.locator('[data-language=en]').click();
 
     await ask('Kitne high risk hain');
     await status.filter({ hasText: /^\d+ urgent and \d+ awaiting review in all\./ }).waitFor();
