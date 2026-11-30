@@ -668,3 +668,36 @@ button.kpi:hover {
   border-top: 1px solid var(--line);
   padding-top: 10px;
 }
+
+/* ---------- Counselling ---------- */
+.counsel-list {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.counsel-item {
+  padding: 14px;
+  border-radius: var(--r-sm);
+  background: var(--surface-sunk);
+  border-inline-start: 4px solid var(--rose-300);
+}
+.counsel-item p {
+  margin: 0 0 10px;
+  font-size: 1.05rem;
+  line-height: 1.55;
+}
+.counsel-item.reading-field {
+  outline: 3px solid var(--sky-500);
+  background: var(--sky-100);
+}
+.counsel-foot {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.counsel-foot small {
+  color: var(--green);
+  font-weight: 600;
+}

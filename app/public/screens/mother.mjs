@@ -9,6 +9,7 @@ import { icon } from '../icons.mjs';
 import { speak } from '../audio.mjs';
 import { recordedBy } from './home.mjs';
 import { lineChart } from './chart.mjs';
+import { counselLog } from './counsel.mjs';
 
 const dt = (key, values) => depthText(state.language, key, values);
 const rank = { urgent: 0, review: 1, watch: 2 };
@@ -307,6 +308,8 @@ function timeline(s) {
     if (v.followUp?.completedAt)
       events.push({ at: v.followUp.completedAt, icon: 'check', title: dt('taskDoneEvent'), body: v.followUp.action });
   }
+  const given = Object.values(counselLog(s.h.id)).sort();
+  if (given.length) events.push({ at: given.at(-1), icon: 'heart', title: dt('counselGiven') + ' · ' + given.length });
   events.sort((a, b) => b.at.localeCompare(a.at));
   return (
     '<section class="panel"><div class="panel-head"><h2>' +
@@ -364,6 +367,7 @@ export function motherPage() {
     '</div></div><div class="actions profile-actions">' +
     action('recordFor', dt('recordForHer'), 'mic', 'primary') +
     action('interviewFor', dt('ivStartFor'), 'book') +
+    '<button type="button" class="secondary" data-act="counsel" data-id="' + escape(h.id) + '">' + escape(dt('counsel')) + '</button>' +
     action('readProfile', dt('readProfile'), 'sound') +
     (s.latest && reasons(s.latest).length ? action('alertAnm', careText(state.language, 'alertAnm'), 'team') : '') +
     (h.phone ? '<a class="secondary" href="tel:' + escape(h.phone) + '">' + icon('team') + escape(h.phone) + '</a>' : '') +

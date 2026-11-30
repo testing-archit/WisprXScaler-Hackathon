@@ -34,7 +34,8 @@ import { readPlan, detail } from '../screens/detail.mjs';
 import { evaluateVisit } from '../screening.mjs';
 import { taskIntent, taskFor, openTasks, saidYes } from '../tasks.mjs';
 import { briefingIntent } from '../briefing.mjs';
-import { profileTarget } from '../profile-voice.mjs';
+import { profileTarget, counselIntent } from '../profile-voice.mjs';
+import { openCounsel } from '../screens/counsel.mjs';
 import { openMother, readProfile } from '../screens/mother.mjs';
 import { render } from '../screens/frame.mjs';
 import { playBriefing } from '../screens/briefing.mjs';
@@ -139,6 +140,18 @@ async function processWords(words, correction = false, autoRead = true) {
       state.visits.find((v) => v.person === people[0].id && highestSeverity(v));
     if (visit) {
       referral(visit, referralStatus, true);
+      return;
+    }
+  }
+  const advice = !correction && counselIntent(words);
+  if (advice) {
+    const who =
+      advice.person ||
+      (state.page === 'mother' && state.activeMother) ||
+      state.visits.find((v) => v.id === state.activeVisit)?.person ||
+      workerVisits().sort((a, b) => b.at.localeCompare(a.at))[0]?.person;
+    if (who) {
+      await openCounsel(who, true);
       return;
     }
   }

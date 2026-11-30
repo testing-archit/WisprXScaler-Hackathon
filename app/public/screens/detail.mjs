@@ -58,6 +58,13 @@ function detail(id) {
       (state.page !== 'supervisor' && reasons(v).length
         ? action('alertAnm', ct('alertAnm'), 'team', 'primary')
         : '') +
+      (state.page !== 'supervisor'
+        ? '<button type="button" class="secondary" data-act="counsel" data-id="' +
+          escape(v.person) +
+          '">' +
+          escape(depthText(state.language, 'counsel')) +
+          '</button>'
+        : '') +
       (reasons(v).length ? action('referral', ui('referralSlip'), 'book') : '') +
       action('readDetail', ui('readBack'), 'sound') +
       '<button type="button" class="secondary" data-act="mother" data-id="' +

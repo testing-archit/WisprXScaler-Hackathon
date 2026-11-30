@@ -45,6 +45,7 @@ import { askQueue } from './screens/anm-voice.mjs';
 import { openAlert } from './screens/anm-alert.mjs';
 import { openMother, readProfile, visitsOf } from './screens/mother.mjs';
 import { startInterview, interviewTap } from './screens/interview.mjs';
+import { openCounsel, playAll, playOne } from './screens/counsel.mjs';
 import { reasons } from './register.mjs';
 
 document.addEventListener('pointerdown', briefOnFirstTap, true);
@@ -269,6 +270,17 @@ document.addEventListener('click', async (e) => {
         break;
       case 'readProfile':
         readProfile();
+        break;
+      case 'counsel':
+        await openCounsel(
+          button.dataset.id || state.activeMother || state.visits.find((v) => v.id === state.activeVisit)?.person,
+        );
+        break;
+      case 'counselAll':
+        playAll();
+        break;
+      case 'counselOne':
+        playOne(button.dataset.id);
         break;
       case 'interview':
       case 'interviewFor':
