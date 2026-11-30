@@ -42,7 +42,7 @@ export function readSummary() {
   return say(
     summaryText(parts, {
       lang: state.language,
-      nameOf: (v) => label(person(v.person)),
+      nameOf: (v) => label(v.home || person(v.person)),
       itemName: (item) => depthText(state.language, 'stock_' + item),
     }),
   );

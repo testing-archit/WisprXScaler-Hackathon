@@ -42,7 +42,7 @@ import { openAsk } from '../screens/ask.mjs';
 import { parseStock } from '../stock.mjs';
 import { handleStockWords } from '../screens/stock.mjs';
 import { parseFp } from '../fp.mjs';
-import { cbacIntent, parseNcdEvent } from '../cbac.mjs';
+import { cbacIntent, parseNcdEvent, parseMember } from '../cbac.mjs';
 import { handleCbacWords } from '../screens/cbac.mjs';
 import { handleFpWords } from '../screens/fp.mjs';
 import { parseWeighing } from '../growth.mjs';
@@ -163,7 +163,7 @@ async function processWords(words, correction = false, autoRead = true) {
   if (
     !correction &&
     !askIntent(words) &&
-    (cbacIntent(words) || ncdEvent) &&
+    (cbacIntent(words) || ncdEvent || parseMember(words)) &&
     (await handleCbacWords(words, state.page === 'mother' ? state.activeMother : null))
   )
     return;

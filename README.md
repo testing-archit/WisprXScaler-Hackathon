@@ -57,8 +57,12 @@ A flagged visit has **Send to ANM**, also reached by saying “Anita ka ANM ko b
 - **Family planning register.** Methods, follow-ups and what each woman needs, entered by voice and shown on her profile. Entries queue offline.
 - **Under-five growth register.** Spoken weighing is checked against the WHO weight-for-age standards and drawn on growth charts with reference curves.
 - Hindi number words are understood whatever language the app is set to.
-- **NCD checklist (CBAC) by voice.** “Kamla CBAC, umar paintalis, kamar baanve, roz tambaku, kasrat nahi, parivar mein sugar, do hafte se khansi” fills the CBAC items, scores part A (above 4 means screen first) and flags part B signs such as a TB cough for referral. Unsaid items stay empty and are named in the readback. Nothing saves without a yes. It appears on the profile, in a CBAC register tab and in the ANM summary.
-- **ANM daily summary.** **Hear today’s summary** on the supervisor screen, or “Aaj ki report”, reads out urgent cases awaiting review, other flags, today’s flags, overdue and due follow-ups, CBAC referrals and which ASHAs are low on stock.
+- **NCD screening by voice, from checklist to treatment.** Everything is read back and saved only after a yes, works offline, and has demo thresholds to be checked by a clinician.
+  - *CBAC checklist.* “Kamla CBAC, umar paintalis, kamar baanve, roz tambaku, kasrat nahi, parivar mein sugar, do hafte se khansi” fills the form. Part A is scored (above 4 means screen first, with male and female waist bands). Part B signs refer: a TB cough asks for a sputum test, and TB in the family asks the ANM to trace the household. Unsaid items stay empty and are named in the readback.
+  - *Family members.* “Rekha ke pati Ramesh, 48 saal, jodo” adds an adult to her household for screening, so men and older relatives aged 30 and over get a checklist too.
+  - *Results and follow-up.* “Rekha NCD jaanch, BP ek sau pachaas by chhiyanve, sugar do sau das” records a screening (140/90 or sugar 140 means confirm at the PHC, 180/110 means care today). “Rani ka balgam bhej diya” records a sputum sample. “Kamla ne BP ki dawa li” records this month's medicine, and a refill over 30 days old is flagged.
+  - *Where it shows.* Each adult gets one next action (care today, TB test, medicine overdue, confirm at PHC, screen at NCD day, CBAC due). It is on the profile and in an NCD register tab with an **Export NCD register** CSV. It is also spoken in the ASHA's morning briefing and the ANM summary. Ask Saathi answers CBAC, BP diet, sugar, tobacco and TB questions from its checked set.
+- **ANM daily summary.** **Hear today’s summary** on the supervisor screen, or “Aaj ki report”, reads out urgent cases awaiting review, other flags, today’s flags, overdue and due follow-ups, NCD and TB follow-ups, and which ASHAs are low on stock.
 
 ## Try a complete visit
 
@@ -132,7 +136,7 @@ Run the test suite with Node 24 from the repository root.
 node --test app/test/*.mjs
 ```
 
-**2,546 tests passed.** Coverage includes native and Roman number variants, mixed-language visits, extraction for all sample languages, rule boundaries, corrections, registration, dose dates, storage validation, API isolation, retry idempotence and persistence.
+**2,555 tests passed.** Coverage includes native and Roman number variants, mixed-language visits, extraction for all sample languages, rule boundaries, corrections, registration, dose dates, storage validation, API isolation, retry idempotence and persistence.
 
 To reproduce the no-key build check from a local checkout, use a fresh target directory and unused port.
 

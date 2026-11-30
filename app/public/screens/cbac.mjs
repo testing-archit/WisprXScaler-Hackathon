@@ -1,4 +1,4 @@
-import { cbacScore, parseCbac, parseScreening, parseNcdEvent, ncdStatus, needOrder, screeningResult } from '../cbac.mjs';
+import { cbacScore, parseCbac, parseScreening, parseNcdEvent, parseMember, ncdStatus, needOrder, screeningResult, adults, members, findMember } from '../cbac.mjs';
 import { ncdHeaders, ncdRows } from '../ncd-export.mjs';
 import { depthText } from '../i18n/depth.mjs';
 import { state, escape, action, label, person, dayText, idkey, toast } from '../state.mjs';
@@ -65,8 +65,13 @@ function statusLine(st, lang = state.language) {
   return parts.join(' · ');
 }
 
+const everyone = () => adults(state.cbac || [], households);
+const who = (id) => everyone().find((h) => h.id === id);
 const mine = () =>
-  state.page === 'supervisor' ? households.filter((h) => !h.legacy) : households.filter((h) => h.worker === (state.worker || workers[0]) && !h.legacy);
+  state.page === 'supervisor'
+    ? everyone().filter((h) => !h.legacy)
+    : everyone().filter((h) => h.worker === (state.worker || workers[0]) && !h.legacy);
+const relationName = (m) => dt('relation_' + m.relation);
 
 // Adults with a checklist or due one, the most pressing first.
 export function cbacList() {
@@ -81,9 +86,9 @@ export function cbacList() {
       .map(
         ({ h, st }) =>
           '<button class="visitrow" data-act="mother" data-id="' +
-          escape(h.id) +
+          escape(h.household || h.id) +
           '"><span class="grow"><strong>' +
-          escape(label(h)) +
+          escape(label(h) + (h.member ? ' · ' + relationName(h) + ', ' + label(who(h.household)) : '')) +
           '</strong><small>' +
           escape(h.village + (st.checklist || st.screening ? ' · ' + statusLine(st) : '')) +
           '</small></span>' +
@@ -105,7 +110,25 @@ export function cbacSection(h) {
     needChip(st) +
     '</div><p>' +
     escape(statusLine(st) || dt('cbacNone')) +
-    '</p><p class="sub">' +
+    '</p>' +
+    members(state.cbac || [], households)
+      .filter((m) => m.household === h.id)
+      .map((m) => {
+        const ms = ncdStatus(state.cbac || [], m);
+        return (
+          '<div class="member-row" data-member="' +
+          escape(m.id) +
+          '"><strong>' +
+          escape(m.name + ' · ' + relationName(m) + (m.age ? ', ' + m.age : '')) +
+          '</strong> ' +
+          needChip(ms) +
+          '<small>' +
+          escape(statusLine(ms) || dt('cbacNone')) +
+          '</small></div>'
+        );
+      })
+      .join('') +
+    '<p class="sub">' +
     escape(dt('ncdProfileHint')) +
     '</p><div class="actions">' +
     action('cbacListen', dt('cbacRecord'), 'mic', 'secondary') +
@@ -114,7 +137,7 @@ export function cbacSection(h) {
 }
 
 async function save(entry) {
-  const h = person(entry.person);
+  const h = who(entry.person);
   const event = { id: newId(), worker: h.worker, at: new Date().toISOString(), confirmed: true, ...entry };
   await put(idkey('cbac', event.id), event);
   await sync();
@@ -139,31 +162,46 @@ async function confirmAndSave(question, entry, lang) {
 // or this month's medicine. Read back and saved only after a yes.
 export async function handleCbacWords(words, fallbackPerson = null) {
   const lang = state.dictation;
+  const member = parseMember(words);
+  if (member) {
+    const home = member.person || fallbackPerson;
+    if (!home) {
+      toast(dt('memberUnclear', {}, lang));
+      speak(dt('memberUnclear', {}, lang), lang);
+      return true;
+    }
+    const { person: _p, ...m } = member;
+    const text = dt('memberConfirm', { name: m.name, relation: dt('relation_' + m.relation, {}, lang), home: label(person(home)), age: m.age ? ', ' + m.age : '' }, lang);
+    await confirmAndSave(text, { person: home, ...m }, lang);
+    return true;
+  }
   const event = parseNcdEvent(words);
   const screening = !event && parseScreening(words);
   const parsed = event || screening || parseCbac(words);
-  const who = parsed.person || fallbackPerson;
-  if (!who) {
+  const named = findMember(words, everyone(), parsed.person || fallbackPerson);
+  const target = named?.id || parsed.person || fallbackPerson;
+  if (!target) {
     toast(dt('cbacUnclear', {}, lang));
     speak(dt('cbacUnclear', {}, lang), lang);
     return true;
   }
-  const h = person(who);
+  const h = who(target);
   const { person: _, ...entry } = parsed;
   if (event) {
     const text = event.kind === 'sputum' ? dt('ncdSputumConfirm', {}, lang) : dt('ncdMedicineConfirm', { condition: dt('ncdCondition_' + event.condition, {}, lang) }, lang);
-    await confirmAndSave(label(h) + '. ' + text + ' ' + dt('cbacConfirm', {}, lang), { person: who, ...entry }, lang);
+    await confirmAndSave(label(h) + '. ' + text + ' ' + dt('cbacConfirm', {}, lang), { person: target, ...entry }, lang);
     return true;
   }
   if (screening) {
     const r = screeningResult(entry);
     const advice = r.urgent ? dt('ncdAdviceUrgent', {}, lang) : r.confirm ? dt('ncdAdviceConfirm', {}, lang) : dt('ncdAdviceNormal', {}, lang);
-    await confirmAndSave([label(h), screeningLine(entry, lang), advice, dt('cbacConfirm', {}, lang)].join(' '), { person: who, ...entry }, lang);
+    await confirmAndSave([label(h), screeningLine(entry, lang), advice, dt('cbacConfirm', {}, lang)].join(' '), { person: target, ...entry }, lang);
     return true;
   }
   if (entry.age == null && h.age) entry.age = h.age;
+  if (h.sex) entry.sex = h.sex;
   const question = [label(h), heard(entry, lang), cbacLine(entry, lang), dt('cbacConfirm', {}, lang)].filter(Boolean).join('. ');
-  await confirmAndSave(question, { person: who, ...entry }, lang);
+  await confirmAndSave(question, { person: target, ...entry }, lang);
   return true;
 }
 

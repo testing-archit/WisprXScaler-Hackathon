@@ -11,7 +11,7 @@ import { careRegister } from './care.mjs';
 import { seedHistory } from './public/seed-history.mjs';
 import { seedStock, validStockEvent } from './public/stock.mjs';
 import { seedFp, validFpEvent } from './public/fp.mjs';
-import { seedCbac, seedScreening, validCbacEvent, cleanCbac } from './public/cbac.mjs';
+import { seedCbac, seedScreening, validCbacEvent, cleanCbac, adults } from './public/cbac.mjs';
 import { seedChildren, newbornChildren, validGrowthEvent } from './public/growth.mjs';
 const dataDir = process.env.DATA_DIR || fileURLToPath(new URL('./data/', import.meta.url));
 await mkdir(dataDir, { recursive: true });
@@ -299,7 +299,9 @@ export async function registerApi(req, res, url, space) {
     } catch {
       throw fail(400, 'Invalid CBAC entry.');
     }
-    if (!validCbacEvent(e, workers, [...households, ...householdRows(space)])) throw fail(422, 'Check the CBAC entry.');
+    const homes = [...households, ...householdRows(space)];
+    const stored = db.prepare('SELECT payload FROM cbac WHERE space=?').all(space).map((r) => JSON.parse(r.payload));
+    if (!validCbacEvent(e, workers, adults(stored, homes))) throw fail(422, 'Check the CBAC entry.');
     const payload = JSON.stringify(cleanCbac(e));
     if (
       !insertCbac.run(space, e.id, payload).changes &&

@@ -155,3 +155,29 @@ test('Ask Saathi answers NCD and TB questions from the checked set', () => {
   ])
     assert.equal(ask(q).best?.id, id, q);
 });
+
+import { parseMember, members, adults, findMember } from '../public/cbac.mjs';
+
+test('family members are added by voice with relation, name and age', () => {
+  assert.deepEqual(parseMember('Rekha ke pati Ramesh, umar adtalis, jodo'), { kind: 'member', relation: 'husband', name: 'Ramesh', age: 48, person: 'home-1' });
+  assert.deepEqual(parseMember('Rekha ki saas Kamla ji, 62 saal, jod do'), { kind: 'member', relation: 'motherInLaw', name: 'Kamla', age: 62, person: 'home-1' });
+  assert.equal(parseMember('Rekha ka pati jodo'), null, 'no name, nothing to add');
+  assert.equal(parseMember('Rekha ke pati Ramesh 48 saal'), null, 'adding needs “jodo”');
+});
+
+test('members become adults with their household, and men use the male waist bands', () => {
+  const base = { worker: households[0].worker, at: '2026-11-30T05:00:00Z', confirmed: true };
+  const ev = [{ id: 'member-0001', kind: 'member', person: 'home-1', name: 'Ramesh', relation: 'husband', age: 48, ...base }];
+  assert.equal(validCbacEvent(ev[0], workers, households), true);
+  assert.equal(validCbacEvent({ ...ev[0], relation: 'friend' }, workers, households), false);
+  assert.equal(validCbacEvent({ ...ev[0], person: 'mem-member-0001' }, workers, adults(ev, households)), false, 'a member of a member');
+  const [ramesh] = members(ev, households);
+  assert.deepEqual([ramesh.id, ramesh.sex, ramesh.household, ramesh.village], ['mem-member-0001', 'm', 'home-1', households[0].village]);
+  assert.equal(findMember('Ramesh CBAC umar 48', adults(ev, households))?.id, ramesh.id);
+  const checklist = { id: 'cbac-ramesh-1', person: ramesh.id, sex: 'm', age: 48, waist: 98, signs: [], ...base };
+  assert.equal(validCbacEvent(checklist, workers, adults(ev, households)), true);
+  assert.equal(validCbacEvent(checklist, workers, households), false, 'unknown without the member');
+  assert.equal(cbacScore(checklist).parts.waist, 1);
+  assert.equal(cbacScore({ ...checklist, sex: 'f' }).parts.waist, 2);
+  assert.equal(ncdStatus(ev, ramesh).need, 'cbacDue');
+});

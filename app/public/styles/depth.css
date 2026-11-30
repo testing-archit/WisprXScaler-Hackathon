@@ -828,3 +828,16 @@ button.kpi:hover {
   height: 16px;
   margin-inline-end: 6px;
 }
+
+.member-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+.member-row small {
+  flex-basis: 100%;
+  color: var(--muted);
+}

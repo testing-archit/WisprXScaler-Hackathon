@@ -11,8 +11,8 @@ export const RISK_ABOVE = 4;
 
 export const partA = {
   age: (v) => (v == null ? null : v >= 60 ? 3 : v >= 50 ? 2 : v >= 40 ? 1 : 0),
-  // Women: up to 80 cm 0, 81–90 cm 1, over 90 cm 2.
-  waist: (v) => (v == null ? null : v > 90 ? 2 : v > 80 ? 1 : 0),
+  // Women: up to 80 cm 0, 81–90 cm 1, over 90 cm 2. Men: 90, 91–100, over 100.
+  waist: (v, sex) => (v == null ? null : sex === 'm' ? (v > 100 ? 2 : v > 90 ? 1 : 0) : v > 90 ? 2 : v > 80 ? 1 : 0),
   tobacco: (v) => (v == null ? null : { never: 0, sometimes: 1, daily: 2 }[v]),
   alcohol: (v) => (v == null ? null : v ? 1 : 0),
   inactive: (v) => (v == null ? null : v ? 1 : 0),
@@ -22,7 +22,7 @@ export const partA = {
 export const signs = ['cough', 'bloodSputum', 'fever', 'weightLoss', 'nightSweats', 'breathless', 'familyTb', 'pastTb', 'breastLump', 'mouthUlcer', 'bleedingAfterMenopause'];
 
 export function cbacScore(entry) {
-  const parts = Object.fromEntries(Object.entries(partA).map(([k, f]) => [k, f(entry[k] ?? null)]));
+  const parts = Object.fromEntries(Object.entries(partA).map(([k, f]) => [k, f(entry[k] ?? null, entry.sex)]));
   const missing = Object.keys(parts).filter((k) => parts[k] == null);
   const score = Object.values(parts).reduce((n, v) => n + (v || 0), 0);
   const found = (entry.signs || []).filter((s) => signs.includes(s));
@@ -144,6 +144,16 @@ export function validCbacEvent(e, workers, households) {
     workers.includes(e.worker) &&
     households.some((h) => h.id === e.person) &&
     Number.isFinite(Date.parse(e.at));
+  if (e?.kind === 'member')
+    return !!(
+      base &&
+      !String(e.person).startsWith('mem-') &&
+      typeof e.name === 'string' &&
+      e.name.trim().length > 0 &&
+      e.name.length <= 60 &&
+      Object.hasOwn(relations, e.relation) &&
+      (e.age == null || (Number.isInteger(e.age) && e.age >= 18 && e.age <= 110))
+    );
   if (e?.kind === 'sputum') return !!base;
   if (e?.kind === 'medicine') return !!(base && ['bp', 'sugar'].includes(e.condition));
   if (e?.kind === 'screening')
@@ -157,6 +167,7 @@ export function validCbacEvent(e, workers, households) {
     );
   return (
     e?.kind == null &&
+    (e.sex == null || ['m', 'f'].includes(e.sex)) &&
     typeof e.id === 'string' &&
     /^[a-z0-9-]{8,64}$/i.test(e.id) &&
     e.confirmed === true &&
@@ -173,7 +184,19 @@ export function validCbacEvent(e, workers, households) {
 }
 
 export const cleanCbac = (e) =>
-  e.kind === 'sputum' || e.kind === 'medicine'
+  e.kind === 'member'
+    ? {
+        id: e.id,
+        kind: 'member',
+        person: e.person,
+        worker: e.worker,
+        at: new Date(e.at).toISOString(),
+        name: e.name.trim(),
+        relation: e.relation,
+        age: e.age ?? null,
+        confirmed: true,
+      }
+    : e.kind === 'sputum' || e.kind === 'medicine'
     ? {
         id: e.id,
         kind: e.kind,
@@ -207,6 +230,7 @@ const cleanChecklist = (e) => ({
   alcohol: e.alcohol ?? null,
   inactive: e.inactive ?? null,
   familyHistory: e.familyHistory ?? null,
+  ...(e.sex ? { sex: e.sex } : {}),
   signs: [...new Set(e.signs)],
   confirmed: true,
 });
@@ -363,4 +387,69 @@ export function seedScreening(households, now = new Date()) {
         confirmed: true,
       })),
   ];
+}
+
+// Other adults in a woman's household, added by voice so that everyone aged
+// 30 and over gets a checklist. They live in the NCD register, not in the
+// pregnancy lists.
+export const relations = {
+  husband: { sex: 'm', words: ['pati', 'husband', 'aadmi', 'पति', 'आदमी'] },
+  fatherInLaw: { sex: 'm', words: ['sasur', 'father in law', 'ससुर'] },
+  motherInLaw: { sex: 'f', words: ['saas', 'saasu', 'mother in law', 'सास'] },
+  father: { sex: 'm', words: ['pita', 'papa', 'father', 'पिता'] },
+  mother: { sex: 'f', words: ['maa', 'mata', 'mother', 'माँ', 'माता'] },
+  brotherInLaw: { sex: 'm', words: ['devar', 'jeth', 'brother in law', 'देवर', 'जेठ'] },
+  sisterInLaw: { sex: 'f', words: ['devrani', 'jethani', 'nanad', 'sister in law', 'देवरानी', 'जेठानी', 'ननद'] },
+  son: { sex: 'm', words: ['beta', 'son', 'बेटा'] },
+  daughter: { sex: 'f', words: ['beti', 'daughter', 'बेटी'] },
+};
+const addWords = ['jodo', 'jod do', 'jodiye', 'add', 'add karo', 'naam likho', 'जोड़ो', 'जोड़ दो', 'जोड़िए', 'जोडो'];
+const fillers = new Set(['ka', 'ki', 'ke', 'ko', 'ji', 'naam', 'name', 'hai', 'is', 'umar', 'age', 'aur', 'and', 'का', 'की', 'के', 'को', 'जी', 'नाम', 'है', 'उम्र']);
+
+export function members(events, households) {
+  const byId = new Map(households.map((h) => [h.id, h]));
+  return events
+    .filter((e) => e.kind === 'member' && byId.has(e.person))
+    .map((e) => {
+      const home = byId.get(e.person);
+      return {
+        id: 'mem-' + e.id,
+        name: e.name,
+        hi: e.name,
+        native: e.name,
+        village: home.village,
+        worker: home.worker,
+        age: e.age ?? null,
+        sex: relations[e.relation]?.sex || null,
+        relation: e.relation,
+        household: home.id,
+        member: true,
+      };
+    });
+}
+export const adults = (events, households) => [...households, ...members(events, households)];
+
+// A member named in the sentence, preferring one from the given household.
+export function findMember(input, list, household = null) {
+  const text = pad(normalize(input));
+  const hits = list.filter((m) => m.member && text.includes(pad(normalize(m.name.split(' ')[0]))));
+  return hits.find((m) => m.household === household) || (hits.length === 1 ? hits[0] : null);
+}
+
+// "Rekha ke pati Ramesh, umar adtalis, jodo".
+export function parseMember(input) {
+  const text = normalize(input);
+  if (!hasAny(text, addWords)) return null;
+  const tokens = text.split(' ');
+  for (const [relation, r] of Object.entries(relations)) {
+    const w = norm(r.words).find((x) => pad(text).includes(pad(x)));
+    if (!w) continue;
+    const after = tokens.slice(tokens.indexOf(w.split(' ').at(-1)) + 1);
+    const name = after.find((x) => !fillers.has(x) && !/\d/.test(x) && spokenNumber(x, 'hi') == null && !norm(addWords).includes(x));
+    if (!name) return null;
+    const age = clauses(input).map((c) => numberNear(c, words.age, words.ageAfter)).find((n) => n != null && n >= 18 && n <= 110) ?? null;
+    const people = findPeople(input);
+    return { kind: 'member', relation, name: name[0].toUpperCase() + name.slice(1), age, person: people.length === 1 ? people[0].id : null };
+  }
+  return null;
 }

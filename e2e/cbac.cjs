@@ -81,6 +81,19 @@ const assert = require('node:assert/strict');
         .sort(),
     );
     assert.deepEqual(kinds, ['checklist', 'medicine', 'screening', 'sputum']);
+    // Her husband, added by voice, then his own checklist with the male waist bands.
+    await page.evaluate(() => window.__heard.push('Rekha ke pati Ramesh, umar adtalis, jodo', 'haan'));
+    await page.locator('#cbacSection [data-act="cbacListen"]').click();
+    await page.locator('#toast', { hasText: 'Family member added' }).waitFor({ timeout: 30000 });
+    await page.locator('#cbacSection .member-row', { hasText: 'Ramesh · husband, 48' }).waitFor();
+    await page.locator('#cbacSection .member-row', { hasText: 'CBAC due' }).waitFor();
+    await page.evaluate(() =>
+      window.__heard.push('Ramesh CBAC, kamar 98, roz bidi, roz sharab, kasrat nahi, parivar mein BP nahi', 'haan'),
+    );
+    await page.locator('#cbacSection [data-act="cbacListen"]').click();
+    await page.locator('#toast', { hasText: 'CBAC checklist recorded' }).waitFor({ timeout: 30000 });
+    // 48 years 1, waist 98 cm for a man 1, daily tobacco 2, alcohol 1, inactive 1: 6.
+    await page.locator('#cbacSection .member-row', { hasText: 'Score 6, above 4' }).waitFor();
     // It heads the CBAC register, and the ANM hears it in her summary.
     await click('visits');
     await page.locator('[data-act="registerView"][data-view="cbac"]').click();
@@ -92,7 +105,7 @@ const assert = require('node:assert/strict');
     await click('anmSummary');
     await page.locator('#anmVoiceStatus', { hasText: /NCD or TB follow-up: .*Pooja/ }).waitFor();
     assert.deepEqual(errors, []);
-    console.log('PASS: CBAC, sputum, screening and medicine by voice; a no saves nothing; NCD export; ANM summary');
+    console.log('PASS: CBAC, sputum, screening, medicine and a family member by voice; a no saves nothing; NCD export; ANM summary');
   } finally {
     await browser.close();
   }

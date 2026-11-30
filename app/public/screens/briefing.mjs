@@ -2,7 +2,7 @@ import { briefingParts, briefingText, briefingKey } from '../briefing.mjs';
 import { careText } from '../i18n/care.mjs';
 import { state, escape, action, label, person, ui } from '../state.mjs';
 import { workers, households } from '../register.mjs';
-import { ncdActions } from '../cbac.mjs';
+import { ncdActions, adults } from '../cbac.mjs';
 import { depthText } from '../i18n/depth.mjs';
 import { speak } from '../audio.mjs';
 import { workerVisits } from './home.mjs';
@@ -10,9 +10,9 @@ import { icon } from '../icons.mjs';
 
 const ct = (key) => careText(state.language, key);
 const worker = () => state.worker || workers[0];
-const nameOf = (v) => label(person(v.person));
+const nameOf = (v) => label(v.home || person(v.person));
 const ncdFor = () =>
-  ncdActions(state.cbac || [], households.filter((h) => h.worker === worker())).map(({ h, st }) => ({ person: h.id, need: st.need }));
+  ncdActions(state.cbac || [], adults(state.cbac || [], households).filter((h) => h.worker === worker())).map(({ h, st }) => ({ person: h.id, need: st.need, home: h }));
 
 export function briefingCard({ visitsToday = 0, awaitingReview = 0 } = {}) {
   const parts = briefingParts(workerVisits(), new Date(), ncdFor());
