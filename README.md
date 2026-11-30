@@ -50,6 +50,14 @@ A flagged visit has **Send to ANM**, also reached by saying “Anita ka ANM ko b
 
 **Export for RCH entry** on the supervisor screen downloads one row per confirmed antenatal visit. Columns follow the order of RCH portal ANC entry: woman, husband, mobile, LMP, EDD, ANC number, ANC date, pregnancy weeks, weight, BP, Hb, IFA, Td, danger signs, high-risk flag with reasons, referral and follow-up. Dates are DD-MM-YYYY. It is a sheet for manual entry, not a portal integration. Check the column order against your state's current RCH template. Demo records have no RCH ID.
 
+### Added on 30 November
+
+- **Ask Saathi.** The ASHA asks a guideline question aloud and hears the answer. Answers come only from a checked set, never from free AI text.
+- **Medicine stock by voice.** Spoken stock entries are parsed into a ledger that works out what is left. Low stock shows on the ANM screen. Entries queue offline.
+- **Family planning register.** Methods, follow-ups and what each woman needs, entered by voice and shown on her profile. Entries queue offline.
+- **Under-five growth register.** Spoken weighing is checked against the WHO weight-for-age standards and drawn on growth charts with reference curves.
+- Hindi number words are understood whatever language the app is set to.
+
 ## Try a complete visit
 
 1. Choose Hindi and tap the microphone. Allow microphone access on localhost or HTTPS. Say “Rekha Devi, saatvan mahina, BP ek sau atthais by chaurasi, Hb saade nau.” Check for month **7**, BP **128/84** and Hb **9.5**.
@@ -122,7 +130,7 @@ Run the test suite with Node 24 from the repository root.
 node --test app/test/*.mjs
 ```
 
-**2,482 tests passed.** Coverage includes native and Roman number variants, mixed-language visits, extraction for all sample languages, rule boundaries, corrections, registration, dose dates, storage validation, API isolation, retry idempotence and persistence.
+**2,537 tests passed.** Coverage includes native and Roman number variants, mixed-language visits, extraction for all sample languages, rule boundaries, corrections, registration, dose dates, storage validation, API isolation, retry idempotence and persistence.
 
 To reproduce the no-key build check from a local checkout, use a fresh target directory and unused port.
 
