@@ -62,7 +62,16 @@ export function ancSchedule(lmp, visits, now = new Date()) {
     else if (current.weeks > c.to) status = 'missed';
     else if (current.weeks >= c.from) status = 'due';
     else status = 'upcoming';
-    return { ...c, ...window, status, visitId: hit?.v.id || null, week: hit?.week ?? null };
+    return {
+      n: c.n,
+      fromWeek: c.from,
+      toWeek: c.to,
+      from: window.from,
+      to: window.to,
+      status,
+      visitId: hit?.v.id || null,
+      week: hit?.week ?? null,
+    };
   });
 }
 

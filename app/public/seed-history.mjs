@@ -9,6 +9,8 @@ import { findFlags } from './rules.config.mjs';
 const DAY = 86400000;
 const iso = (t) => new Date(t).toISOString().slice(0, 10);
 const delivered = (i) => i % 6 === 5;
+// A few days past the whole week, so gestation reads like real dating.
+const extraDays = (i) => (i * 3) % 7;
 export const currentWeek = (i) => (delivered(i) ? 41 : 4 * (3 + (i % 6)) + 2);
 
 function startDay(base) {
@@ -16,7 +18,7 @@ function startDay(base) {
 }
 
 export function practiceDetails(i, base = new Date()) {
-  const lmp = startDay(base) - currentWeek(i) * 7 * DAY;
+  const lmp = startDay(base) - (currentWeek(i) * 7 + extraDays(i)) * DAY;
   return {
     lmp: iso(lmp),
     edd: iso(lmp + 280 * DAY),
@@ -46,7 +48,7 @@ export function seedHistory(base = new Date()) {
     const week = currentWeek(i);
     const story = stories[i] || {};
     const weeks = story.weeks || (delivered(i) ? [10, 20, 30, 37] : [8, 16, 24, 30].filter((w) => w <= week - 4));
-    const lmp = startDay(base) - week * 7 * DAY;
+    const lmp = startDay(base) - (week * 7 + extraDays(i)) * DAY;
     weeks.forEach((w, k) => {
       const at = new Date(lmp + w * 7 * DAY + (9 * 60 + 30 + (i % 5) * 7) * 60000 - 330 * 60000);
       const visit = {
