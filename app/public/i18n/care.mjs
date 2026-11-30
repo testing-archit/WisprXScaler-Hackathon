@@ -48,6 +48,15 @@ const strings = {
   assign: ['Assign to ASHA', 'आशा को कार्य सौंपें'],
   done: ['Mark task complete', 'कार्य पूरा दर्ज करें'],
   completed: ['Task completed', 'कार्य पूरा हुआ'],
+  taskListIntro: ['Open follow-ups', 'बाकी फ़ॉलो-अप'],
+  noOpenTask: ['No open follow-ups.', 'कोई फ़ॉलो-अप बाकी नहीं है।'],
+  whichTask: ['Whose task? Say the name:', 'किसका काम? नाम बोलिए:'],
+  confirmDone: ['Is this done? Say yes or no.', 'क्या यह काम पूरा हुआ? हाँ या नहीं बोलिए।'],
+  notChanged: ['Task left open.', 'काम खुला छोड़ा गया।'],
+  voiceTaskHint: [
+    'Say “Rekha ka kaam ho gaya” to close a task, or “mere kaam batao” to hear them.',
+    '“रेखा का काम हो गया” बोलकर काम बंद करें, या “मेरे काम बताओ” बोलकर सुनें।',
+  ],
   offlinePlan: [
     'Showing the saved plan. Connect to check for new assignments.',
     'सुरक्षित योजना दिखाई जा रही है। नए कार्यों के लिए कनेक्ट करें।',

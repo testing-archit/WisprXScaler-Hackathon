@@ -9,7 +9,19 @@ import { extractType } from '../visit-types.mjs';
 import { extraDisplay, extraLabel } from '../screens/visit-type.mjs';
 import { fieldSentences, correctionField, fillAnswer } from './readback.mjs';
 import { gather, review, guide, setup, newDraft, formIssue } from '../screens/visit.mjs';
-import { state, summary, ui, toast, $, idkey, label, person, why, localOnly } from '../state.mjs';
+import {
+  state,
+  summary,
+  ui,
+  toast,
+  $,
+  idkey,
+  label,
+  person,
+  why,
+  localOnly,
+  dayText,
+} from '../state.mjs';
 import { translated } from '../i18n/catalog.mjs';
 import { speak } from '../audio.mjs';
 import { startListening } from './capture.mjs';
@@ -18,6 +30,10 @@ import { commandFor } from './commands.mjs';
 import { closeSheet, navigateTo, endMedia } from '../screens/frame.mjs';
 import { readPlan, detail } from '../screens/detail.mjs';
 import { evaluateVisit } from '../screening.mjs';
+import { taskIntent, taskFor, openTasks, saidYes } from '../tasks.mjs';
+import { updateTask } from '../screens/care.mjs';
+import { careText } from '../i18n/care.mjs';
+import { listenOnce } from './one-shot.mjs';
 import { validate } from '../register.mjs';
 import { confirmLocal } from '../storage.mjs';
 import { sync, api } from '../sync.mjs';
@@ -112,6 +128,23 @@ async function processWords(words, correction = false, autoRead = true) {
       state.visits.find((v) => v.person === people[0].id && highestSeverity(v));
     if (visit) {
       referral(visit, referralStatus, true);
+      return;
+    }
+  }
+  if (!correction) {
+    const intent = taskIntent(words);
+    if (intent === 'list') {
+      speakTasks();
+      return;
+    }
+    // "ho gaya" can also occur inside a visit description, so a phrase that
+    // carries measurements or signs (anything beyond a name) is still a visit.
+    if (
+      intent === 'done' &&
+      openTasks(workerVisits()).length &&
+      !Object.keys(extract(words, [], state.dictation)).some((k) => k !== 'person')
+    ) {
+      completeByVoice(words);
       return;
     }
   }
@@ -313,3 +346,47 @@ async function saveVisit() {
 }
 
 export { readDraft, processWords, saveVisit };
+
+const said = (key) => careText(state.dictation, key);
+const taskLine = (v) =>
+  label(person(v.person)) + '. ' + v.followUp.action + '. ' + said('due') + ' ' + dayText(v.followUp.due);
+function speakTasks() {
+  const open = openTasks(workerVisits());
+  const text = open.length
+    ? said('taskListIntro') + ' ' + open.length + '. ' + open.map(taskLine).join('. ')
+    : said('noOpenTask');
+  toast(open.length ? said('taskListIntro') + ' ' + open.length : said('noOpenTask'));
+  speak(text, state.dictation);
+}
+function completeByVoice(words) {
+  const { visit, choices } = taskFor(words, workerVisits());
+  if (!visit) {
+    const text = choices.length
+      ? said('whichTask') + ' ' + choices.map((v) => label(person(v.person))).join(', ')
+      : said('noOpenTask');
+    toast(text);
+    speak(text, state.dictation);
+    return;
+  }
+  detail(visit.id);
+  const token = state.session;
+  speak(taskLine(visit) + '. ' + said('confirmDone'), state.dictation, async () => {
+    if (token !== state.session) return;
+    try {
+      const answer = await listenOnce();
+      if (state.activeVisit !== visit.id || token !== state.session) return;
+      if (!saidYes(answer, state.dictation)) {
+        toast(said('notChanged'));
+        speak(said('notChanged'), state.dictation);
+        return;
+      }
+      await updateTask(true);
+      if (state.stage === 'detail') detail(visit.id);
+      toast(said('completed'));
+      speak(said('completed'), state.dictation);
+    } catch {
+      toast(ui('actionCouldNotFinishCheckTheConnectionAndRetry'));
+    }
+  });
+}
+
