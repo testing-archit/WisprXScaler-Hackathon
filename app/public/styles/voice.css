@@ -80,15 +80,18 @@
   background: var(--sky-100);
 }
 @media (max-width: 660px) {
+  /* The record button stays inside the hero card, full width, so it never
+     covers the content below it. */
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
   .hero-actions [data-act='record'] {
-    position: fixed;
-    bottom: calc(92px + env(safe-area-inset-bottom));
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 3;
-    min-width: 64vw;
-    min-height: 58px;
-    box-shadow: var(--shadow-float), var(--shadow-raised);
+    width: 100%;
+    min-height: 60px;
+    font-size: 1.05rem;
+    justify-content: center;
+    box-shadow: var(--shadow-raised);
   }
   .workspace {
     padding-bottom: 155px;

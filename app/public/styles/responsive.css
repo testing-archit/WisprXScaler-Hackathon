@@ -280,3 +280,43 @@
     display: inline-flex;
   }
 }
+/* Keep the mobile top bar on one line: brand, sync state, then tools. */
+@media (max-width: 660px) {
+  .mobilebrand,
+  .status {
+    white-space: nowrap;
+  }
+  .topright {
+    gap: 4px;
+    flex-wrap: nowrap;
+    min-width: 0;
+  }
+  .topright .tool {
+    padding-inline: 10px;
+  }
+}
+@media (max-width: 430px) {
+  /* Only the logo mark on narrow phones; the page heading names the screen. */
+  .mobilebrand {
+    font-size: 0;
+    gap: 0;
+  }
+  .status {
+    font-size: 11px;
+    padding-inline: 8px;
+  }
+  /* The globe alone opens the language list; the name is in its label. */
+  .topright [data-act='language'] {
+    font-size: 0;
+    gap: 0;
+  }
+  .topright [data-act='language'] svg {
+    font-size: 16px;
+  }
+}
+@media (max-width: 430px) {
+  .topright [data-act='command'] {
+    font-size: 0;
+    gap: 0;
+  }
+}
