@@ -98,3 +98,27 @@ test('specific swelling and danger signs must be explicitly recorded', () => {
   assert.deepEqual(ids('abdominalPain'), ['D06']);
   assert.deepEqual(ids('severeUpperPain'), ['D03', 'D06']);
 });
+
+test('screening level never falls below the register rules behind the 108 screen', () => {
+  const fixture = evaluateVisit({
+    id: 'fixture',
+    systolic: 140,
+    diastolic: 90,
+    symptoms: ['swelling'],
+    iron: false,
+  });
+  assert.equal(fixture.highestSeverity, 'urgent');
+  assert.deepEqual(
+    fixture.registerFlags.map((f) => [f.ruleId, f.severity]),
+    [
+      ['bp', 'prompt_review'],
+      ['swellingBp', 'urgent'],
+    ],
+  );
+  assert.deepEqual(
+    fixture.triggers.map((t) => t.ruleId),
+    ['D02', 'D05', 'D06'],
+  );
+  assert.equal(evaluateVisit({ hb: 6.5 }).highestSeverity, 'urgent');
+  assert.equal(evaluateVisit({ symptoms: ['abdominalPain'] }).highestSeverity, 'prompt_review');
+});

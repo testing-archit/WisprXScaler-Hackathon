@@ -1,3 +1,5 @@
+import { findFlags } from './rules.config.mjs';
+
 // Synthetic screening fixtures from section 8 of the hackathon specification.
 const urgentSigns = [
   'seizures',
@@ -14,6 +16,12 @@ const levels = [
   'incomplete',
   'no_trigger_observed',
 ];
+
+const registerLevel = {
+  urgent: 'urgent',
+  review: 'prompt_review',
+  watch: 'routine_followup',
+};
 
 export function evaluateVisit(visit) {
   const triggers = [];
@@ -57,15 +65,22 @@ export function evaluateVisit(visit) {
   // The existing form records positive signs only. Silence is never evidence of absence.
   incompleteFields.push('dangerSignAssessment');
   trigger('D06', 'incomplete', incompleteFields, 'checkMissing');
+  // The register rules drive the 108 screen and the ANM queue. Their severity is
+  // carried here so the screening card never reports a lower level than they do.
+  const registerFlags = findFlags(visit).map((r) => ({
+    ruleId: r.id,
+    severity: registerLevel[r.severity],
+  }));
   return {
     rulePackId: 'demo-v1',
-    rulePackVersion: '1.0',
+    rulePackVersion: '1.1',
     inputVisitVersionId: visit.id,
     highestSeverity: levels.find((level) =>
-      triggers.some((t) => t.severity === level),
+      [...triggers, ...registerFlags].some((t) => t.severity === level),
     ),
     incompleteFields,
     triggers,
+    registerFlags,
   };
 }
 
