@@ -1,6 +1,6 @@
 import { languagePack, translated } from './i18n/catalog.mjs';
 import { speakable } from './voice/natural.mjs';
-function encodeWav(parts) {
+export function encodeWav(parts) {
   const samples = parts.reduce((sum, part) => sum + part.length, 0);
   const buffer = new ArrayBuffer(44 + samples * 2),
     dv = new DataView(buffer);
